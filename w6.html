@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate-Level Strategies 2 - IS417 Finals</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100%;
+        }
+        
+        html {
+            height: 100%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            color: #667eea;
+            font-size: 2.5em;
+        }
+        
+        .header p {
+            margin: 5px 0;
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px 25px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tab-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        .tab-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .content-section {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .content-section h2 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .content-section h3 {
+            color: #764ba2;
+            margin-top: 30px;
+            font-size: 1.5em;
+        }
+        
+        .strategy-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+        }
+        
+        .strategy-card h4 {
+            margin-top: 0;
+            color: #667eea;
+            font-size: 1.3em;
+        }
+        
+        .case-study {
+            background: #fff9e6;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+        }
+        
+        .case-study h4 {
+            margin-top: 0;
+            color: #f57c00;
+            font-size: 1.3em;
+        }
+        
+        .key-points {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .key-points ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        
+        .key-points li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        
+        .matrix-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .bcg-matrix {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .matrix-quadrant {
+            padding: 25px;
+            border-radius: 10px;
+            min-height: 150px;
+        }
+        
+        .star {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+        }
+        
+        .question-mark {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+        }
+        
+        .cash-cow {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+        }
+        
+        .dog {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+        }
+        
+        .activity-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .activity-section h3 {
+            color: white;
+            margin-top: 0;
+        }
+        
+        .group-card {
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .group-card h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        
+        .timer-display {
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        .quiz-container {
+            margin: 20px 0;
+        }
+        
+        .quiz-question {
+            background: #f5f7fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .quiz-options {
+            margin: 15px 0;
+        }
+        
+        .quiz-option {
+            display: block;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .quiz-option.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+        
+        .quiz-option.incorrect {
+            background: #f44336;
+            color: white;
+            border-color: #f44336;
+        }
+        
+        .feedback {
+            margin-top: 10px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .feedback.show {
+            display: block;
+        }
+        
+        .feedback.correct {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .feedback.incorrect {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .tab-button {
+                min-width: 100%;
+            }
+            
+            .content-section {
+                padding: 20px;
+            }
+            
+            .bcg-matrix {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏗️ Strategy and Organizational Design</h1>
+            <p><strong>IS417 Finals: Strategic Management and Acquisition</strong></p>
+            <p>Lecturer: MK Basa | Week 6</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="tab-button active" onclick="showTab('structure')">🏢 Organizational Structure</button>
+            <button class="tab-button" onclick="showTab('creating')">🔧 Creating Structure</button>
+            <button class="tab-button" onclick="showTab('control')">📊 Control Systems</button>
+            <button class="tab-button" onclick="showTab('legal')">⚖️ Legal Forms</button>
+            <button class="tab-button" onclick="showTab('activity')">👥 Activity</button>
+        </div>
+        
+        <div id="structure" class="content-section active">
+            <h2>🏢 Organizational Structure</h2>
+            
+            <p><strong>What is Organizational Structure?</strong><br>
+            Organizational structure is how a company arranges its people, roles, and responsibilities to achieve its strategic goals. Think of it as the "skeleton" that holds the company together and determines how information flows and decisions are made.</p>
+            
+            <h3>Key Elements of Organizational Structure</h3>
+            
+            <div class="strategy-card">
+                <h4>1. Chain of Command</h4>
+                <p><strong>Definition:</strong> The line of authority from top management to front-line employees.</p>
+                <p><strong>Key Concepts:</strong></p>
+                <ul>
+                    <li><strong>Authority:</strong> Right to make decisions and give orders</li>
+                    <li><strong>Responsibility:</strong> Obligation to perform assigned tasks</li>
+                    <li><strong>Accountability:</strong> Being answerable for results</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>2. Span of Control</h4>
+                <p><strong>Definition:</strong> Number of employees a manager directly supervises.</p>
+                <div class="key-points">
+                    <strong>Narrow Span (3-6 people):</strong>
+                    <ul>
+                        <li>✅ Close supervision and control</li>
+                        <li>✅ Better communication</li>
+                        <li>❌ More management layers (expensive)</li>
+                    </ul>
+                    <strong>Wide Span (10+ people):</strong>
+                    <ul>
+                        <li>✅ Fewer management layers (cost-effective)</li>
+                        <li>✅ Employee empowerment</li>
+                        <li>❌ Less direct supervision</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Types of Organizational Structures</h3>
+            
+            <div class="strategy-card">
+                <h4>1. Functional Structure</h4>
+                <p><strong>Organization by business functions:</strong> Marketing, Finance, Operations, HR, etc.</p>
+                <div class="key-points">
+                    <strong>✅ Advantages:</strong>
+                    <ul>
+                        <li>Specialization and expertise development</li>
+                        <li>Economies of scale within functions</li>
+                        <li>Clear career paths</li>
+                        <li>Efficient for single-product companies</li>
+                    </ul>
+                    <strong>❌ Disadvantages:</strong>
+                    <ul>
+                        <li>Poor coordination between functions</li>
+                        <li>Slow response to market changes</li>
+                        <li>Limited general management development</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: McDonald's (Early Years)</h4>
+                <p><strong>Structure:</strong> Organized by functions - Operations, Marketing, Finance, Real Estate</p>
+                <p><strong>Why it worked:</strong> When McDonald's focused on standardized burgers and fries, functional structure enabled:</p>
+                <ul>
+                    <li>Operations team perfected the "Speedee System"</li>
+                    <li>Marketing created consistent brand messaging</li>
+                    <li>Real Estate team found optimal locations</li>
+                    <li>Finance managed franchise relationships</li>
+                </ul>
+                <p><strong>Challenge:</strong> As McDonald's expanded globally, functional structure became too rigid for local market needs.</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>2. Divisional Structure</h4>
+                <p><strong>Organization by products, markets, or geography.</strong></p>
+                <p><strong>Types:</strong></p>
+                <ul>
+                    <li><strong>Product Division:</strong> Each product line has its own division</li>
+                    <li><strong>Geographic Division:</strong> Organized by regions or countries</li>
+                    <li><strong>Customer Division:</strong> Organized by customer segments</li>
+                </ul>
+                <div class="key-points">
+                    <strong>✅ Advantages:</strong>
+                    <ul>
+                        <li>Focus on specific markets/products</li>
+                        <li>Faster decision-making</li>
+                        <li>Better customer responsiveness</li>
+                        <li>Develops general managers</li>
+                    </ul>
+                    <strong>❌ Disadvantages:</strong>
+                    <ul>
+                        <li>Duplication of functions (expensive)</li>
+                        <li>Reduced economies of scale</li>
+                        <li>Potential competition between divisions</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: General Electric (GE)</h4>
+                <p><strong>Structure:</strong> Multiple divisions - Aviation, Healthcare, Power, Renewable Energy</p>
+                <p><strong>Why it works:</strong></p>
+                <ul>
+                    <li>Each division serves different industries with unique needs</li>
+                    <li>Aviation division focuses on airlines and aircraft manufacturers</li>
+                    <li>Healthcare division serves hospitals and medical facilities</li>
+                    <li>Each has its own R&D, sales, and operations teams</li>
+                </ul>
+                <p><strong>Result:</strong> Each division can respond quickly to its specific market while sharing GE's overall resources and reputation.</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>3. Matrix Structure</h4>
+                <p><strong>Employees report to both functional and project managers.</strong></p>
+                <div class="key-points">
+                    <strong>✅ Advantages:</strong>
+                    <ul>
+                        <li>Flexibility and adaptability</li>
+                        <li>Efficient use of specialized resources</li>
+                        <li>Enhanced communication</li>
+                        <li>Good for project-based work</li>
+                    </ul>
+                    <strong>❌ Disadvantages:</strong>
+                    <ul>
+                        <li>Dual reporting relationships (confusion)</li>
+                        <li>Power struggles between managers</li>
+                        <li>Higher administrative costs</li>
+                        <li>Stress for employees</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: NASA</h4>
+                <p><strong>Challenge:</strong> Space missions require experts from multiple disciplines working together on specific projects.</p>
+                <p><strong>Matrix Solution:</strong></p>
+                <ul>
+                    <li>Engineers belong to functional departments (Propulsion, Electronics, etc.)</li>
+                    <li>Same engineers are assigned to specific missions (Mars Rover, Space Station)</li>
+                    <li>They report to both their functional manager AND project manager</li>
+                </ul>
+                <p><strong>Benefit:</strong> Combines deep technical expertise with focused project execution.</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>4. Network Structure</h4>
+                <p><strong>Core company coordinates activities with external partners and suppliers.</strong></p>
+                <div class="key-points">
+                    <strong>✅ Advantages:</strong>
+                    <ul>
+                        <li>Flexibility and speed</li>
+                        <li>Lower fixed costs</li>
+                        <li>Access to specialized capabilities</li>
+                        <li>Global reach</li>
+                    </ul>
+                    <strong>❌ Disadvantages:</strong>
+                    <ul>
+                        <li>Less control over quality</li>
+                        <li>Dependency on partners</li>
+                        <li>Coordination challenges</li>
+                        <li>Potential loss of core capabilities</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Nike</h4>
+                <p><strong>Core Activities:</strong> Design, marketing, and brand management</p>
+                <p><strong>Network Partners:</strong></p>
+                <ul>
+                    <li>Manufacturing: Outsourced to factories in Asia</li>
+                    <li>Retail: Partnerships with stores worldwide</li>
+                    <li>Technology: Collaborations with Apple (Nike+ apps)</li>
+                    <li>Endorsements: Partnerships with athletes</li>
+                </ul>
+                <p><strong>Result:</strong> Nike focuses on what it does best (design and marketing) while leveraging partners' expertise in manufacturing and distribution.</p>
+            </div>
+        </div>
+        
+        <div id="creating" class="content-section">
+            <h2>🔧 Creating an Organizational Structure</h2>
+            
+            <p><strong>How do you design the right structure?</strong><br>
+            Creating an effective organizational structure requires matching your structure to your strategy, environment, and organizational needs. It's like building a house—you need the right foundation and framework to support your goals.</p>
+            
+            <h3>Key Design Factors</h3>
+            
+            <div class="strategy-card">
+                <h4>1. Strategy-Structure Fit</h4>
+                <p><strong>Principle:</strong> Structure should support strategy, not hinder it.</p>
+                <div class="key-points">
+                    <strong>Strategy-Structure Matches:</strong>
+                    <ul>
+                        <li><strong>Cost Leadership Strategy:</strong> Functional structure for efficiency</li>
+                        <li><strong>Differentiation Strategy:</strong> Divisional structure for market focus</li>
+                        <li><strong>Innovation Strategy:</strong> Matrix or network structure for flexibility</li>
+                        <li><strong>Global Strategy:</strong> Geographic divisions or global matrix</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Amazon's Evolution</h4>
+                <p><strong>Stage 1 (1994-2000): Functional Structure</strong></p>
+                <ul>
+                    <li>Focus: Online bookstore</li>
+                    <li>Structure: Simple functional departments</li>
+                    <li>Why: Single product, need for efficiency</li>
+                </ul>
+                <p><strong>Stage 2 (2000-2010): Divisional Structure</strong></p>
+                <ul>
+                    <li>Focus: Multiple product categories</li>
+                    <li>Structure: Product divisions (books, electronics, etc.)</li>
+                    <li>Why: Different products need different expertise</li>
+                </ul>
+                <p><strong>Stage 3 (2010-Present): Network Structure</strong></p>
+                <ul>
+                    <li>Focus: Platform for third-party sellers</li>
+                    <li>Structure: Core platform + external partners</li>
+                    <li>Why: Leverage millions of sellers worldwide</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>2. Environmental Factors</h4>
+                <p><strong>External environment influences optimal structure:</strong></p>
+                <div class="key-points">
+                    <strong>Stable Environment:</strong>
+                    <ul>
+                        <li>Functional structure works well</li>
+                        <li>Emphasis on efficiency and standardization</li>
+                        <li>Centralized decision-making</li>
+                    </ul>
+                    <strong>Dynamic Environment:</strong>
+                    <ul>
+                        <li>Divisional or matrix structure preferred</li>
+                        <li>Emphasis on flexibility and speed</li>
+                        <li>Decentralized decision-making</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>3. Technology and Task Complexity</h4>
+                <p><strong>Technology type affects structure choice:</strong></p>
+                <div class="key-points">
+                    <strong>Routine Technology (Manufacturing):</strong>
+                    <ul>
+                        <li>Functional structure</li>
+                        <li>Standardized processes</li>
+                        <li>Clear hierarchy</li>
+                    </ul>
+                    <strong>Non-routine Technology (R&D, Consulting):</strong>
+                    <ul>
+                        <li>Matrix or network structure</li>
+                        <li>Flexible teams</li>
+                        <li>Collaborative decision-making</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Design Process Steps</h3>
+            
+            <div class="strategy-card">
+                <h4>Step 1: Analyze Strategic Requirements</h4>
+                <p><strong>Questions to ask:</strong></p>
+                <ul>
+                    <li>What is our primary strategy? (cost, differentiation, innovation)</li>
+                    <li>How diverse are our products/markets?</li>
+                    <li>How fast is our environment changing?</li>
+                    <li>What capabilities do we need to develop?</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>Step 2: Determine Key Activities</h4>
+                <p><strong>Identify critical activities:</strong></p>
+                <ul>
+                    <li>Core business processes</li>
+                    <li>Support functions needed</li>
+                    <li>Coordination requirements</li>
+                    <li>Decision-making needs</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>Step 3: Group Activities</h4>
+                <p><strong>Grouping options:</strong></p>
+                <ul>
+                    <li><strong>By Function:</strong> Marketing, Operations, Finance</li>
+                    <li><strong>By Product:</strong> Product A division, Product B division</li>
+                    <li><strong>By Geography:</strong> North America, Europe, Asia</li>
+                    <li><strong>By Customer:</strong> Consumer, Business, Government</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>Step 4: Design Coordination Mechanisms</h4>
+                <p><strong>How will units work together?</strong></p>
+                <ul>
+                    <li><strong>Hierarchy:</strong> Chain of command</li>
+                    <li><strong>Rules and Procedures:</strong> Standard operating procedures</li>
+                    <li><strong>Teams:</strong> Cross-functional teams</li>
+                    <li><strong>Liaison Roles:</strong> Boundary spanners</li>
+                </ul>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Spotify's "Squad Model"</h4>
+                <p><strong>Challenge:</strong> How to stay agile while scaling from startup to global company?</p>
+                <p><strong>Spotify's Solution:</strong></p>
+                <ul>
+                    <li><strong>Squads (6-12 people):</strong> Small, autonomous teams like mini-startups</li>
+                    <li><strong>Tribes (up to 100 people):</strong> Collection of squads working in same area</li>
+                    <li><strong>Chapters & Guilds:</strong> Communities of practice for knowledge sharing</li>
+                </ul>
+                <p><strong>Benefits:</strong></p>
+                <ul>
+                    <li>Fast decision-making (squads are autonomous)</li>
+                    <li>Innovation (teams can experiment freely)</li>
+                    <li>Learning (chapters share best practices)</li>
+                    <li>Alignment (tribes ensure coordination)</li>
+                </ul>
+                <p><strong>Result:</strong> Spotify maintained startup agility while growing to 4,000+ employees.</p>
+            </div>
+            
+            <h3>Common Design Mistakes to Avoid</h3>
+            <div class="key-points">
+                <ul>
+                    <li><strong>Copying competitors:</strong> What works for them may not work for you</li>
+                    <li><strong>Ignoring culture:</strong> Structure must fit organizational culture</li>
+                    <li><strong>Over-complexity:</strong> Simpler structures are often better</li>
+                    <li><strong>Static thinking:</strong> Structure should evolve with strategy</li>
+                    <li><strong>Neglecting people:</strong> Consider employee capabilities and preferences</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="control" class="content-section">
+            <h2>📊 Organizational Control Systems</h2>
+            
+            <p><strong>What are Control Systems?</strong><br>
+            Organizational control systems are mechanisms that help managers monitor performance, ensure goals are met, and take corrective action when needed. Think of them as the "steering wheel" that keeps the organization on track.</p>
+            
+            <h3>Types of Control Systems</h3>
+            
+            <div class="strategy-card">
+                <h4>1. Strategic Control</h4>
+                <p><strong>Purpose:</strong> Monitor overall strategic direction and long-term performance.</p>
+                <div class="key-points">
+                    <strong>Key Elements:</strong>
+                    <ul>
+                        <li>Strategic planning process</li>
+                        <li>Environmental scanning</li>
+                        <li>Strategic performance metrics</li>
+                        <li>Strategic reviews and adjustments</li>
+                    </ul>
+                    <strong>Examples:</strong>
+                    <ul>
+                        <li>Annual strategic planning sessions</li>
+                        <li>Market share analysis</li>
+                        <li>Competitive benchmarking</li>
+                        <li>ROI and growth metrics</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>2. Financial Control</h4>
+                <p><strong>Purpose:</strong> Monitor financial performance and resource allocation.</p>
+                <div class="key-points">
+                    <strong>Key Tools:</strong>
+                    <ul>
+                        <li>Budgets and budget variance analysis</li>
+                        <li>Financial ratios (profitability, liquidity, efficiency)</li>
+                        <li>Cost accounting systems</li>
+                        <li>Capital expenditure controls</li>
+                    </ul>
+                    <strong>Benefits:</strong>
+                    <ul>
+                        <li>Ensures financial discipline</li>
+                        <li>Identifies cost overruns early</li>
+                        <li>Supports resource allocation decisions</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Toyota's Financial Control</h4>
+                <p><strong>System:</strong> "Kaizen Costing" - Continuous cost reduction</p>
+                <p><strong>How it works:</strong></p>
+                <ul>
+                    <li>Set aggressive cost reduction targets for each model year</li>
+                    <li>Every employee suggests cost-saving ideas</li>
+                    <li>Track savings from each improvement</li>
+                    <li>Reward teams that exceed cost reduction goals</li>
+                </ul>
+                <p><strong>Result:</strong> Toyota consistently achieves 3-5% annual cost reductions while maintaining quality, giving them competitive advantage in pricing.</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>3. Operational Control</h4>
+                <p><strong>Purpose:</strong> Monitor day-to-day operations and processes.</p>
+                <div class="key-points">
+                    <strong>Key Areas:</strong>
+                    <ul>
+                        <li>Quality control (defect rates, customer satisfaction)</li>
+                        <li>Productivity measures (output per hour, efficiency)</li>
+                        <li>Inventory control (turnover, stockouts)</li>
+                        <li>Safety metrics (accident rates, compliance)</li>
+                    </ul>
+                    <strong>Tools:</strong>
+                    <ul>
+                        <li>Statistical process control</li>
+                        <li>Key Performance Indicators (KPIs)</li>
+                        <li>Dashboards and scorecards</li>
+                        <li>Regular performance reviews</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Amazon's Operational Control</h4>
+                <p><strong>Challenge:</strong> Managing millions of orders with fast delivery promises</p>
+                <p><strong>Control Systems:</strong></p>
+                <ul>
+                    <li><strong>Real-time tracking:</strong> Every package tracked from warehouse to delivery</li>
+                    <li><strong>Performance metrics:</strong> Delivery time, accuracy, customer satisfaction</li>
+                    <li><strong>Predictive analytics:</strong> Forecast demand and optimize inventory</li>
+                    <li><strong>Automated alerts:</strong> System flags delays or problems immediately</li>
+                </ul>
+                <p><strong>Result:</strong> 99%+ order accuracy and same-day/next-day delivery capabilities.</p>
+            </div>
+            
+            <h3>Balanced Scorecard Approach</h3>
+            <p>A comprehensive control system that measures performance across four perspectives:</p>
+            
+            <div class="bcg-matrix">
+                <div class="matrix-quadrant star">
+                    <h4>💰 Financial Perspective</h4>
+                    <p><strong>Question:</strong> How do we look to shareholders?</p>
+                    <p><strong>Metrics:</strong></p>
+                    <ul>
+                        <li>Revenue growth</li>
+                        <li>Profit margins</li>
+                        <li>Return on investment</li>
+                        <li>Cash flow</li>
+                    </ul>
+                </div>
+                
+                <div class="matrix-quadrant question-mark">
+                    <h4>👥 Customer Perspective</h4>
+                    <p><strong>Question:</strong> How do customers see us?</p>
+                    <p><strong>Metrics:</strong></p>
+                    <ul>
+                        <li>Customer satisfaction</li>
+                        <li>Market share</li>
+                        <li>Customer retention</li>
+                        <li>Brand recognition</li>
+                    </ul>
+                </div>
+                
+                <div class="matrix-quadrant cash-cow">
+                    <h4>⚙️ Internal Process</h4>
+                    <p><strong>Question:</strong> What must we excel at?</p>
+                    <p><strong>Metrics:</strong></p>
+                    <ul>
+                        <li>Quality measures</li>
+                        <li>Cycle time</li>
+                        <li>Productivity</li>
+                        <li>Innovation rate</li>
+                    </ul>
+                </div>
+                
+                <div class="matrix-quadrant dog">
+                    <h4>📚 Learning & Growth</h4>
+                    <p><strong>Question:</strong> Can we continue to improve?</p>
+                    <p><strong>Metrics:</strong></p>
+                    <ul>
+                        <li>Employee satisfaction</li>
+                        <li>Training hours</li>
+                        <li>Skills development</li>
+                        <li>Innovation pipeline</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Starbucks Balanced Scorecard</h4>
+                <p><strong>Financial:</strong> Revenue per store, profit margins</p>
+                <p><strong>Customer:</strong> Customer satisfaction scores, visit frequency</p>
+                <p><strong>Internal Process:</strong> Order accuracy, service time, store cleanliness</p>
+                <p><strong>Learning & Growth:</strong> Employee retention, training completion, partner satisfaction</p>
+                <p><strong>Key Insight:</strong> Starbucks discovered that employee satisfaction directly correlates with customer satisfaction and financial performance—leading to major investments in employee benefits and training.</p>
+            </div>
+            
+            <h3>Control System Design Principles</h3>
+            
+            <div class="strategy-card">
+                <h4>1. Strategic Alignment</h4>
+                <p>Controls should support strategic objectives, not just monitor activities.</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>2. Appropriate Measures</h4>
+                <p>Use both financial and non-financial metrics. What gets measured gets managed.</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>3. Timely Feedback</h4>
+                <p>Information should be available when managers can still take corrective action.</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>4. Cost-Benefit Balance</h4>
+                <p>Control systems should not cost more than the problems they prevent.</p>
+            </div>
+            
+            <h3>Common Control System Pitfalls</h3>
+            <div class="key-points">
+                <ul>
+                    <li><strong>Too many metrics:</strong> Information overload reduces effectiveness</li>
+                    <li><strong>Short-term focus:</strong> Overemphasis on quarterly results</li>
+                    <li><strong>Gaming the system:</strong> Employees manipulate metrics instead of improving performance</li>
+                    <li><strong>Lack of flexibility:</strong> Rigid controls that don't adapt to changing conditions</li>
+                    <li><strong>Poor communication:</strong> Metrics that aren't understood by employees</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="legal" class="content-section">
+            <h2>⚖️ Legal Forms of Business</h2>
+            
+            <p><strong>Why does legal structure matter?</strong><br>
+            The legal form of your business affects taxation, liability, ownership, and how you can raise capital. It's like choosing the right foundation for your house—it determines what you can build on top of it.</p>
+            
+            <h3>Main Legal Forms</h3>
+            
+            <div class="strategy-card">
+                <h4>1. Sole Proprietorship</h4>
+                <p><strong>Definition:</strong> Business owned and operated by one person.</p>
+                <div class="key-points">
+                    <strong>✅ Advantages:</strong>
+                    <ul>
+                        <li>Simple to start and operate</li>
+                        <li>Complete control over decisions</li>
+                        <li>All profits go to owner</li>
+                        <li>Minimal legal requirements</li>
+                    </ul>
+                    <strong>❌ Disadvantages:</strong>
+                    <ul>
+                        <li>Unlimited personal liability</li>
+                        <li>Difficult to raise capital</li>
+                        <li>Business dies with owner</li>
+                        <li>Limited growth potential</li>
+                    </ul>
+                </div>
+                <p><strong>Best for:</strong> Small service businesses, freelancers, consultants</p>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Local Restaurant Owner</h4>
+                <p><strong>Scenario:</strong> Maria opens a small family restaurant as a sole proprietorship.</p>
+                <p><strong>Benefits:</strong></p>
+                <ul>
+                    <li>Quick setup—just register business name and get permits</li>
+                    <li>Simple tax filing—business income reported on personal tax return</li>
+                    <li>Full control over menu, pricing, and operations</li>
+                </ul>
+                <p><strong>Risks:</strong></p>
+                <ul>
+                    <li>If customer gets food poisoning and sues, Maria's personal assets (house, car) are at risk</li>
+                    <li>Hard to get business loans without business credit history</li>
+                    <li>If Maria gets sick, restaurant has no other owner to run it</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>2. Partnership</h4>
+                <p><strong>Definition:</strong> Business owned by two or more people who share profits and losses.</p>
+                <p><strong>Types:</strong></p>
+                <ul>
+                    <li><strong>General Partnership:</strong> All partners have unlimited liability</li>
+                    <li><strong>Limited Partnership:</strong> Some partners have limited liability but no management control</li>
+                </ul>
+                <div class="key-points">
+                    <strong>✅ Advantages:</strong>
+                    <ul>
+                        <li>Shared resources and expertise</li>
+                        <li>More capital than sole proprietorship</li>
+                        <li>Shared workload and responsibilities</li>
+                        <li>Tax advantages (pass-through taxation)</li>
+                    </ul>
+                    <strong>❌ Disadvantages:</strong>
+                    <ul>
+                        <li>Unlimited liability for general partners</li>
+                        <li>Potential for conflicts between partners</li>
+                        <li>Shared profits</li>
+                        <li>Partnership dissolves if partner leaves</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Law Firm Partnership</h4>
+                <p><strong>Scenario:</strong> Three lawyers form a partnership to start a law firm.</p>
+                <p><strong>Structure:</strong></p>
+                <ul>
+                    <li>Each partner contributes $100,000 startup capital</li>
+                    <li>Partners specialize in different areas (corporate, family, criminal law)</li>
+                    <li>Profits shared equally after expenses</li>
+                </ul>
+                <p><strong>Benefits:</strong> Combined expertise attracts more clients, shared costs reduce individual risk</p>
+                <p><strong>Challenge:</strong> If one partner makes a costly mistake (malpractice), all partners are liable</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>3. Corporation</h4>
+                <p><strong>Definition:</strong> Legal entity separate from its owners (shareholders).</p>
+                <div class="key-points">
+                    <strong>✅ Advantages:</strong>
+                    <ul>
+                        <li>Limited liability for shareholders</li>
+                        <li>Easy to raise capital (sell stock)</li>
+                        <li>Perpetual existence</li>
+                        <li>Professional management</li>
+                        <li>Transferable ownership</li>
+                    </ul>
+                    <strong>❌ Disadvantages:</strong>
+                    <ul>
+                        <li>Double taxation (corporate + personal)</li>
+                        <li>Complex regulations and reporting</li>
+                        <li>Expensive to establish and maintain</li>
+                        <li>Less control for individual shareholders</li>
+                    </ul>
+                </div>
+                <p><strong>Best for:</strong> Large businesses, companies seeking investment, businesses with high liability risk</p>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Tech Startup Corporation</h4>
+                <p><strong>Scenario:</strong> Three friends start a software company and incorporate.</p>
+                <p><strong>Why Corporation?</strong></p>
+                <ul>
+                    <li>Plan to seek venture capital investment</li>
+                    <li>Want to offer stock options to employees</li>
+                    <li>Protect personal assets from business lawsuits</li>
+                    <li>Eventually go public (IPO)</li>
+                </ul>
+                <p><strong>Structure:</strong></p>
+                <ul>
+                    <li>Issue 1 million shares</li>
+                    <li>Founders get 300,000 shares each (90% total)</li>
+                    <li>Reserve 100,000 shares for employee stock options</li>
+                    <li>Can sell shares to investors for growth capital</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>4. Limited Liability Company (LLC)</h4>
+                <p><strong>Definition:</strong> Hybrid structure combining corporation's limited liability with partnership's tax benefits.</p>
+                <div class="key-points">
+                    <strong>✅ Advantages:</strong>
+                    <ul>
+                        <li>Limited liability protection</li>
+                        <li>Pass-through taxation (no double taxation)</li>
+                        <li>Flexible management structure</li>
+                        <li>Fewer formalities than corporation</li>
+                    </ul>
+                    <strong>❌ Disadvantages:</strong>
+                    <ul>
+                        <li>More complex than sole proprietorship</li>
+                        <li>Self-employment taxes on all income</li>
+                        <li>Limited life in some states</li>
+                        <li>Harder to raise capital than corporation</li>
+                    </ul>
+                </div>
+                <p><strong>Best for:</strong> Small to medium businesses, professional services, real estate</p>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Consulting Firm LLC</h4>
+                <p><strong>Scenario:</strong> Two consultants form an LLC for their business advisory firm.</p>
+                <p><strong>Why LLC?</strong></p>
+                <ul>
+                    <li>Protect personal assets from client lawsuits</li>
+                    <li>Avoid double taxation of corporation</li>
+                    <li>Flexible profit sharing (not required to be equal)</li>
+                    <li>Professional image with clients</li>
+                </ul>
+                <p><strong>Structure:</strong></p>
+                <ul>
+                    <li>One partner owns 60% (brings more clients)</li>
+                    <li>Other partner owns 40% (provides technical expertise)</li>
+                    <li>Profits distributed according to ownership percentage</li>
+                    <li>Both partners protected from personal liability</li>
+                </ul>
+            </div>
+            
+            <h3>Choosing the Right Legal Form</h3>
+            
+            <div class="strategy-card">
+                <h4>Key Decision Factors</h4>
+                <div class="key-points">
+                    <strong>Consider These Questions:</strong>
+                    <ul>
+                        <li><strong>Liability Risk:</strong> How much personal risk are you willing to take?</li>
+                        <li><strong>Tax Implications:</strong> Do you want to avoid double taxation?</li>
+                        <li><strong>Capital Needs:</strong> Will you need to raise money from investors?</li>
+                        <li><strong>Control:</strong> How important is maintaining control vs. sharing decisions?</li>
+                        <li><strong>Complexity:</strong> How much administrative burden can you handle?</li>
+                        <li><strong>Growth Plans:</strong> Do you plan to expand or go public?</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="matrix-container">
+                <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+                    <tr style="background: #667eea; color: white;">
+                        <th style="padding: 15px; border: 1px solid #ddd;">Legal Form</th>
+                        <th style="padding: 15px; border: 1px solid #ddd;">Liability</th>
+                        <th style="padding: 15px; border: 1px solid #ddd;">Taxation</th>
+                        <th style="padding: 15px; border: 1px solid #ddd;">Capital Raising</th>
+                        <th style="padding: 15px; border: 1px solid #ddd;">Best For</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Sole Proprietorship</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Unlimited</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Personal</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Very Limited</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Freelancers, Small Services</td>
+                    </tr>
+                    <tr style="background: #f5f5f5;">
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Partnership</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Unlimited</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Pass-through</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Limited</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Professional Services</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">Corporation</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Limited</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Double</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Excellent</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Large Businesses, Startups</td>
+                    </tr>
+                    <tr style="background: #f5f5f5;">
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">LLC</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Limited</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Pass-through</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">Moderate</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">SMEs, Real Estate</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <h3>Evolution of Legal Form</h3>
+            <div class="key-points">
+                <p><strong>Many successful companies change legal forms as they grow:</strong></p>
+                <ul>
+                    <li><strong>Start:</strong> Sole proprietorship or partnership (simple, low cost)</li>
+                    <li><strong>Growth:</strong> LLC (liability protection, tax benefits)</li>
+                    <li><strong>Scale:</strong> Corporation (raise capital, go public)</li>
+                </ul>
+                <p><strong>Example:</strong> Facebook started as a partnership, became an LLC, then incorporated before going public.</p>
+            </div>
+        </div>
+        
+        <div id="activity" class="content-section">
+            <h2>👥 Activity: Organizational Design Challenge</h2>
+            
+            <div class="activity-section">
+                <h3>🎯 Activity Overview</h3>
+                <p><strong>Duration:</strong> 35-40 minutes</p>
+                <p><strong>Group Size:</strong> 4-5 students per group</p>
+                <p><strong>Objective:</strong> Apply organizational design principles to real business scenarios</p>
+                
+                <div class="timer-display" id="timerDisplay">35:00</div>
+                
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="startTimer(35)">Start 35-Min Timer</button>
+                    <button class="btn btn-secondary" onclick="resetTimer()">Reset Timer</button>
+                </div>
+            </div>
+            
+            <div class="group-card">
+                <h4>📋 Case Scenario: GreenTech Solutions</h4>
+                <p><strong>Background:</strong></p>
+                <p>GreenTech Solutions is a renewable energy company that started 5 years ago with 50 employees. They've grown rapidly to 500 employees and $200M annual revenue. The company is struggling with coordination, slow decision-making, and unclear responsibilities.</p>
+                
+                <p><strong>Current Situation:</strong></p>
+                <ul>
+                    <li><strong>Business Units:</strong> Solar panels, Wind turbines, Energy storage systems</li>
+                    <li><strong>Geographic Presence:</strong> North America, Europe, Asia-Pacific</li>
+                    <li><strong>Current Structure:</strong> Functional (all engineers in one dept, all sales in another)</li>
+                    <li><strong>Problems:</strong> Projects delayed, customers complaining, employees confused about roles</li>
+                </ul>
+                
+                <p><strong>Strategic Goals:</strong></p>
+                <ul>
+                    <li>Expand into new markets (Latin America, Africa)</li>
+                    <li>Develop innovative products faster</li>
+                    <li>Improve customer service</li>
+                    <li>Maintain cost efficiency</li>
+                </ul>
+                
+                <p><strong>Additional Context:</strong></p>
+                <ul>
+                    <li>Industry is highly competitive and fast-changing</li>
+                    <li>Different regions have different regulations and customer needs</li>
+                    <li>Company culture values innovation and sustainability</li>
+                    <li>Planning to go public in 2 years</li>
+                </ul>
+            </div>
+            
+            <div class="group-card">
+                <h4>📝 Group Tasks (25 minutes)</h4>
+                <ol>
+                    <li><strong>Structure Analysis (8 min):</strong>
+                        <ul>
+                            <li>What are the problems with the current functional structure?</li>
+                            <li>Which organizational structure would you recommend? (Functional, Divisional, Matrix, Network)</li>
+                            <li>Justify your choice based on strategy, environment, and company needs</li>
+                        </ul>
+                    </li>
+                    <li><strong>Design Your Structure (10 min):</strong>
+                        <ul>
+                            <li>Draw an organizational chart for your recommended structure</li>
+                            <li>Show reporting relationships and key positions</li>
+                            <li>Explain how different units will coordinate</li>
+                        </ul>
+                    </li>
+                    <li><strong>Control Systems (4 min):</strong>
+                        <ul>
+                            <li>Design 3 key performance metrics for each business unit</li>
+                            <li>How will you ensure coordination between units?</li>
+                        </ul>
+                    </li>
+                    <li><strong>Legal Form (3 min):</strong>
+                        <ul>
+                            <li>What legal form should GreenTech use for going public?</li>
+                            <li>What are the implications for structure and control?</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+            
+            <div class="group-card">
+                <h4>🎤 Presentation (10 minutes total)</h4>
+                <p>Each group presents their organizational design (2 minutes per group):</p>
+                <ul>
+                    <li><strong>Structure Choice:</strong> Which structure and why?</li>
+                    <li><strong>Organization Chart:</strong> Show your design visually</li>
+                    <li><strong>Key Benefits:</strong> How does this solve GreenTech's problems?</li>
+                    <li><strong>Implementation:</strong> What's the biggest challenge in making this change?</li>
+                </ul>
+            </div>
+            
+            <div class="group-card">
+                <h4>💡 Discussion Questions (After Presentations)</h4>
+                <ul>
+                    <li>Which group's structure best fits GreenTech's strategy? Why?</li>
+                    <li>How would you handle the transition from functional to your new structure?</li>
+                    <li>What control systems are most critical for success?</li>
+                    <li>How might the structure need to change as GreenTech grows to 2,000 employees?</li>
+                    <li>What role does company culture play in structure effectiveness?</li>
+                </ul>
+            </div>
+            
+            <div class="activity-section">
+                <h3>🏆 Evaluation Criteria</h3>
+                <div class="group-card">
+                    <ul>
+                        <li><strong>Strategic Alignment (35%):</strong> Structure supports company strategy and goals</li>
+                        <li><strong>Problem Solving (25%):</strong> Design addresses current organizational problems</li>
+                        <li><strong>Feasibility (20%):</strong> Realistic and implementable solution</li>
+                        <li><strong>Presentation (15%):</strong> Clear communication and visual design</li>
+                        <li><strong>Teamwork (5%):</strong> Equal participation and collaboration</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="activity-section">
+                <h3>📚 Learning Reflection</h3>
+                <div class="group-card">
+                    <h4>Individual Reflection (5 minutes)</h4>
+                    <p>After the activity, write brief answers to these questions:</p>
+                    <ul>
+                        <li>What was the most challenging part of designing an organizational structure?</li>
+                        <li>How does organizational design connect to strategy implementation?</li>
+                        <li>What would you do differently if you were actually implementing this change?</li>
+                        <li>Which control systems do you think are most important for organizational success?</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let timerInterval;
+        let timeRemaining = 2100;
+        
+        function showTab(tabName) {
+            const sections = document.querySelectorAll('.content-section');
+            const buttons = document.querySelectorAll('.tab-button');
+            
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        function startTimer(minutes) {
+            clearInterval(timerInterval);
+            timeRemaining = minutes * 60;
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('timerDisplay').innerHTML = "⏰ Time's Up!";
+                }
+            }, 1000);
+        }
+        
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('timerDisplay').textContent = display;
+        }
+        
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timeRemaining = 2100; // 35 minutes default
+            updateTimerDisplay();
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'993751d2a0dfdda3',t:'MTc2MTI4NjMxNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate-Level Strategies 2 - IS417 Finals</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100%;
+        }
+        
+        html {
+            height: 100%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            color: #667eea;
+            font-size: 2.5em;
+        }
+        
+        .header p {
+            margin: 5px 0;
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px 25px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tab-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        .tab-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .content-section {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .content-section h2 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .content-section h3 {
+            color: #764ba2;
+            margin-top: 30px;
+            font-size: 1.5em;
+        }
+        
+        .strategy-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+        }
+        
+        .strategy-card h4 {
+            margin-top: 0;
+            color: #667eea;
+            font-size: 1.3em;
+        }
+        
+        .case-study {
+            background: #fff9e6;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+        }
+        
+        .case-study h4 {
+            margin-top: 0;
+            color: #f57c00;
+            font-size: 1.3em;
+        }
+        
+        .key-points {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .key-points ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        
+        .key-points li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        
+        .matrix-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        .bcg-matrix {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .matrix-quadrant {
+            padding: 25px;
+            border-radius: 10px;
+            min-height: 150px;
+        }
+        
+        .star {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+        }
+        
+        .question-mark {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+        }
+        
+        .cash-cow {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+        }
+        
+        .dog {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+        }
+        
+        .activity-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .activity-section h3 {
+            color: white;
+            margin-top: 0;
+        }
+        
+        .group-card {
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .group-card h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        
+        .timer-display {
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        .quiz-container {
+            margin: 20px 0;
+        }
+        
+        .quiz-question {
+            background: #f5f7fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .quiz-options {
+            margin: 15px 0;
+        }
+        
+        .quiz-option {
+            display: block;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .quiz-option.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+        
+        .quiz-option.incorrect {
+            background: #f44336;
+            color: white;
+            border-color: #f44336;
+        }
+        
+        .feedback {
+            margin-top: 10px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .feedback.show {
+            display: block;
+        }
+        
+        .feedback.correct {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .feedback.incorrect {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .tab-button {
+                min-width: 100%;
+            }
+            
+            .content-section {
+                padding: 20px;
+            }
+            
+            .bcg-matrix {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Corporate-Level Strategies 2</h1>
+            <p><strong>IS417 Finals: Strategic Management and Acquisition</strong></p>
+            <p>Lecturer: MK Basa | Week 5</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="tab-button active" onclick="showTab('diversification')">🎯 Diversification</button>
+            <button class="tab-button" onclick="showTab('downsizing')">📉 Downsizing</button>
+            <button class="tab-button" onclick="showTab('portfolio')">📈 Portfolio Planning</button>
+            <button class="tab-button" onclick="showTab('activity')">👥 Group Activity</button>
+        </div>
+        
+        <div id="diversification" class="content-section active">
+            <h2>🎯 Diversification Strategies</h2>
+            
+            <p><strong>What is Diversification?</strong><br>
+            Diversification is when a company expands into new products, services, or markets to reduce risk and increase growth opportunities. Think of it as "not putting all your eggs in one basket."</p>
+            
+            <h3>Types of Diversification</h3>
+            
+            <div class="strategy-card">
+                <h4>1. Related Diversification (Concentric)</h4>
+                <p><strong>Definition:</strong> Expanding into businesses that share similarities with your current operations.</p>
+                <p><strong>Key Benefit:</strong> Leverage existing capabilities, resources, and knowledge.</p>
+                <div class="key-points">
+                    <strong>✅ Advantages:</strong>
+                    <ul>
+                        <li>Synergy between businesses (shared technology, distribution, marketing)</li>
+                        <li>Lower risk due to familiar territory</li>
+                        <li>Economies of scope</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Disney</h4>
+                <p><strong>Original Business:</strong> Animation and theme parks</p>
+                <p><strong>Related Diversification:</strong></p>
+                <ul>
+                    <li>Acquired Pixar (animation expertise)</li>
+                    <li>Acquired Marvel (entertainment content)</li>
+                    <li>Launched Disney+ (content distribution)</li>
+                    <li>Created merchandise and consumer products</li>
+                </ul>
+                <p><strong>Why it worked:</strong> All businesses revolve around entertainment and storytelling. Disney can use the same characters across movies, theme parks, merchandise, and streaming—creating massive synergy!</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>2. Unrelated Diversification (Conglomerate)</h4>
+                <p><strong>Definition:</strong> Expanding into completely different industries with no obvious connection.</p>
+                <p><strong>Key Benefit:</strong> Spread risk across different markets and economic cycles.</p>
+                <div class="key-points">
+                    <strong>✅ Advantages:</strong>
+                    <ul>
+                        <li>Financial risk reduction (if one industry fails, others may thrive)</li>
+                        <li>Access to new growth opportunities</li>
+                        <li>Portfolio diversification</li>
+                    </ul>
+                    <strong>⚠️ Challenges:</strong>
+                    <ul>
+                        <li>Difficult to manage diverse businesses</li>
+                        <li>No synergy between units</li>
+                        <li>Requires different expertise for each business</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Samsung</h4>
+                <p><strong>Diverse Business Units:</strong></p>
+                <ul>
+                    <li>Electronics (smartphones, TVs, appliances)</li>
+                    <li>Heavy industries (shipbuilding, construction)</li>
+                    <li>Financial services (insurance, credit cards)</li>
+                    <li>Chemicals and pharmaceuticals</li>
+                    <li>Theme parks and hotels</li>
+                </ul>
+                <p><strong>Strategy:</strong> Samsung spreads risk across multiple industries. When electronics face tough competition, other divisions can still generate profit.</p>
+            </div>
+            
+            <h3>When Should Companies Diversify?</h3>
+            <div class="key-points">
+                <ul>
+                    <li><strong>Core business is mature:</strong> Limited growth in current market</li>
+                    <li><strong>Excess resources:</strong> Cash, capabilities, or capacity to invest elsewhere</li>
+                    <li><strong>Risk reduction:</strong> Current business is too dependent on one market</li>
+                    <li><strong>Opportunity identification:</strong> Attractive markets with growth potential</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="downsizing" class="content-section">
+            <h2>📉 Downsizing Strategies</h2>
+            
+            <p><strong>What is Downsizing?</strong><br>
+            Downsizing (also called retrenchment) is a strategy to reduce the size or scope of a company's operations to improve efficiency, cut costs, or refocus on core competencies.</p>
+            
+            <h3>Types of Downsizing Strategies</h3>
+            
+            <div class="strategy-card">
+                <h4>1. Turnaround Strategy</h4>
+                <p><strong>Definition:</strong> Quick actions to reverse declining performance and return to profitability.</p>
+                <p><strong>When to use:</strong> Company is struggling but still has viable core business.</p>
+                <div class="key-points">
+                    <strong>Common Actions:</strong>
+                    <ul>
+                        <li>Cost reduction (layoffs, closing facilities)</li>
+                        <li>Asset reduction (selling non-core assets)</li>
+                        <li>Revenue generation (new products, pricing changes)</li>
+                        <li>Operational efficiency improvements</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Starbucks (2008-2009)</h4>
+                <p><strong>Problem:</strong> Over-expansion led to declining quality and customer experience. Stock price dropped 75%.</p>
+                <p><strong>Turnaround Actions by Howard Schultz:</strong></p>
+                <ul>
+                    <li>Closed 600 underperforming stores</li>
+                    <li>Shut down all stores for 3 hours to retrain baristas</li>
+                    <li>Refocused on coffee quality and customer experience</li>
+                    <li>Introduced new products (Pike Place Roast)</li>
+                    <li>Invested in technology (mobile ordering)</li>
+                </ul>
+                <p><strong>Result:</strong> Starbucks recovered and became more profitable than ever!</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>2. Divestiture Strategy</h4>
+                <p><strong>Definition:</strong> Selling off a business unit or division to another company.</p>
+                <p><strong>When to use:</strong> Business unit doesn't fit strategy or is underperforming.</p>
+                <div class="key-points">
+                    <strong>Reasons for Divestiture:</strong>
+                    <ul>
+                        <li>Raise cash for core business investments</li>
+                        <li>Exit unprofitable or non-strategic markets</li>
+                        <li>Focus on core competencies</li>
+                        <li>Regulatory requirements (antitrust)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: eBay & PayPal (2015)</h4>
+                <p><strong>Situation:</strong> eBay owned PayPal but both businesses had different growth trajectories.</p>
+                <p><strong>Decision:</strong> Spin off PayPal as a separate company.</p>
+                <p><strong>Rationale:</strong></p>
+                <ul>
+                    <li>PayPal could partner with eBay's competitors (Amazon, etc.)</li>
+                    <li>Each company could focus on its own strategy</li>
+                    <li>Unlock shareholder value</li>
+                </ul>
+                <p><strong>Result:</strong> PayPal's value grew significantly as an independent company, now worth more than eBay!</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>3. Liquidation Strategy</h4>
+                <p><strong>Definition:</strong> Closing down the business entirely and selling all assets.</p>
+                <p><strong>When to use:</strong> Company cannot be saved; liquidation provides better value than continuing operations.</p>
+                <p><strong>Last resort option</strong> when turnaround and divestiture are not viable.</p>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Blockbuster (2010)</h4>
+                <p><strong>Problem:</strong> Failed to adapt to digital streaming; couldn't compete with Netflix.</p>
+                <p><strong>Outcome:</strong> Filed for bankruptcy and liquidated all stores.</p>
+                <p><strong>Lesson:</strong> Sometimes businesses become obsolete due to technological disruption. Liquidation was the only option.</p>
+            </div>
+            
+            <h3>Key Considerations for Downsizing</h3>
+            <div class="key-points">
+                <ul>
+                    <li><strong>Employee impact:</strong> Layoffs affect morale and company reputation</li>
+                    <li><strong>Customer relationships:</strong> Ensure service quality doesn't suffer</li>
+                    <li><strong>Strategic focus:</strong> Use downsizing to refocus on what you do best</li>
+                    <li><strong>Communication:</strong> Be transparent with stakeholders</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="portfolio" class="content-section">
+            <h2>📈 Portfolio Planning</h2>
+            
+            <p><strong>What is Portfolio Planning?</strong><br>
+            Portfolio planning helps companies manage multiple business units by analyzing which ones to invest in, maintain, or divest. It's like managing an investment portfolio—you want the right mix of businesses.</p>
+            
+            <h3>BCG Growth-Share Matrix</h3>
+            <p>The most famous portfolio planning tool, developed by Boston Consulting Group. It categorizes business units based on market growth rate and relative market share.</p>
+            
+            <div class="bcg-matrix">
+                <div class="matrix-quadrant star">
+                    <h4>⭐ STARS</h4>
+                    <p><strong>High Growth + High Market Share</strong></p>
+                    <p><strong>Strategy:</strong> Invest heavily to maintain leadership</p>
+                    <p><strong>Characteristics:</strong></p>
+                    <ul>
+                        <li>Require significant cash investment</li>
+                        <li>Generate substantial revenue</li>
+                        <li>Future cash cows</li>
+                    </ul>
+                    <p><strong>Example:</strong> iPhone for Apple (2007-2015)</p>
+                </div>
+                
+                <div class="matrix-quadrant question-mark">
+                    <h4>❓ QUESTION MARKS</h4>
+                    <p><strong>High Growth + Low Market Share</strong></p>
+                    <p><strong>Strategy:</strong> Invest to grow or divest</p>
+                    <p><strong>Characteristics:</strong></p>
+                    <ul>
+                        <li>High uncertainty</li>
+                        <li>Require heavy investment</li>
+                        <li>May become stars or fail</li>
+                    </ul>
+                    <p><strong>Example:</strong> Google Glass (failed), Android (became a star)</p>
+                </div>
+                
+                <div class="matrix-quadrant cash-cow">
+                    <h4>🐄 CASH COWS</h4>
+                    <p><strong>Low Growth + High Market Share</strong></p>
+                    <p><strong>Strategy:</strong> Harvest cash to fund other units</p>
+                    <p><strong>Characteristics:</strong></p>
+                    <ul>
+                        <li>Generate more cash than they consume</li>
+                        <li>Mature, stable markets</li>
+                        <li>Require minimal investment</li>
+                    </ul>
+                    <p><strong>Example:</strong> Microsoft Office, Coca-Cola Classic</p>
+                </div>
+                
+                <div class="matrix-quadrant dog">
+                    <h4>🐕 DOGS</h4>
+                    <p><strong>Low Growth + Low Market Share</strong></p>
+                    <p><strong>Strategy:</strong> Divest or liquidate</p>
+                    <p><strong>Characteristics:</strong></p>
+                    <ul>
+                        <li>Low profitability</li>
+                        <li>Tie up resources</li>
+                        <li>Limited future potential</li>
+                    </ul>
+                    <p><strong>Example:</strong> Yahoo's search engine, BlackBerry phones</p>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Analysis: Procter & Gamble (P&G)</h4>
+                <p><strong>Challenge:</strong> P&G had over 170 brands—too many to manage effectively.</p>
+                <p><strong>Portfolio Strategy (2014-2016):</strong></p>
+                <ul>
+                    <li><strong>Kept 65-70 core brands</strong> (Stars & Cash Cows): Tide, Pampers, Gillette, Oral-B</li>
+                    <li><strong>Divested 100+ brands</strong> (Dogs & weak Question Marks): Duracell (sold to Berkshire Hathaway), beauty brands</li>
+                    <li><strong>Result:</strong> More focused company, higher profit margins, better innovation</li>
+                </ul>
+                <p><strong>Lesson:</strong> Sometimes less is more. Focus on what you do best!</p>
+            </div>
+            
+            <h3>GE-McKinsey Nine-Box Matrix</h3>
+            <p>A more sophisticated tool that considers industry attractiveness and business unit strength.</p>
+            
+            <div class="strategy-card">
+                <h4>How It Works</h4>
+                <p><strong>Two Dimensions:</strong></p>
+                <ul>
+                    <li><strong>Industry Attractiveness:</strong> Market size, growth rate, profitability, competition</li>
+                    <li><strong>Business Unit Strength:</strong> Market share, brand strength, capabilities, cost position</li>
+                </ul>
+                <p><strong>Strategic Recommendations:</strong></p>
+                <ul>
+                    <li><strong>High-High:</strong> Invest for growth</li>
+                    <li><strong>Medium-Medium:</strong> Selective investment</li>
+                    <li><strong>Low-Low:</strong> Harvest or divest</li>
+                </ul>
+            </div>
+            
+            <h3>Key Principles of Portfolio Management</h3>
+            <div class="key-points">
+                <ul>
+                    <li><strong>Balance:</strong> Mix of growth businesses (stars, question marks) and cash generators (cash cows)</li>
+                    <li><strong>Resource Allocation:</strong> Invest in high-potential units, harvest mature ones</li>
+                    <li><strong>Strategic Fit:</strong> Ensure businesses align with corporate strategy</li>
+                    <li><strong>Regular Review:</strong> Markets change—reassess portfolio periodically</li>
+                    <li><strong>Synergy:</strong> Look for opportunities where businesses can support each other</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="activity" class="content-section">
+            <h2>👥 Group Activity: Corporate Strategy Challenge</h2>
+            
+            <div class="activity-section">
+                <h3>🎯 Activity Overview</h3>
+                <p><strong>Duration:</strong> 30-40 minutes</p>
+                <p><strong>Group Size:</strong> 4-5 students per group</p>
+                <p><strong>Objective:</strong> Evaluate corporate strategy decisions for a real company scenario</p>
+                
+                <div class="timer-display" id="timerDisplay">30:00</div>
+                
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="startTimer(30)">Start 30-Min Timer</button>
+                    <button class="btn btn-secondary" onclick="resetTimer()">Reset Timer</button>
+                </div>
+            </div>
+            
+            <div class="group-card">
+                <h4>📋 Case Scenario: TechVenture Corporation</h4>
+                <p><strong>Background:</strong></p>
+                <p>TechVenture is a mid-sized technology company founded in 2010. Their core business is enterprise software (CRM systems) with $500M annual revenue and 15% market share. The company is facing strategic decisions about its future direction.</p>
+                
+                <p><strong>Current Business Units:</strong></p>
+                <ul>
+                    <li><strong>Enterprise CRM Software (Core):</strong> $500M revenue, 15% market share, 5% annual growth</li>
+                    <li><strong>Mobile App Development:</strong> $50M revenue, 3% market share, 25% annual growth</li>
+                    <li><strong>Cloud Storage Services:</strong> $30M revenue, 1% market share, 40% annual growth (highly competitive)</li>
+                    <li><strong>Hardware Division (tablets):</strong> $20M revenue, 0.5% market share, -5% annual growth</li>
+                </ul>
+                
+                <p><strong>Strategic Options Being Considered:</strong></p>
+                <ol>
+                    <li>Acquire a small AI startup ($100M) to add AI features to CRM (related diversification)</li>
+                    <li>Enter the food delivery market by acquiring a local delivery company (unrelated diversification)</li>
+                    <li>Sell the hardware division (divestiture)</li>
+                    <li>Double investment in cloud storage to compete with Amazon and Google</li>
+                    <li>Close mobile app development and focus only on core CRM business (downsizing)</li>
+                </ol>
+            </div>
+            
+            <div class="group-card">
+                <h4>📝 Group Tasks (20 minutes)</h4>
+                <ol>
+                    <li><strong>BCG Matrix Analysis (5 min):</strong> Classify each business unit as Star, Question Mark, Cash Cow, or Dog. Justify your classification.</li>
+                    <li><strong>Strategy Evaluation (10 min):</strong> For each of the 5 strategic options:
+                        <ul>
+                            <li>Identify the strategy type (diversification, downsizing, etc.)</li>
+                            <li>List 2 advantages and 2 disadvantages</li>
+                            <li>Rate it from 1-5 (1=poor, 5=excellent)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Recommendation (5 min):</strong> Choose the TOP 2 strategies TechVenture should pursue. Explain why in 3-4 sentences.</li>
+                </ol>
+            </div>
+            
+            <div class="group-card">
+                <h4>🎤 Presentation (10 minutes total)</h4>
+                <p>Each group presents their recommendations (2 minutes per group):</p>
+                <ul>
+                    <li>Show your BCG Matrix classification</li>
+                    <li>Present your top 2 recommended strategies</li>
+                    <li>Explain your reasoning</li>
+                    <li>Be prepared to defend your choices!</li>
+                </ul>
+            </div>
+            
+            <div class="group-card">
+                <h4>💡 Discussion Questions (After Presentations)</h4>
+                <ul>
+                    <li>Why did different groups choose different strategies?</li>
+                    <li>What assumptions did you make about TechVenture's resources and capabilities?</li>
+                    <li>How would your recommendations change if TechVenture had $1 billion in cash reserves?</li>
+                    <li>What risks did you identify for your recommended strategies?</li>
+                </ul>
+            </div>
+            
+            <div class="activity-section">
+                <h3>🏆 Evaluation Criteria</h3>
+                <div class="group-card">
+                    <ul>
+                        <li><strong>Analysis Quality (40%):</strong> Correct use of frameworks, logical reasoning</li>
+                        <li><strong>Strategic Thinking (30%):</strong> Consideration of risks, resources, and fit</li>
+                        <li><strong>Presentation (20%):</strong> Clarity, organization, and persuasiveness</li>
+                        <li><strong>Teamwork (10%):</strong> Equal participation and collaboration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let timerInterval;
+        let timeRemaining = 1800;
+        
+        function showTab(tabName) {
+            const sections = document.querySelectorAll('.content-section');
+            const buttons = document.querySelectorAll('.tab-button');
+            
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        function startTimer(minutes) {
+            clearInterval(timerInterval);
+            timeRemaining = minutes * 60;
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('timerDisplay').innerHTML = "⏰ Time's Up!";
+                }
+            }, 1000);
+        }
+        
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('timerDisplay').textContent = display;
+        }
+        
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timeRemaining = 1800;
+            updateTimerDisplay();
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9937470aa395b473',t:'MTc2MTI4NTg3NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

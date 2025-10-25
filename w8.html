@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mergers and Acquisitions - IS417 Finals</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100%;
+        }
+        
+        html {
+            height: 100%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            color: #667eea;
+            font-size: 2.5em;
+        }
+        
+        .header p {
+            margin: 5px 0;
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            flex: 1;
+            min-width: 180px;
+            padding: 15px 20px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tab-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        .tab-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .content-section {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .content-section h2 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .content-section h3 {
+            color: #764ba2;
+            margin-top: 30px;
+            font-size: 1.5em;
+        }
+        
+        .strategy-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+        }
+        
+        .strategy-card h4 {
+            margin-top: 0;
+            color: #667eea;
+            font-size: 1.3em;
+        }
+        
+        .case-study {
+            background: #fff9e6;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+        }
+        
+        .case-study h4 {
+            margin-top: 0;
+            color: #f57c00;
+            font-size: 1.3em;
+        }
+        
+        .key-points {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .key-points ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        
+        .key-points li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .comparison-card {
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .merger-card {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+        }
+        
+        .acquisition-card {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+        }
+        
+        .process-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .timeline-step {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .activity-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .activity-section h3 {
+            color: white;
+            margin-top: 0;
+        }
+        
+        .group-card {
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .group-card h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        
+        .timer-display {
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .warning-box {
+            background: #ffebee;
+            border-left: 5px solid #f44336;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-box h4 {
+            color: #c62828;
+            margin-top: 0;
+        }
+        
+        .success-box {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .success-box h4 {
+            color: #2e7d32;
+            margin-top: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .tab-button {
+                min-width: 100%;
+            }
+            
+            .content-section {
+                padding: 20px;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤝 Mergers and Acquisitions</h1>
+            <p><strong>IS417 Finals: Strategic Management and Acquisition</strong></p>
+            <p>Lecturer: MK Basa | Week 8</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="tab-button active" onclick="showTab('definitions')">📚 Definitions</button>
+            <button class="tab-button" onclick="showTab('reasons')">🎯 Reasons for M&A</button>
+            <button class="tab-button" onclick="showTab('process')">⚙️ M&A Process</button>
+            <button class="tab-button" onclick="showTab('legal')">⚖️ Legal & Regulatory</button>
+            <button class="tab-button" onclick="showTab('diligence')">🔍 Due Diligence</button>
+            <button class="tab-button" onclick="showTab('activity')">👥 Group Activity</button>
+            <button class="tab-button" onclick="showTab('final-assessment')">🎓 Final Assessment</button>
+        </div>
+        
+        <div id="definitions" class="content-section active">
+            <h2>📚 Definition of Mergers and Acquisitions</h2>
+            
+            <p><strong>What are Mergers and Acquisitions (M&A)?</strong><br>
+            M&A refers to the consolidation of companies or assets through various financial transactions. Think of it as companies "joining forces" - either as equals (merger) or when one company takes control of another (acquisition).</p>
+            
+            <h3>Key Definitions</h3>
+            
+            <div class="comparison-grid">
+                <div class="comparison-card merger-card">
+                    <h4>🤝 MERGER</h4>
+                    <p><strong>Definition:</strong> Two companies combine to form a new, single entity</p>
+                    <p><strong>Key Features:</strong></p>
+                    <ul style="text-align: left;">
+                        <li>Both companies cease to exist</li>
+                        <li>New company is formed</li>
+                        <li>Usually "equals" combining</li>
+                        <li>Shareholders of both companies become shareholders of new entity</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-card acquisition-card">
+                    <h4>🏢 ACQUISITION</h4>
+                    <p><strong>Definition:</strong> One company purchases another company</p>
+                    <p><strong>Key Features:</strong></p>
+                    <ul style="text-align: left;">
+                        <li>Acquiring company survives</li>
+                        <li>Target company may cease to exist</li>
+                        <li>Clear buyer and seller</li>
+                        <li>Target shareholders receive cash or acquirer's stock</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Disney + Pixar (2006)</h4>
+                <p><strong>Type:</strong> Acquisition</p>
+                <p><strong>Details:</strong> Disney acquired Pixar for $7.4 billion</p>
+                <p><strong>Structure:</strong></p>
+                <ul>
+                    <li>Disney remained as the surviving company</li>
+                    <li>Pixar became a subsidiary of Disney</li>
+                    <li>Pixar shareholders received Disney stock</li>
+                    <li>Steve Jobs became Disney's largest individual shareholder</li>
+                </ul>
+                <p><strong>Outcome:</strong> Disney gained access to Pixar's animation technology and creative talent, leading to hits like "Frozen" and "Moana"</p>
+            </div>
+            
+            <h3>Types of M&A Transactions</h3>
+            
+            <div class="strategy-card">
+                <h4>1. Horizontal M&A</h4>
+                <p><strong>Definition:</strong> Companies in the same industry and at the same stage of production</p>
+                <p><strong>Purpose:</strong> Increase market share, reduce competition, achieve economies of scale</p>
+                <p><strong>Example:</strong> Facebook acquiring Instagram (both social media platforms)</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>2. Vertical M&A</h4>
+                <p><strong>Definition:</strong> Companies at different stages of the supply chain</p>
+                <p><strong>Types:</strong></p>
+                <ul>
+                    <li><strong>Forward Integration:</strong> Acquiring customers/distributors</li>
+                    <li><strong>Backward Integration:</strong> Acquiring suppliers</li>
+                </ul>
+                <p><strong>Example:</strong> Netflix creating original content (backward integration into content production)</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>3. Conglomerate M&A</h4>
+                <p><strong>Definition:</strong> Companies in completely different industries</p>
+                <p><strong>Purpose:</strong> Diversification, risk reduction, financial synergies</p>
+                <p><strong>Example:</strong> Amazon acquiring Whole Foods (tech company + grocery retailer)</p>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Exxon + Mobil (1999)</h4>
+                <p><strong>Type:</strong> Horizontal Merger</p>
+                <p><strong>Value:</strong> $81 billion (largest merger at the time)</p>
+                <p><strong>Rationale:</strong></p>
+                <ul>
+                    <li>Create world's largest oil company</li>
+                    <li>Combine exploration and refining capabilities</li>
+                    <li>Achieve $2.8 billion in annual cost savings</li>
+                    <li>Better compete with national oil companies</li>
+                </ul>
+                <p><strong>Structure:</strong> "Merger of equals" but Exxon was slightly larger, so it became ExxonMobil</p>
+                <p><strong>Result:</strong> Created energy giant with operations in 200+ countries</p>
+            </div>
+            
+            <h3>M&A vs Other Corporate Actions</h3>
+            
+            <table class="comparison-table">
+                <tr>
+                    <th>Transaction Type</th>
+                    <th>Definition</th>
+                    <th>Control Change</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><strong>Merger</strong></td>
+                    <td>Two companies combine into one</td>
+                    <td>Yes - new entity</td>
+                    <td>Exxon + Mobil</td>
+                </tr>
+                <tr>
+                    <td><strong>Acquisition</strong></td>
+                    <td>One company buys another</td>
+                    <td>Yes - to acquirer</td>
+                    <td>Disney + Pixar</td>
+                </tr>
+                <tr>
+                    <td><strong>Joint Venture</strong></td>
+                    <td>Two companies create new entity together</td>
+                    <td>No - shared control</td>
+                    <td>Sony Ericsson</td>
+                </tr>
+                <tr>
+                    <td><strong>Strategic Alliance</strong></td>
+                    <td>Partnership without ownership change</td>
+                    <td>No</td>
+                    <td>Starbucks + Spotify</td>
+                </tr>
+                <tr>
+                    <td><strong>Spin-off</strong></td>
+                    <td>Company creates independent subsidiary</td>
+                    <td>Yes - to shareholders</td>
+                    <td>PayPal from eBay</td>
+                </tr>
+            </table>
+            
+            <h3>Key M&A Terminology</h3>
+            
+            <div class="key-points">
+                <strong>Essential Terms to Know:</strong>
+                <ul>
+                    <li><strong>Target Company:</strong> The company being acquired</li>
+                    <li><strong>Acquirer/Bidder:</strong> The company making the acquisition</li>
+                    <li><strong>Premium:</strong> Amount paid above market price</li>
+                    <li><strong>Synergies:</strong> Expected benefits from combining companies</li>
+                    <li><strong>Hostile Takeover:</strong> Acquisition against target's management wishes</li>
+                    <li><strong>Friendly Deal:</strong> Acquisition supported by target's management</li>
+                    <li><strong>White Knight:</strong> Friendly acquirer that rescues target from hostile bid</li>
+                    <li><strong>Poison Pill:</strong> Defense mechanism to prevent hostile takeover</li>
+                </ul>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Hostile vs Friendly Takeover</h4>
+                <p><strong>Hostile Example: Xerox vs HP (2019-2020)</strong></p>
+                <ul>
+                    <li>Xerox offered $35 billion for HP</li>
+                    <li>HP's board rejected the offer</li>
+                    <li>Xerox threatened proxy fight to replace HP's board</li>
+                    <li>COVID-19 pandemic caused Xerox to abandon the bid</li>
+                </ul>
+                
+                <p><strong>Friendly Example: Microsoft + LinkedIn (2016)</strong></p>
+                <ul>
+                    <li>Microsoft offered $26.2 billion</li>
+                    <li>LinkedIn's board unanimously approved</li>
+                    <li>Smooth negotiation and integration process</li>
+                    <li>LinkedIn maintained its brand and culture</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="reasons" class="content-section">
+            <h2>🎯 Reasons for Mergers and Acquisitions</h2>
+            
+            <p><strong>Why do companies pursue M&A?</strong><br>
+            Companies engage in M&A for various strategic, financial, and operational reasons. Understanding these motivations is crucial for evaluating whether an M&A deal makes sense.</p>
+            
+            <h3>Strategic Reasons</h3>
+            
+            <div class="strategy-card">
+                <h4>1. Market Power and Competitive Advantage</h4>
+                <p><strong>Goal:</strong> Increase market share and reduce competition</p>
+                <div class="key-points">
+                    <strong>Benefits:</strong>
+                    <ul>
+                        <li>Higher pricing power</li>
+                        <li>Barriers to entry for competitors</li>
+                        <li>Dominant market position</li>
+                        <li>Better negotiating power with suppliers</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Facebook's Acquisition Strategy</h4>
+                <p><strong>Instagram (2012):</strong> $1 billion</p>
+                <ul>
+                    <li>Eliminated growing competitor in photo sharing</li>
+                    <li>Gained mobile-first platform and young users</li>
+                    <li>Now worth $100+ billion</li>
+                </ul>
+                
+                <p><strong>WhatsApp (2014):</strong> $19 billion</p>
+                <ul>
+                    <li>Dominated messaging market globally</li>
+                    <li>Prevented competitors from acquiring it</li>
+                    <li>Expanded international presence</li>
+                </ul>
+                
+                <p><strong>Strategic Result:</strong> Facebook (now Meta) controls 3 of the top 5 social media platforms globally</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>2. Access to New Markets and Customers</h4>
+                <p><strong>Goal:</strong> Expand geographic reach or enter new customer segments</p>
+                <div class="key-points">
+                    <strong>Advantages:</strong>
+                    <ul>
+                        <li>Faster market entry than organic growth</li>
+                        <li>Established customer relationships</li>
+                        <li>Local market knowledge</li>
+                        <li>Distribution networks</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Uber's Global Expansion</h4>
+                <p><strong>Challenge:</strong> Enter international markets quickly</p>
+                <p><strong>M&A Strategy:</strong></p>
+                <ul>
+                    <li><strong>Careem (Middle East):</strong> $3.1 billion - gained 15 countries</li>
+                    <li><strong>Cornershop (Latin America):</strong> $1.4 billion - grocery delivery</li>
+                    <li><strong>Postmates (US):</strong> $2.65 billion - food delivery expansion</li>
+                </ul>
+                <p><strong>Result:</strong> Uber operates in 70+ countries, much faster than building from scratch</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>3. Technology and Innovation Acquisition</h4>
+                <p><strong>Goal:</strong> Acquire new technologies, patents, or innovative capabilities</p>
+                <div class="key-points">
+                    <strong>Benefits:</strong>
+                    <ul>
+                        <li>Faster innovation than internal R&D</li>
+                        <li>Access to specialized talent</li>
+                        <li>Intellectual property rights</li>
+                        <li>Competitive technological advantage</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Google's Innovation Acquisitions</h4>
+                <p><strong>YouTube (2006):</strong> $1.65 billion</p>
+                <ul>
+                    <li>Gained video platform technology</li>
+                    <li>Entered online video market</li>
+                    <li>Now generates $20+ billion annually</li>
+                </ul>
+                
+                <p><strong>Android (2005):</strong> $50 million</p>
+                <ul>
+                    <li>Acquired mobile operating system</li>
+                    <li>Competed with Apple's iOS</li>
+                    <li>Now powers 70%+ of smartphones globally</li>
+                </ul>
+                
+                <p><strong>DeepMind (2014):</strong> $500 million</p>
+                <ul>
+                    <li>Advanced AI and machine learning capabilities</li>
+                    <li>Breakthrough in healthcare and gaming AI</li>
+                    <li>Powers Google's AI initiatives</li>
+                </ul>
+            </div>
+            
+            <h3>Financial Reasons</h3>
+            
+            <div class="strategy-card">
+                <h4>1. Economies of Scale and Scope</h4>
+                <p><strong>Economies of Scale:</strong> Lower per-unit costs through larger volume</p>
+                <p><strong>Economies of Scope:</strong> Cost savings from producing multiple products together</p>
+                <div class="key-points">
+                    <strong>Cost Savings Areas:</strong>
+                    <ul>
+                        <li>Manufacturing and operations</li>
+                        <li>Research and development</li>
+                        <li>Marketing and advertising</li>
+                        <li>Administrative functions</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>2. Financial Synergies</h4>
+                <p><strong>Goal:</strong> Improve financial performance through combination</p>
+                <div class="key-points">
+                    <strong>Types:</strong>
+                    <ul>
+                        <li><strong>Revenue Synergies:</strong> Cross-selling, new products</li>
+                        <li><strong>Cost Synergies:</strong> Eliminate duplicate functions</li>
+                        <li><strong>Tax Benefits:</strong> Optimize tax structure</li>
+                        <li><strong>Capital Efficiency:</strong> Better use of assets</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Disney + 21st Century Fox (2019)</h4>
+                <p><strong>Deal Value:</strong> $71.3 billion</p>
+                <p><strong>Strategic Rationale:</strong></p>
+                <ul>
+                    <li><strong>Content Library:</strong> Gained X-Men, Avatar, The Simpsons</li>
+                    <li><strong>Streaming Wars:</strong> Content for Disney+ launch</li>
+                    <li><strong>International Expansion:</strong> Fox's global distribution</li>
+                    <li><strong>Cost Synergies:</strong> $2 billion annual savings target</li>
+                </ul>
+                <p><strong>Revenue Synergies:</strong></p>
+                <ul>
+                    <li>Marvel characters (X-Men) back to Marvel Studios</li>
+                    <li>More content for Disney+ streaming service</li>
+                    <li>Cross-promotion across Disney properties</li>
+                </ul>
+                <p><strong>Result:</strong> Disney+ reached 100+ million subscribers in 16 months</p>
+            </div>
+            
+            <h3>Operational Reasons</h3>
+            
+            <div class="strategy-card">
+                <h4>1. Vertical Integration</h4>
+                <p><strong>Goal:</strong> Control more of the supply chain</p>
+                <div class="key-points">
+                    <strong>Benefits:</strong>
+                    <ul>
+                        <li>Better quality control</li>
+                        <li>Reduced supplier dependence</li>
+                        <li>Cost savings</li>
+                        <li>Faster time to market</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Tesla's Vertical Integration</h4>
+                <p><strong>SolarCity (2016):</strong> $2.6 billion</p>
+                <ul>
+                    <li>Integrated solar panel manufacturing</li>
+                    <li>Created complete sustainable energy ecosystem</li>
+                    <li>Solar + battery + electric vehicle synergy</li>
+                </ul>
+                
+                <p><strong>Battery Technology Acquisitions:</strong></p>
+                <ul>
+                    <li>Maxwell Technologies - battery technology</li>
+                    <li>Hibar Systems - battery manufacturing equipment</li>
+                    <li>Goal: Control critical battery supply chain</li>
+                </ul>
+                
+                <p><strong>Strategic Advantage:</strong> Less dependence on suppliers, better margins, faster innovation</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>2. Talent and Capabilities Acquisition</h4>
+                <p><strong>Goal:</strong> Acquire skilled workforce and organizational capabilities</p>
+                <div class="key-points">
+                    <strong>"Acqui-hiring" Benefits:</strong>
+                    <ul>
+                        <li>Specialized technical skills</li>
+                        <li>Industry expertise</li>
+                        <li>Leadership talent</li>
+                        <li>Organizational culture</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Common M&A Motivations - Success vs Failure</h3>
+            
+            <div class="success-box">
+                <h4>✅ High Success Rate Motivations</h4>
+                <ul>
+                    <li><strong>Horizontal consolidation</strong> in fragmented industries</li>
+                    <li><strong>Acquiring complementary capabilities</strong> or technologies</li>
+                    <li><strong>Geographic expansion</strong> with local market knowledge</li>
+                    <li><strong>Vertical integration</strong> for supply chain control</li>
+                </ul>
+            </div>
+            
+            <div class="warning-box">
+                <h4>❌ High Failure Rate Motivations</h4>
+                <ul>
+                    <li><strong>Diversification</strong> into unrelated businesses</li>
+                    <li><strong>Empire building</strong> by management</li>
+                    <li><strong>Following competitors</strong> without clear strategy</li>
+                    <li><strong>Overconfidence</strong> in integration abilities</li>
+                </ul>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 M&A Failure Example: AOL + Time Warner (2001)</h4>
+                <p><strong>Deal Value:</strong> $165 billion (largest merger in history at the time)</p>
+                <p><strong>Stated Rationale:</strong></p>
+                <ul>
+                    <li>Combine internet (AOL) with traditional media (Time Warner)</li>
+                    <li>Create synergies between online and offline content</li>
+                    <li>Dominate the "convergence" of media and internet</li>
+                </ul>
+                
+                <p><strong>Why It Failed:</strong></p>
+                <ul>
+                    <li><strong>Cultural clash:</strong> Internet vs. traditional media cultures</li>
+                    <li><strong>Technology shift:</strong> Broadband made AOL's dial-up obsolete</li>
+                    <li><strong>Overvaluation:</strong> AOL was overvalued at peak of dot-com bubble</li>
+                    <li><strong>Integration problems:</strong> Failed to achieve promised synergies</li>
+                </ul>
+                
+                <p><strong>Result:</strong> Companies separated in 2009, shareholders lost $200+ billion in value</p>
+            </div>
+        </div>
+        
+        <div id="process" class="content-section">
+            <h2>⚙️ Process of Mergers and Acquisitions</h2>
+            
+            <p><strong>The M&A Journey</strong><br>
+            M&A transactions follow a structured process that can take 6-18 months from initial idea to closing. Understanding this process helps you appreciate the complexity and critical decision points.</p>
+            
+            <h3>M&A Process Overview</h3>
+            
+            <div class="process-timeline">
+                <div class="timeline-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Strategy Development</h4>
+                        <p>Define M&A objectives, target criteria, and strategic rationale</p>
+                        <p><strong>Duration:</strong> 1-3 months</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Target Identification & Screening</h4>
+                        <p>Research potential targets, create shortlist, initial evaluation</p>
+                        <p><strong>Duration:</strong> 2-4 months</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Initial Contact & Negotiation</h4>
+                        <p>Approach target, sign NDA, preliminary discussions</p>
+                        <p><strong>Duration:</strong> 1-2 months</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Due Diligence</h4>
+                        <p>Comprehensive investigation of target company</p>
+                        <p><strong>Duration:</strong> 2-4 months</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Valuation & Deal Structure</h4>
+                        <p>Determine fair value, negotiate terms and conditions</p>
+                        <p><strong>Duration:</strong> 1-2 months</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h4>Regulatory Approval</h4>
+                        <p>Obtain necessary regulatory and shareholder approvals</p>
+                        <p><strong>Duration:</strong> 2-6 months</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="step-number">7</div>
+                    <div class="step-content">
+                        <h4>Closing & Integration</h4>
+                        <p>Complete transaction, begin integration process</p>
+                        <p><strong>Duration:</strong> 1-3 years for full integration</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Phase 1: Strategy Development</h3>
+            
+            <div class="strategy-card">
+                <h4>Strategic Planning</h4>
+                <p><strong>Key Questions to Answer:</strong></p>
+                <ul>
+                    <li>What are our strategic objectives?</li>
+                    <li>What capabilities do we need to acquire?</li>
+                    <li>What markets do we want to enter?</li>
+                    <li>What's our budget and timeline?</li>
+                    <li>What are our deal-breakers?</li>
+                </ul>
+                
+                <p><strong>Target Profile Development:</strong></p>
+                <ul>
+                    <li>Industry and market segments</li>
+                    <li>Size criteria (revenue, employees, market cap)</li>
+                    <li>Geographic location</li>
+                    <li>Financial performance requirements</li>
+                    <li>Cultural fit considerations</li>
+                </ul>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Amazon's Acquisition Strategy</h4>
+                <p><strong>Strategic Objectives:</strong></p>
+                <ul>
+                    <li>Expand into new product categories</li>
+                    <li>Acquire technology and talent</li>
+                    <li>Enter new geographic markets</li>
+                    <li>Strengthen competitive moats</li>
+                </ul>
+                
+                <p><strong>Target Criteria:</strong></p>
+                <ul>
+                    <li>Customer-obsessed culture</li>
+                    <li>Scalable business model</li>
+                    <li>Strong technology platform</li>
+                    <li>Growth potential</li>
+                </ul>
+                
+                <p><strong>Examples of Strategic Acquisitions:</strong></p>
+                <ul>
+                    <li><strong>Whole Foods:</strong> Enter grocery market</li>
+                    <li><strong>Ring:</strong> Smart home technology</li>
+                    <li><strong>Twitch:</strong> Gaming and live streaming</li>
+                    <li><strong>MGM:</strong> Content for Prime Video</li>
+                </ul>
+            </div>
+            
+            <h3>Phase 2: Target Identification & Screening</h3>
+            
+            <div class="strategy-card">
+                <h4>Target Search Process</h4>
+                <p><strong>Information Sources:</strong></p>
+                <ul>
+                    <li>Industry databases and reports</li>
+                    <li>Investment bank deal flow</li>
+                    <li>Management networks and relationships</li>
+                    <li>Trade publications and conferences</li>
+                    <li>Professional advisors (lawyers, consultants)</li>
+                </ul>
+                
+                <p><strong>Screening Criteria:</strong></p>
+                <ul>
+                    <li>Strategic fit with objectives</li>
+                    <li>Financial performance and health</li>
+                    <li>Market position and competitive advantage</li>
+                    <li>Management quality and culture</li>
+                    <li>Potential synergies and value creation</li>
+                </ul>
+            </div>
+            
+            <h3>Phase 3: Initial Contact & Negotiation</h3>
+            
+            <div class="strategy-card">
+                <h4>Approach Strategy</h4>
+                <p><strong>Direct Approach:</strong></p>
+                <ul>
+                    <li>CEO-to-CEO contact</li>
+                    <li>Board member introductions</li>
+                    <li>Mutual advisor connections</li>
+                </ul>
+                
+                <p><strong>Indirect Approach:</strong></p>
+                <ul>
+                    <li>Investment banker intermediary</li>
+                    <li>Auction process</li>
+                    <li>Unsolicited public offer</li>
+                </ul>
+                
+                <p><strong>Key Documents:</strong></p>
+                <ul>
+                    <li><strong>NDA:</strong> Non-disclosure agreement</li>
+                    <li><strong>LOI:</strong> Letter of intent (non-binding)</li>
+                    <li><strong>Term Sheet:</strong> Key deal terms</li>
+                </ul>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Microsoft + LinkedIn Approach</h4>
+                <p><strong>Background:</strong> Microsoft wanted to expand in professional networking</p>
+                
+                <p><strong>Approach Process:</strong></p>
+                <ul>
+                    <li><strong>Initial Contact:</strong> Satya Nadella (Microsoft CEO) reached out to Reid Hoffman (LinkedIn founder)</li>
+                    <li><strong>Relationship Building:</strong> Multiple informal meetings over several months</li>
+                    <li><strong>Strategic Alignment:</strong> Discussed vision for professional productivity</li>
+                    <li><strong>Formal Offer:</strong> $26.2 billion all-cash offer</li>
+                </ul>
+                
+                <p><strong>Success Factors:</strong></p>
+                <ul>
+                    <li>Personal relationship between CEOs</li>
+                    <li>Clear strategic rationale</li>
+                    <li>Attractive premium (50% above market price)</li>
+                    <li>Commitment to LinkedIn's independence</li>
+                </ul>
+            </div>
+            
+            <h3>Phase 4: Valuation & Deal Structure</h3>
+            
+            <div class="strategy-card">
+                <h4>Valuation Methods</h4>
+                <p><strong>1. Comparable Company Analysis</strong></p>
+                <ul>
+                    <li>Compare to similar public companies</li>
+                    <li>Use multiples (P/E, EV/EBITDA, etc.)</li>
+                </ul>
+                
+                <p><strong>2. Precedent Transaction Analysis</strong></p>
+                <ul>
+                    <li>Analyze similar M&A transactions</li>
+                    <li>Apply transaction multiples</li>
+                </ul>
+                
+                <p><strong>3. Discounted Cash Flow (DCF)</strong></p>
+                <ul>
+                    <li>Project future cash flows</li>
+                    <li>Discount to present value</li>
+                </ul>
+                
+                <p><strong>4. Synergy Valuation</strong></p>
+                <ul>
+                    <li>Value of cost savings</li>
+                    <li>Value of revenue enhancements</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>Deal Structure Options</h4>
+                <p><strong>Payment Methods:</strong></p>
+                <ul>
+                    <li><strong>Cash:</strong> Immediate payment, clean transaction</li>
+                    <li><strong>Stock:</strong> Shares of acquiring company</li>
+                    <li><strong>Mixed:</strong> Combination of cash and stock</li>
+                </ul>
+                
+                <p><strong>Transaction Structure:</strong></p>
+                <ul>
+                    <li><strong>Asset Purchase:</strong> Buy specific assets</li>
+                    <li><strong>Stock Purchase:</strong> Buy all shares</li>
+                    <li><strong>Merger:</strong> Legal combination</li>
+                </ul>
+            </div>
+            
+            <h3>Phase 5: Regulatory Approval</h3>
+            
+            <div class="strategy-card">
+                <h4>Approval Requirements</h4>
+                <p><strong>Antitrust Review:</strong></p>
+                <ul>
+                    <li>Market concentration analysis</li>
+                    <li>Competitive impact assessment</li>
+                    <li>Potential divestitures</li>
+                </ul>
+                
+                <p><strong>Shareholder Approval:</strong></p>
+                <ul>
+                    <li>Board of directors recommendation</li>
+                    <li>Shareholder voting</li>
+                    <li>Proxy statement filing</li>
+                </ul>
+                
+                <p><strong>Other Approvals:</strong></p>
+                <ul>
+                    <li>Industry-specific regulators</li>
+                    <li>Foreign investment committees</li>
+                    <li>Stock exchange approvals</li>
+                </ul>
+            </div>
+            
+            <h3>Phase 6: Integration Planning</h3>
+            
+            <div class="strategy-card">
+                <h4>Integration Approaches</h4>
+                <p><strong>1. Full Integration</strong></p>
+                <ul>
+                    <li>Complete combination of operations</li>
+                    <li>Maximum synergies</li>
+                    <li>High integration risk</li>
+                </ul>
+                
+                <p><strong>2. Partial Integration</strong></p>
+                <ul>
+                    <li>Integrate selected functions</li>
+                    <li>Preserve some independence</li>
+                    <li>Balanced approach</li>
+                </ul>
+                
+                <p><strong>3. Standalone Operation</strong></p>
+                <ul>
+                    <li>Maintain separate operations</li>
+                    <li>Preserve culture and capabilities</li>
+                    <li>Limited synergies</li>
+                </ul>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Integration Success: Disney + Pixar</h4>
+                <p><strong>Integration Strategy:</strong> Preserve Pixar's creative culture while leveraging Disney's distribution</p>
+                
+                <p><strong>Key Decisions:</strong></p>
+                <ul>
+                    <li>Keep Pixar as separate brand</li>
+                    <li>Maintain Pixar's creative independence</li>
+                    <li>John Lasseter became Disney's Chief Creative Officer</li>
+                    <li>Share technology and talent across studios</li>
+                </ul>
+                
+                <p><strong>Results:</strong></p>
+                <ul>
+                    <li>Pixar continued producing hit movies</li>
+                    <li>Disney animation renaissance (Frozen, Moana)</li>
+                    <li>Technology sharing improved both studios</li>
+                    <li>$7.4 billion investment generated $20+ billion value</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="legal" class="content-section">
+            <h2>⚖️ Legal and Regulatory Considerations</h2>
+            
+            <p><strong>The Legal Framework</strong><br>
+            M&A transactions operate within a complex legal and regulatory environment. Understanding these requirements is crucial for successful deal completion and avoiding costly delays or failures.</p>
+            
+            <h3>Antitrust and Competition Law</h3>
+            
+            <div class="strategy-card">
+                <h4>Purpose of Antitrust Laws</h4>
+                <p><strong>Objectives:</strong></p>
+                <ul>
+                    <li>Prevent monopolies and market concentration</li>
+                    <li>Protect consumer welfare</li>
+                    <li>Maintain competitive markets</li>
+                    <li>Ensure fair pricing and innovation</li>
+                </ul>
+                
+                <p><strong>Key US Antitrust Laws:</strong></p>
+                <ul>
+                    <li><strong>Sherman Act (1890):</strong> Prohibits monopolies</li>
+                    <li><strong>Clayton Act (1914):</strong> Prohibits anti-competitive mergers</li>
+                    <li><strong>Hart-Scott-Rodino Act (1976):</strong> Requires pre-merger notification</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>Antitrust Review Process</h4>
+                <p><strong>Filing Requirements:</strong></p>
+                <ul>
+                    <li>Transactions over $92 million (2021 threshold)</li>
+                    <li>Both parties must file HSR forms</li>
+                    <li>30-day waiting period (can be extended)</li>
+                    <li>$45,000 - $280,000 filing fees</li>
+                </ul>
+                
+                <p><strong>Review Criteria:</strong></p>
+                <ul>
+                    <li>Market share and concentration</li>
+                    <li>Barriers to entry</li>
+                    <li>Competitive effects</li>
+                    <li>Efficiency gains</li>
+                    <li>Failing firm defense</li>
+                </ul>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Antitrust Challenge: AT&T + Time Warner (2016-2018)</h4>
+                <p><strong>Deal:</strong> $85 billion vertical merger</p>
+                <p><strong>Government Concern:</strong> AT&T could restrict competitors' access to Time Warner content</p>
+                
+                <p><strong>Legal Battle:</strong></p>
+                <ul>
+                    <li>DOJ sued to block the merger</li>
+                    <li>6-week federal court trial</li>
+                    <li>AT&T argued vertical mergers benefit consumers</li>
+                    <li>Government claimed higher prices and less innovation</li>
+                </ul>
+                
+                <p><strong>Outcome:</strong></p>
+                <ul>
+                    <li>Court approved merger without conditions</li>
+                    <li>Judge found no evidence of consumer harm</li>
+                    <li>Deal completed in 2018</li>
+                    <li>Later unwound in 2022 due to poor performance</li>
+                </ul>
+            </div>
+            
+            <div class="warning-box">
+                <h4>❌ Blocked Merger Example: Comcast + Time Warner Cable (2015)</h4>
+                <p><strong>Deal Value:</strong> $45 billion</p>
+                <p><strong>Why Blocked:</strong></p>
+                <ul>
+                    <li>Would create dominant cable/internet provider</li>
+                    <li>Combined company would serve 30% of US broadband customers</li>
+                    <li>Reduced competition in local markets</li>
+                    <li>Potential for higher prices and worse service</li>
+                </ul>
+                <p><strong>Result:</strong> Comcast abandoned the deal due to regulatory opposition</p>
+            </div>
+            
+            <h3>Securities Law and Disclosure Requirements</h3>
+            
+            <div class="strategy-card">
+                <h4>SEC Disclosure Requirements</h4>
+                <p><strong>Key Filings:</strong></p>
+                <ul>
+                    <li><strong>8-K:</strong> Current report announcing deal</li>
+                    <li><strong>Proxy Statement:</strong> Shareholder voting information</li>
+                    <li><strong>S-4:</strong> Registration statement for stock deals</li>
+                    <li><strong>Schedule 13D:</strong> Beneficial ownership disclosure</li>
+                </ul>
+                
+                <p><strong>Required Information:</strong></p>
+                <ul>
+                    <li>Deal terms and rationale</li>
+                    <li>Financial information and projections</li>
+                    <li>Risk factors</li>
+                    <li>Fairness opinions</li>
+                    <li>Management recommendations</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>Insider Trading Rules</h4>
+                <p><strong>Prohibited Activities:</strong></p>
+                <ul>
+                    <li>Trading on material non-public information</li>
+                    <li>Tipping others about confidential deal information</li>
+                    <li>Short-swing profits by insiders</li>
+                </ul>
+                
+                <p><strong>Compliance Measures:</strong></p>
+                <ul>
+                    <li>Trading blackout periods</li>
+                    <li>Pre-clearance of trades</li>
+                    <li>Information barriers ("Chinese walls")</li>
+                    <li>Employee training and monitoring</li>
+                </ul>
+            </div>
+            
+            <h3>International Regulatory Considerations</h3>
+            
+            <div class="strategy-card">
+                <h4>Multi-Jurisdictional Reviews</h4>
+                <p><strong>Major Regulatory Bodies:</strong></p>
+                <ul>
+                    <li><strong>US:</strong> DOJ, FTC</li>
+                    <li><strong>EU:</strong> European Commission</li>
+                    <li><strong>UK:</strong> Competition and Markets Authority</li>
+                    <li><strong>China:</strong> State Administration for Market Regulation</li>
+                    <li><strong>Canada:</strong> Competition Bureau</li>
+                </ul>
+                
+                <p><strong>Coordination Challenges:</strong></p>
+                <ul>
+                    <li>Different legal standards</li>
+                    <li>Varying review timelines</li>
+                    <li>Conflicting remedies</li>
+                    <li>Political considerations</li>
+                </ul>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Global Regulatory Challenge: Qualcomm + NXP (2016-2018)</h4>
+                <p><strong>Deal:</strong> $47 billion semiconductor merger</p>
+                <p><strong>Regulatory Journey:</strong></p>
+                <ul>
+                    <li><strong>US:</strong> Approved by CFIUS and antitrust authorities</li>
+                    <li><strong>EU:</strong> Approved with conditions</li>
+                    <li><strong>South Korea:</strong> Approved with behavioral remedies</li>
+                    <li><strong>China:</strong> Review delayed due to trade tensions</li>
+                </ul>
+                
+                <p><strong>Outcome:</strong></p>
+                <ul>
+                    <li>Deal expired after 22 months</li>
+                    <li>China never approved due to US-China trade war</li>
+                    <li>Qualcomm paid $2 billion breakup fee</li>
+                    <li>Demonstrated geopolitical risks in M&A</li>
+                </ul>
+            </div>
+            
+            <h3>Industry-Specific Regulations</h3>
+            
+            <div class="strategy-card">
+                <h4>Regulated Industries</h4>
+                <p><strong>Banking and Financial Services:</strong></p>
+                <ul>
+                    <li>Federal Reserve approval</li>
+                    <li>FDIC and OCC review</li>
+                    <li>Community Reinvestment Act compliance</li>
+                    <li>Capital adequacy requirements</li>
+                </ul>
+                
+                <p><strong>Telecommunications:</strong></p>
+                <ul>
+                    <li>FCC approval for spectrum transfers</li>
+                    <li>Public interest standard</li>
+                    <li>Universal service obligations</li>
+                </ul>
+                
+                <p><strong>Healthcare:</strong></p>
+                <ul>
+                    <li>State insurance commissioner approval</li>
+                    <li>Network adequacy requirements</li>
+                    <li>Provider access standards</li>
+                </ul>
+            </div>
+            
+            <h3>Foreign Investment Reviews</h3>
+            
+            <div class="strategy-card">
+                <h4>CFIUS Review (Committee on Foreign Investment in the US)</h4>
+                <p><strong>Purpose:</strong> Review foreign acquisitions for national security risks</p>
+                
+                <p><strong>Covered Transactions:</strong></p>
+                <ul>
+                    <li>Foreign acquisition of US businesses</li>
+                    <li>Critical infrastructure</li>
+                    <li>Sensitive technology</li>
+                    <li>Personal data of US citizens</li>
+                </ul>
+                
+                <p><strong>Review Process:</strong></p>
+                <ul>
+                    <li>Voluntary or mandatory filing</li>
+                    <li>30-day initial review</li>
+                    <li>45-day investigation (if needed)</li>
+                    <li>15-day presidential decision period</li>
+                </ul>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 CFIUS Intervention: Broadcom + Qualcomm (2018)</h4>
+                <p><strong>Deal:</strong> $117 billion hostile takeover attempt</p>
+                <p><strong>National Security Concerns:</strong></p>
+                <ul>
+                    <li>Qualcomm's leadership in 5G technology</li>
+                    <li>Broadcom's Singapore domicile (later moved to US)</li>
+                    <li>Potential Chinese competition advantage</li>
+                    <li>Impact on US technological leadership</li>
+                </ul>
+                
+                <p><strong>CFIUS Action:</strong></p>
+                <ul>
+                    <li>Unprecedented intervention in hostile takeover</li>
+                    <li>Ordered Broadcom to withdraw all nominees from Qualcomm board</li>
+                    <li>Cited risks to US national security</li>
+                    <li>Deal effectively killed</li>
+                </ul>
+                
+                <p><strong>Significance:</strong> Showed expanded CFIUS authority over technology deals</p>
+            </div>
+            
+            <h3>Legal Documentation</h3>
+            
+            <div class="strategy-card">
+                <h4>Key Legal Documents</h4>
+                <p><strong>Merger Agreement:</strong></p>
+                <ul>
+                    <li>Purchase price and payment terms</li>
+                    <li>Representations and warranties</li>
+                    <li>Covenants and conditions</li>
+                    <li>Termination rights and fees</li>
+                </ul>
+                
+                <p><strong>Disclosure Schedule:</strong></p>
+                <ul>
+                    <li>Exceptions to representations</li>
+                    <li>Material contracts and commitments</li>
+                    <li>Litigation and regulatory matters</li>
+                </ul>
+                
+                <p><strong>Ancillary Agreements:</strong></p>
+                <ul>
+                    <li>Employment and retention agreements</li>
+                    <li>Non-compete and non-solicitation</li>
+                    <li>Transition services agreements</li>
+                </ul>
+            </div>
+            
+            <div class="key-points">
+                <strong>Legal Risk Mitigation:</strong>
+                <ul>
+                    <li><strong>Early regulatory consultation:</strong> Engage with regulators before filing</li>
+                    <li><strong>Comprehensive due diligence:</strong> Identify legal risks early</li>
+                    <li><strong>Experienced legal counsel:</strong> Use specialized M&A lawyers</li>
+                    <li><strong>Regulatory strategy:</strong> Plan for multiple jurisdiction reviews</li>
+                    <li><strong>Contingency planning:</strong> Prepare for regulatory challenges</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="diligence" class="content-section">
+            <h2>🔍 Due Diligence Process</h2>
+            
+            <p><strong>What is Due Diligence?</strong><br>
+            Due diligence is the comprehensive investigation and analysis of a target company before completing an acquisition. Think of it as a detailed "health check" - you wouldn't buy a house without an inspection, and you shouldn't buy a company without due diligence!</p>
+            
+            <h3>Purpose and Importance</h3>
+            
+            <div class="strategy-card">
+                <h4>Why Due Diligence Matters</h4>
+                <p><strong>Key Objectives:</strong></p>
+                <ul>
+                    <li><strong>Risk Assessment:</strong> Identify potential problems and liabilities</li>
+                    <li><strong>Valuation Validation:</strong> Confirm or adjust purchase price</li>
+                    <li><strong>Synergy Validation:</strong> Verify expected benefits</li>
+                    <li><strong>Integration Planning:</strong> Understand what you're buying</li>
+                    <li><strong>Deal Structure:</strong> Inform terms and conditions</li>
+                </ul>
+                
+                <p><strong>Cost of Poor Due Diligence:</strong></p>
+                <ul>
+                    <li>Overpaying for the target</li>
+                    <li>Unexpected liabilities and costs</li>
+                    <li>Failed integration</li>
+                    <li>Regulatory problems</li>
+                    <li>Loss of key employees or customers</li>
+                </ul>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Due Diligence Failure: HP + Autonomy (2011)</h4>
+                <p><strong>Deal:</strong> HP acquired Autonomy for $11.1 billion</p>
+                <p><strong>Due Diligence Problems:</strong></p>
+                <ul>
+                    <li>Rushed process (only 6 weeks)</li>
+                    <li>Limited financial investigation</li>
+                    <li>Inadequate revenue quality analysis</li>
+                    <li>Insufficient management interviews</li>
+                </ul>
+                
+                <p><strong>Post-Acquisition Discoveries:</strong></p>
+                <ul>
+                    <li>$5 billion accounting irregularities</li>
+                    <li>Revenue recognition problems</li>
+                    <li>Inflated growth metrics</li>
+                    <li>Key customer concentration risks</li>
+                </ul>
+                
+                <p><strong>Result:</strong> HP wrote down $8.8 billion and sued for fraud. CEO was fired.</p>
+            </div>
+            
+            <h3>Types of Due Diligence</h3>
+            
+            <div class="strategy-card">
+                <h4>1. Financial Due Diligence</h4>
+                <p><strong>Objective:</strong> Verify financial performance and position</p>
+                <div class="key-points">
+                    <strong>Key Areas:</strong>
+                    <ul>
+                        <li><strong>Historical Performance:</strong> 3-5 years of audited financials</li>
+                        <li><strong>Revenue Quality:</strong> Customer concentration, recurring vs. one-time</li>
+                        <li><strong>Profitability Analysis:</strong> Margin trends, cost structure</li>
+                        <li><strong>Cash Flow:</strong> Operating, investing, financing cash flows</li>
+                        <li><strong>Working Capital:</strong> Accounts receivable, inventory, payables</li>
+                        <li><strong>Debt and Liabilities:</strong> All obligations and commitments</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>2. Legal Due Diligence</h4>
+                <p><strong>Objective:</strong> Identify legal risks and compliance issues</p>
+                <div class="key-points">
+                    <strong>Key Areas:</strong>
+                    <ul>
+                        <li><strong>Corporate Structure:</strong> Subsidiaries, ownership, governance</li>
+                        <li><strong>Material Contracts:</strong> Customer, supplier, partnership agreements</li>
+                        <li><strong>Litigation:</strong> Current and potential legal disputes</li>
+                        <li><strong>Regulatory Compliance:</strong> Industry-specific requirements</li>
+                        <li><strong>Intellectual Property:</strong> Patents, trademarks, copyrights</li>
+                        <li><strong>Employment Law:</strong> Labor agreements, benefit plans</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>3. Commercial Due Diligence</h4>
+                <p><strong>Objective:</strong> Understand market position and competitive dynamics</p>
+                <div class="key-points">
+                    <strong>Key Areas:</strong>
+                    <ul>
+                        <li><strong>Market Analysis:</strong> Size, growth, trends, competition</li>
+                        <li><strong>Customer Analysis:</strong> Concentration, satisfaction, retention</li>
+                        <li><strong>Product/Service Portfolio:</strong> Competitive position, lifecycle</li>
+                        <li><strong>Sales and Marketing:</strong> Channels, effectiveness, pipeline</li>
+                        <li><strong>Competitive Position:</strong> Market share, differentiation</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>4. Operational Due Diligence</h4>
+                <p><strong>Objective:</strong> Assess operational efficiency and capabilities</p>
+                <div class="key-points">
+                    <strong>Key Areas:</strong>
+                    <ul>
+                        <li><strong>Operations:</strong> Manufacturing, supply chain, quality</li>
+                        <li><strong>Technology:</strong> IT systems, infrastructure, cybersecurity</li>
+                        <li><strong>Human Resources:</strong> Organization, talent, culture</li>
+                        <li><strong>Facilities:</strong> Real estate, equipment, capacity</li>
+                        <li><strong>Processes:</strong> Efficiency, scalability, best practices</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Comprehensive Due Diligence Success: Disney + 21st Century Fox</h4>
+                <p><strong>Deal Complexity:</strong> $71.3 billion acquisition of media assets</p>
+                <p><strong>Due Diligence Scope:</strong></p>
+                <ul>
+                    <li><strong>18-month process</strong> with multiple teams</li>
+                    <li><strong>Financial:</strong> Analysis of film libraries, TV networks, international operations</li>
+                    <li><strong>Legal:</strong> Content rights, regulatory approvals in 15+ countries</li>
+                    <li><strong>Commercial:</strong> Streaming market analysis, content valuation</li>
+                    <li><strong>Operational:</strong> Technology integration, workforce planning</li>
+                </ul>
+                
+                <p><strong>Key Discoveries:</strong></p>
+                <ul>
+                    <li>Fox's content library worth more than initially estimated</li>
+                    <li>International operations had hidden value</li>
+                    <li>Technology integration would be complex but manageable</li>
+                    <li>Regulatory approval required asset divestitures</li>
+                </ul>
+                
+                <p><strong>Result:</strong> Successful acquisition that strengthened Disney's streaming strategy</p>
+            </div>
+            
+            <h3>Due Diligence Process</h3>
+            
+            <div class="process-timeline">
+                <div class="timeline-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Planning and Team Formation</h4>
+                        <p>Assemble due diligence team, define scope, create timeline</p>
+                        <p><strong>Duration:</strong> 1-2 weeks</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Information Request</h4>
+                        <p>Send comprehensive document request list to target</p>
+                        <p><strong>Duration:</strong> 1 week</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Data Room Setup</h4>
+                        <p>Target uploads documents to secure virtual data room</p>
+                        <p><strong>Duration:</strong> 2-3 weeks</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Document Review</h4>
+                        <p>Team reviews documents, identifies issues and follow-up questions</p>
+                        <p><strong>Duration:</strong> 4-8 weeks</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Management Presentations</h4>
+                        <p>Target management presents to acquirer team</p>
+                        <p><strong>Duration:</strong> 1-2 weeks</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h4>Site Visits and Interviews</h4>
+                        <p>Visit facilities, interview key employees and customers</p>
+                        <p><strong>Duration:</strong> 2-4 weeks</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="step-number">7</div>
+                    <div class="step-content">
+                        <h4>Analysis and Reporting</h4>
+                        <p>Compile findings, assess risks, make recommendations</p>
+                        <p><strong>Duration:</strong> 2-3 weeks</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Due Diligence Team Structure</h3>
+            
+            <div class="strategy-card">
+                <h4>Internal Team</h4>
+                <p><strong>Core Team Members:</strong></p>
+                <ul>
+                    <li><strong>Deal Leader:</strong> Senior executive overseeing process</li>
+                    <li><strong>CFO/Finance:</strong> Financial analysis and modeling</li>
+                    <li><strong>Business Unit Leaders:</strong> Commercial and strategic assessment</li>
+                    <li><strong>Legal Counsel:</strong> Legal and regulatory review</li>
+                    <li><strong>HR Leader:</strong> People and culture assessment</li>
+                    <li><strong>IT Leader:</strong> Technology and systems review</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>External Advisors</h4>
+                <p><strong>Professional Services:</strong></p>
+                <ul>
+                    <li><strong>Investment Bank:</strong> Valuation and deal advice</li>
+                    <li><strong>Law Firm:</strong> Legal due diligence and documentation</li>
+                    <li><strong>Accounting Firm:</strong> Financial and tax due diligence</li>
+                    <li><strong>Consulting Firm:</strong> Commercial and operational review</li>
+                    <li><strong>Industry Experts:</strong> Specialized knowledge and insights</li>
+                </ul>
+            </div>
+            
+            <h3>Red Flags and Warning Signs</h3>
+            
+            <div class="warning-box">
+                <h4>❌ Financial Red Flags</h4>
+                <ul>
+                    <li><strong>Revenue concentration:</strong> Over-dependence on few customers</li>
+                    <li><strong>Declining margins:</strong> Increasing competitive pressure</li>
+                    <li><strong>Working capital issues:</strong> Cash flow problems</li>
+                    <li><strong>Accounting irregularities:</strong> Revenue recognition issues</li>
+                    <li><strong>Hidden liabilities:</strong> Off-balance sheet obligations</li>
+                </ul>
+            </div>
+            
+            <div class="warning-box">
+                <h4>❌ Operational Red Flags</h4>
+                <ul>
+                    <li><strong>Key person risk:</strong> Over-dependence on few individuals</li>
+                    <li><strong>Technology obsolescence:</strong> Outdated systems and processes</li>
+                    <li><strong>Regulatory issues:</strong> Compliance problems or investigations</li>
+                    <li><strong>Cultural misalignment:</strong> Values and practices conflicts</li>
+                    <li><strong>Integration complexity:</strong> Incompatible systems or processes</li>
+                </ul>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Red Flag Example: Valeant's Acquisition Spree (2010-2015)</h4>
+                <p><strong>Strategy:</strong> Acquire pharmaceutical companies, cut R&D, raise prices</p>
+                <p><strong>Due Diligence Failures:</strong></p>
+                <ul>
+                    <li>Focused only on short-term cost cuts</li>
+                    <li>Ignored long-term sustainability</li>
+                    <li>Didn't assess regulatory risks</li>
+                    <li>Overlooked ethical and reputational issues</li>
+                </ul>
+                
+                <p><strong>Red Flags Missed:</strong></p>
+                <ul>
+                    <li>Extreme price increases (some drugs up 500%+)</li>
+                    <li>Elimination of R&D (no new drug pipeline)</li>
+                    <li>Complex accounting and revenue recognition</li>
+                    <li>High debt levels from acquisitions</li>
+                </ul>
+                
+                <p><strong>Outcome:</strong> Stock fell 90%, CEO resigned, company nearly bankrupt</p>
+            </div>
+            
+            <h3>Due Diligence Best Practices</h3>
+            
+            <div class="success-box">
+                <h4>✅ Success Factors</h4>
+                <ul>
+                    <li><strong>Start early:</strong> Begin due diligence as soon as possible</li>
+                    <li><strong>Be comprehensive:</strong> Don't skip areas to save time</li>
+                    <li><strong>Use experts:</strong> Engage specialists for complex areas</li>
+                    <li><strong>Focus on value drivers:</strong> Understand what creates value</li>
+                    <li><strong>Plan for integration:</strong> Think beyond the transaction</li>
+                    <li><strong>Document everything:</strong> Create detailed records and reports</li>
+                    <li><strong>Communicate regularly:</strong> Keep all stakeholders informed</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>Technology-Enabled Due Diligence</h4>
+                <p><strong>Modern Tools:</strong></p>
+                <ul>
+                    <li><strong>Virtual Data Rooms:</strong> Secure document sharing and tracking</li>
+                    <li><strong>AI Document Review:</strong> Automated contract analysis</li>
+                    <li><strong>Data Analytics:</strong> Financial and operational analysis</li>
+                    <li><strong>Video Conferencing:</strong> Remote management presentations</li>
+                    <li><strong>Project Management:</strong> Workflow and timeline tracking</li>
+                </ul>
+                
+                <p><strong>Benefits:</strong></p>
+                <ul>
+                    <li>Faster document review</li>
+                    <li>Better organization and tracking</li>
+                    <li>Reduced travel costs</li>
+                    <li>Enhanced security</li>
+                    <li>Improved collaboration</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="activity" class="content-section">
+            <h2>👥 Group Activity: M&A Advisory Challenge</h2>
+            
+            <div class="activity-section">
+                <h3>🎯 Activity Overview</h3>
+                <p><strong>Duration:</strong> 35-40 minutes</p>
+                <p><strong>Group Size:</strong> 4-5 students per group</p>
+                <p><strong>Role:</strong> M&A Advisory Team</p>
+                <p><strong>Objective:</strong> Evaluate M&A processes and challenges through real-world scenario</p>
+                
+                <div class="timer-display" id="timerDisplay">35:00</div>
+                
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="startTimer(35)">Start 35-Min Timer</button>
+                    <button class="btn btn-secondary" onclick="resetTimer()">Reset Timer</button>
+                </div>
+            </div>
+            
+            <div class="group-card">
+                <h4>📋 Case Scenario: TechFlow Acquisition</h4>
+                <p><strong>Your Role:</strong> M&A Advisory team for GlobalTech Corp</p>
+                
+                <p><strong>Client Background - GlobalTech Corp:</strong></p>
+                <ul>
+                    <li><strong>Industry:</strong> Enterprise software solutions</li>
+                    <li><strong>Revenue:</strong> $2 billion annually</li>
+                    <li><strong>Market Position:</strong> Strong in North America, weak in Asia-Pacific</li>
+                    <li><strong>Strategy:</strong> Expand internationally and add AI capabilities</li>
+                </ul>
+                
+                <p><strong>Target Company - TechFlow Solutions:</strong></p>
+                <ul>
+                    <li><strong>Industry:</strong> AI-powered workflow automation</li>
+                    <li><strong>Revenue:</strong> $200 million annually (40% growth rate)</li>
+                    <li><strong>Geography:</strong> Strong presence in Asia-Pacific</li>
+                    <li><strong>Technology:</strong> Cutting-edge AI and machine learning</li>
+                    <li><strong>Asking Price:</strong> $1.5 billion</li>
+                </ul>
+                
+                <p><strong>Initial Information:</strong></p>
+                <ul>
+                    <li>TechFlow has 80% revenue from top 10 customers</li>
+                    <li>Founder-CEO owns 60% and wants to retire</li>
+                    <li>Strong technical team but limited business development</li>
+                    <li>Regulatory approval needed in 3 countries</li>
+                    <li>Two other bidders are interested</li>
+                </ul>
+            </div>
+            
+            <div class="group-card">
+                <h4>📝 Group Tasks (25 minutes)</h4>
+                <ol>
+                    <li><strong>Strategic Analysis (8 min):</strong>
+                        <ul>
+                            <li>What type of M&A is this? (Horizontal, Vertical, Conglomerate)</li>
+                            <li>What are the strategic reasons for this acquisition?</li>
+                            <li>What are the potential synergies?</li>
+                            <li>What are the main risks?</li>
+                        </ul>
+                    </li>
+                    
+                    <li><strong>Due Diligence Planning (10 min):</strong>
+                        <ul>
+                            <li>Identify the 5 most critical due diligence areas</li>
+                            <li>What are the key questions you need answered?</li>
+                            <li>What red flags should you watch for?</li>
+                            <li>Who should be on your due diligence team?</li>
+                        </ul>
+                    </li>
+                    
+                    <li><strong>Deal Structure & Process (7 min):</strong>
+                        <ul>
+                            <li>What regulatory approvals will be needed?</li>
+                            <li>Should this be a cash or stock deal? Why?</li>
+                            <li>What are the biggest process challenges?</li>
+                            <li>How would you approach integration planning?</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+            
+            <div class="group-card">
+                <h4>🎤 Presentation (8 minutes total)</h4>
+                <p>Each group presents their M&A recommendation (90 seconds per group):</p>
+                <ul>
+                    <li><strong>Go/No-Go Decision:</strong> Should GlobalTech pursue this acquisition?</li>
+                    <li><strong>Strategic Rationale:</strong> Why does this deal make sense (or not)?</li>
+                    <li><strong>Key Risks:</strong> What are your biggest concerns?</li>
+                    <li><strong>Critical Success Factors:</strong> What must go right for this to succeed?</li>
+                </ul>
+            </div>
+            
+            <div class="group-card">
+                <h4>💡 Discussion Questions (After Presentations)</h4>
+                <ul>
+                    <li>Which group identified the most critical risks? Why are these important?</li>
+                    <li>How did different groups approach the due diligence planning?</li>
+                    <li>What role does cultural fit play in this acquisition?</li>
+                    <li>How would you handle the competitive bidding situation?</li>
+                    <li>What would make you walk away from this deal?</li>
+                </ul>
+            </div>
+            
+            <div class="activity-section">
+                <h3>🏆 Evaluation Criteria</h3>
+                <div class="group-card">
+                    <ul>
+                        <li><strong>Strategic Analysis (30%):</strong> Clear understanding of M&A rationale and fit</li>
+                        <li><strong>Risk Assessment (25%):</strong> Identification of key risks and mitigation strategies</li>
+                        <li><strong>Process Understanding (25%):</strong> Knowledge of M&A process and requirements</li>
+                        <li><strong>Practical Application (15%):</strong> Realistic and actionable recommendations</li>
+                        <li><strong>Team Collaboration (5%):</strong> Effective teamwork and participation</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="activity-section">
+                <h3>📚 Learning Reflection</h3>
+                <div class="group-card">
+                    <h4>Individual Reflection (5 minutes)</h4>
+                    <p>After the activity, consider these questions:</p>
+                    <ul>
+                        <li>What surprised you most about the complexity of M&A transactions?</li>
+                        <li>Which aspect of due diligence do you think is most critical? Why?</li>
+                        <li>How do you balance speed vs. thoroughness in M&A processes?</li>
+                        <li>What role does cultural integration play in M&A success?</li>
+                        <li>How has your understanding of M&A challenges evolved?</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="group-card">
+                <h4>🎯 Key Takeaways</h4>
+                <div class="key-points">
+                    <strong>Remember These M&A Principles:</strong>
+                    <ul>
+                        <li><strong>Strategy First:</strong> Clear strategic rationale is essential for success</li>
+                        <li><strong>Due Diligence is Critical:</strong> Thorough investigation prevents costly mistakes</li>
+                        <li><strong>Integration Makes or Breaks Deals:</strong> Plan for integration from day one</li>
+                        <li><strong>Regulatory Complexity:</strong> Legal and regulatory requirements can derail deals</li>
+                        <li><strong>Cultural Fit Matters:</strong> People and culture issues often cause failures</li>
+                        <li><strong>Synergies are Hard:</strong> Most projected synergies are never realized</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="group-card">
+                <h4>📊 M&A Success Statistics</h4>
+                <p><strong>Industry Research Shows:</strong></p>
+                <ul>
+                    <li>70-90% of M&A deals fail to create value</li>
+                    <li>Only 30% achieve their stated objectives</li>
+                    <li>Integration issues cause 60% of failures</li>
+                    <li>Cultural misalignment causes 30% of failures</li>
+                    <li>Overpaying causes 25% of failures</li>
+                </ul>
+                <p><strong>Success Factors:</strong></p>
+                <ul>
+                    <li>Clear strategic rationale</li>
+                    <li>Thorough due diligence</li>
+                    <li>Realistic synergy expectations</li>
+                    <li>Strong integration planning</li>
+                    <li>Cultural compatibility</li>
+                    <li>Experienced management team</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="final-assessment" class="content-section">
+            <h2>🎓 Final Assessment Activities</h2>
+            
+            <div class="activity-section">
+                <h3>📋 Final Group Project: M&A Case Study Analysis</h3>
+                <p><strong>Duration:</strong> 2 weeks preparation + 15-minute presentation</p>
+                <p><strong>Group Size:</strong> 4-5 students</p>
+                <p><strong>Weight:</strong> 40% of final grade</p>
+                
+                <div class="timer-display" id="presentationTimer">15:00</div>
+                
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="startTimer(15)">Start Presentation Timer</button>
+                    <button class="btn btn-secondary" onclick="resetTimer()">Reset Timer</button>
+                </div>
+            </div>
+            
+            <div class="group-card">
+                <h4>🎯 Project Overview</h4>
+                <p><strong>Objective:</strong> Conduct comprehensive analysis of a real M&A transaction from the past 5 years</p>
+                
+                <p><strong>Choose ONE of these recent major deals:</strong></p>
+                <ul>
+                    <li><strong>Microsoft + Activision Blizzard (2023)</strong> - $68.7 billion gaming acquisition</li>
+                    <li><strong>Broadcom + VMware (2023)</strong> - $61 billion software acquisition</li>
+                    <li><strong>Elon Musk + Twitter (2022)</strong> - $44 billion social media acquisition</li>
+                    <li><strong>Nvidia + Arm (Failed 2022)</strong> - $40 billion semiconductor deal that collapsed</li>
+                    <li><strong>Discovery + WarnerMedia (2022)</strong> - $43 billion media merger</li>
+                    <li><strong>Salesforce + Slack (2021)</strong> - $27.7 billion workplace collaboration</li>
+                    <li><strong>AMD + Xilinx (2022)</strong> - $35 billion semiconductor acquisition</li>
+                    <li><strong>Thermo Fisher + PPD (2021)</strong> - $17.4 billion clinical research</li>
+                </ul>
+                
+                <p><strong>Alternative:</strong> Choose your own deal with instructor approval (must be $5+ billion and completed/failed within last 5 years)</p>
+            </div>
+            
+            <div class="group-card">
+                <h4>📊 Required Analysis Components</h4>
+                
+                <div class="strategy-card">
+                    <h4>1. Deal Overview & Context (15%)</h4>
+                    <ul>
+                        <li>Companies involved and their backgrounds</li>
+                        <li>Deal timeline and key milestones</li>
+                        <li>Transaction value and structure</li>
+                        <li>Industry context and market conditions</li>
+                    </ul>
+                </div>
+                
+                <div class="strategy-card">
+                    <h4>2. Strategic Rationale Analysis (25%)</h4>
+                    <ul>
+                        <li>Type of M&A (horizontal, vertical, conglomerate)</li>
+                        <li>Strategic objectives of both companies</li>
+                        <li>Expected synergies (revenue and cost)</li>
+                        <li>Competitive landscape impact</li>
+                        <li>Alternative strategies considered</li>
+                    </ul>
+                </div>
+                
+                <div class="strategy-card">
+                    <h4>3. Process & Challenges Analysis (25%)</h4>
+                    <ul>
+                        <li>Deal process timeline and key phases</li>
+                        <li>Regulatory approvals required and obtained</li>
+                        <li>Legal and regulatory challenges faced</li>
+                        <li>Due diligence scope and findings</li>
+                        <li>Negotiation dynamics and key issues</li>
+                    </ul>
+                </div>
+                
+                <div class="strategy-card">
+                    <h4>4. Financial Analysis (20%)</h4>
+                    <ul>
+                        <li>Valuation methods and multiples used</li>
+                        <li>Premium paid and justification</li>
+                        <li>Financing structure and sources</li>
+                        <li>Financial impact on both companies</li>
+                        <li>Market reaction and stock performance</li>
+                    </ul>
+                </div>
+                
+                <div class="strategy-card">
+                    <h4>5. Outcome Evaluation & Lessons (15%)</h4>
+                    <ul>
+                        <li>Integration progress and challenges</li>
+                        <li>Synergy realization vs. projections</li>
+                        <li>Success factors and failure points</li>
+                        <li>Lessons learned for future M&A</li>
+                        <li>Your assessment: Success or failure? Why?</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="group-card">
+                <h4>📋 Deliverables</h4>
+                
+                <p><strong>1. Written Report (60% of project grade)</strong></p>
+                <ul>
+                    <li><strong>Length:</strong> 15-20 pages (excluding appendices)</li>
+                    <li><strong>Format:</strong> Professional business report</li>
+                    <li><strong>Sources:</strong> Minimum 15 credible sources</li>
+                    <li><strong>Due Date:</strong> 1 week before presentations</li>
+                </ul>
+                
+                <p><strong>2. Group Presentation (40% of project grade)</strong></p>
+                <ul>
+                    <li><strong>Duration:</strong> 15 minutes + 5 minutes Q&A</li>
+                    <li><strong>Format:</strong> Professional PowerPoint/slides</li>
+                    <li><strong>Content:</strong> Key findings and recommendations</li>
+                    <li><strong>Participation:</strong> All members must present</li>
+                </ul>
+            </div>
+            
+            <div class="group-card">
+                <h4>🔍 Research Guidelines</h4>
+                
+                <p><strong>Primary Sources:</strong></p>
+                <ul>
+                    <li>SEC filings (10-K, 8-K, proxy statements)</li>
+                    <li>Company press releases and investor presentations</li>
+                    <li>Regulatory filing documents</li>
+                    <li>Earnings call transcripts</li>
+                </ul>
+                
+                <p><strong>Secondary Sources:</strong></p>
+                <ul>
+                    <li>Financial news (WSJ, FT, Bloomberg, Reuters)</li>
+                    <li>Industry reports (McKinsey, BCG, Deloitte)</li>
+                    <li>Academic journals and case studies</li>
+                    <li>Investment bank research reports</li>
+                </ul>
+                
+                <p><strong>Data Sources:</strong></p>
+                <ul>
+                    <li>Yahoo Finance, Google Finance</li>
+                    <li>Company annual reports</li>
+                    <li>Industry databases</li>
+                    <li>Government regulatory websites</li>
+                </ul>
+            </div>
+            
+            <div class="group-card">
+                <h4>📈 Presentation Structure (15 minutes)</h4>
+                
+                <div class="process-timeline">
+                    <div class="timeline-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Opening & Deal Overview (2 min)</h4>
+                            <p>Hook, deal summary, presentation roadmap</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Strategic Analysis (4 min)</h4>
+                            <p>Why this deal? Strategic rationale and expected synergies</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Process & Challenges (3 min)</h4>
+                            <p>Key hurdles, regulatory issues, negotiation dynamics</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Financial Impact (3 min)</h4>
+                            <p>Valuation, premium, market reaction, financial results</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>Evaluation & Lessons (2 min)</h4>
+                            <p>Success/failure assessment, key takeaways</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <h4>Conclusion & Q&A (1 min + 5 min)</h4>
+                            <p>Summary, recommendations, audience questions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="activity-section">
+                <h3>✍️ Individual Essay Assignment</h3>
+                <p><strong>Weight:</strong> 25% of final grade</p>
+                <p><strong>Length:</strong> 1,500-2,000 words</p>
+                <p><strong>Due Date:</strong> 1 week after group presentations</p>
+            </div>
+            
+            <div class="group-card">
+                <h4>📝 Essay Topic Options (Choose ONE)</h4>
+                
+                <div class="strategy-card">
+                    <h4>Option 1: M&A in the Digital Age</h4>
+                    <p><strong>Question:</strong> "How has digital transformation changed M&A strategy, due diligence, and integration processes? Analyze the unique challenges and opportunities of acquiring digital/tech companies."</p>
+                    
+                    <p><strong>Consider:</strong></p>
+                    <ul>
+                        <li>Valuation challenges for digital assets</li>
+                        <li>Importance of data and IP in tech M&A</li>
+                        <li>Cultural integration in tech companies</li>
+                        <li>Regulatory scrutiny of big tech acquisitions</li>
+                        <li>Examples: Facebook/Meta acquisitions, Microsoft deals</li>
+                    </ul>
+                </div>
+                
+                <div class="strategy-card">
+                    <h4>Option 2: Cross-Border M&A Challenges</h4>
+                    <p><strong>Question:</strong> "What are the unique challenges of cross-border M&A transactions, and how can companies successfully navigate cultural, regulatory, and operational differences?"</p>
+                    
+                    <p><strong>Consider:</strong></p>
+                    <ul>
+                        <li>Cultural due diligence and integration</li>
+                        <li>Regulatory approval in multiple jurisdictions</li>
+                        <li>Currency and political risks</li>
+                        <li>Communication and management challenges</li>
+                        <li>Examples: Successful and failed international deals</li>
+                    </ul>
+                </div>
+                
+                <div class="strategy-card">
+                    <h4>Option 3: ESG and Sustainable M&A</h4>
+                    <p><strong>Question:</strong> "How are Environmental, Social, and Governance (ESG) factors reshaping M&A decisions, due diligence processes, and post-merger integration strategies?"</p>
+                    
+                    <p><strong>Consider:</strong></p>
+                    <ul>
+                        <li>ESG due diligence requirements</li>
+                        <li>Impact on valuation and deal structure</li>
+                        <li>Stakeholder expectations and activism</li>
+                        <li>Regulatory trends and disclosure requirements</li>
+                        <li>Examples: Energy transition deals, sustainable acquisitions</li>
+                    </ul>
+                </div>
+                
+                <div class="strategy-card">
+                    <h4>Option 4: M&A Integration Success Factors</h4>
+                    <p><strong>Question:</strong> "Given that 70-90% of M&A deals fail to create value, what are the critical success factors for post-merger integration, and how can companies improve their integration capabilities?"</p>
+                    
+                    <p><strong>Consider:</strong></p>
+                    <ul>
+                        <li>Common integration failure points</li>
+                        <li>Cultural integration strategies</li>
+                        <li>Technology and systems integration</li>
+                        <li>Talent retention and change management</li>
+                        <li>Examples: Integration successes and failures</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="group-card">
+                <h4>📋 Essay Requirements</h4>
+                
+                <p><strong>Structure:</strong></p>
+                <ul>
+                    <li><strong>Introduction (200-250 words):</strong> Topic significance, thesis statement, essay roadmap</li>
+                    <li><strong>Literature Review (300-400 words):</strong> Current research and expert opinions</li>
+                    <li><strong>Analysis (800-1000 words):</strong> Your analysis with real-world examples</li>
+                    <li><strong>Recommendations (200-250 words):</strong> Practical implications and suggestions</li>
+                    <li><strong>Conclusion (100-150 words):</strong> Key insights and future outlook</li>
+                </ul>
+                
+                <p><strong>Academic Standards:</strong></p>
+                <ul>
+                    <li><strong>Sources:</strong> Minimum 10 credible academic and professional sources</li>
+                    <li><strong>Citation:</strong> APA format for all references</li>
+                    <li><strong>Examples:</strong> At least 3 real M&A case examples</li>
+                    <li><strong>Analysis:</strong> Critical thinking, not just description</li>
+                    <li><strong>Writing:</strong> Clear, professional, error-free</li>
+                </ul>
+            </div>
+            
+            <div class="group-card">
+                <h4>🎯 Grading Rubric</h4>
+                
+                <table class="comparison-table">
+                    <tr>
+                        <th>Criteria</th>
+                        <th>Weight</th>
+                        <th>Excellent (A)</th>
+                        <th>Good (B)</th>
+                        <th>Satisfactory (C)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Content & Analysis</strong></td>
+                        <td>40%</td>
+                        <td>Deep, insightful analysis with original thinking</td>
+                        <td>Good analysis with some insights</td>
+                        <td>Basic analysis, mostly descriptive</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Use of Examples</strong></td>
+                        <td>25%</td>
+                        <td>Relevant, well-integrated case examples</td>
+                        <td>Good examples with adequate integration</td>
+                        <td>Basic examples, limited integration</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Research & Sources</strong></td>
+                        <td>20%</td>
+                        <td>Excellent sources, proper citation</td>
+                        <td>Good sources, mostly proper citation</td>
+                        <td>Adequate sources, some citation issues</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Writing Quality</strong></td>
+                        <td>15%</td>
+                        <td>Clear, engaging, error-free</td>
+                        <td>Clear writing, minor errors</td>
+                        <td>Adequate clarity, some errors</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="activity-section">
+                <h3>📅 Final Assessment Timeline</h3>
+                
+                <div class="process-timeline">
+                    <div class="timeline-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Week 1: Project Launch</h4>
+                            <p>Form groups, select M&A case, begin research</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Week 2: Research & Analysis</h4>
+                            <p>Conduct research, analyze case, draft report sections</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Week 3: Report Completion</h4>
+                            <p>Finalize written report, prepare presentation slides</p>
+                            <p><strong>Due:</strong> Written reports submitted</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Week 4: Presentations</h4>
+                            <p>Group presentations and peer evaluations</p>
+                            <p><strong>Choose:</strong> Individual essay topic</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>Week 5: Individual Essays</h4>
+                            <p>Research and write individual essays</p>
+                            <p><strong>Due:</strong> Individual essays submitted</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="success-box">
+                <h4>✅ Success Tips for Final Assessments</h4>
+                <ul>
+                    <li><strong>Start Early:</strong> Begin research immediately after group formation</li>
+                    <li><strong>Divide Work Effectively:</strong> Assign sections based on team member strengths</li>
+                    <li><strong>Use Primary Sources:</strong> SEC filings and company documents are most credible</li>
+                    <li><strong>Think Critically:</strong> Don't just describe - analyze and evaluate</li>
+                    <li><strong>Practice Presentations:</strong> Rehearse timing and smooth transitions</li>
+                    <li><strong>Cite Properly:</strong> Avoid plagiarism with proper attribution</li>
+                    <li><strong>Seek Feedback:</strong> Use office hours for guidance and clarification</li>
+                </ul>
+            </div>
+            
+            <div class="group-card">
+                <h4>📚 Recommended Resources</h4>
+                
+                <p><strong>Books:</strong></p>
+                <ul>
+                    <li>"Mergers, Acquisitions, and Other Restructuring Activities" - DePamphilis</li>
+                    <li>"The Art of M&A" - Reed Lajoux & Nesvold</li>
+                    <li>"Deals from Hell" - Robert Bruner</li>
+                </ul>
+                
+                <p><strong>Websites & Databases:</strong></p>
+                <ul>
+                    <li>SEC EDGAR database (sec.gov/edgar)</li>
+                    <li>Merger Market intelligence</li>
+                    <li>PitchBook (if available)</li>
+                    <li>Company investor relations pages</li>
+                </ul>
+                
+                <p><strong>News Sources:</strong></p>
+                <ul>
+                    <li>Wall Street Journal</li>
+                    <li>Financial Times</li>
+                    <li>Bloomberg</li>
+                    <li>Reuters</li>
+                    <li>Harvard Business Review</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let timerInterval;
+        let timeRemaining = 2100; // 35 minutes default
+        
+        function showTab(tabName) {
+            const sections = document.querySelectorAll('.content-section');
+            const buttons = document.querySelectorAll('.tab-button');
+            
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        function startTimer(minutes) {
+            clearInterval(timerInterval);
+            timeRemaining = minutes * 60;
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('timerDisplay').innerHTML = "⏰ Time's Up!";
+                }
+            }, 1000);
+        }
+        
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('timerDisplay').textContent = display;
+        }
+        
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timeRemaining = 2100; // 35 minutes default
+            updateTimerDisplay();
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9937951c26ce0a04',t:'MTc2MTI4OTA3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

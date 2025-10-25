@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IS417 Finals Week 2 - International Marketing Strategy</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%);
+            min-height: 100%;
+        }
+        
+        html {
+            height: 100%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            color: #ff6b6b;
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+        
+        .header .course-info {
+            color: #666;
+            font-size: 1.1em;
+            margin: 5px 0;
+        }
+        
+        .ilo-section {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .ilo-section h2 {
+            color: #856404;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .ilo-section ul {
+            margin: 15px 0 0 0;
+            padding-left: 25px;
+        }
+        
+        .ilo-section li {
+            margin: 10px 0;
+            color: #856404;
+            line-height: 1.6;
+        }
+        
+        .tab-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #ff6b6b;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            background: #f8f9fa;
+            border: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+        
+        .tab:hover {
+            background: #e9ecef;
+        }
+        
+        .tab.active {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .tab-content {
+            padding: 40px;
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            color: #ff6b6b;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #ff6b6b;
+        }
+        
+        .concept-box {
+            background: #f8f9fa;
+            border-left: 5px solid #ff6b6b;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+        }
+        
+        .concept-box h3 {
+            color: #ff6b6b;
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+        
+        .case-study {
+            background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .case-study h3 {
+            margin-top: 0;
+            font-size: 1.6em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .case-study-content {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .pros-cons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .pros-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .cons-box {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .pros-box h4 {
+            color: #155724;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cons-box h4 {
+            color: #721c24;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pros-box ul, .cons-box ul {
+            margin: 10px 0 0 0;
+            padding-left: 25px;
+        }
+        
+        .pros-box li {
+            margin: 8px 0;
+            color: #155724;
+            line-height: 1.6;
+        }
+        
+        .cons-box li {
+            margin: 8px 0;
+            color: #721c24;
+            line-height: 1.6;
+        }
+        
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .strategy-card {
+            background: white;
+            border: 2px solid #ff6b6b;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .strategy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+        }
+        
+        .strategy-card h4 {
+            color: #ff6b6b;
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+        
+        .quiz-section {
+            background: #e7f3ff;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-question h4 {
+            color: #ff6b6b;
+            margin-top: 0;
+        }
+        
+        .quiz-options {
+            margin: 15px 0;
+        }
+        
+        .quiz-option {
+            background: #f8f9fa;
+            padding: 12px 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .quiz-option:hover {
+            background: #e9ecef;
+            border-color: #ff6b6b;
+        }
+        
+        .quiz-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .quiz-option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .explanation {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .explanation.show {
+            display: block;
+        }
+        
+        .footer {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .footer h3 {
+            color: #ff6b6b;
+            margin-top: 0;
+        }
+        
+        .references {
+            text-align: left;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .references h4 {
+            color: #ff6b6b;
+            margin-top: 0;
+        }
+        
+        .references p {
+            margin: 10px 0;
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-table th {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+            
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pros-cons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌍 IS417 Finals Week 2</h1>
+            <div class="course-info"><strong>Course:</strong> Strategic Management and Acquisition</div>
+            <div class="course-info"><strong>Lecturer:</strong> MK Basa</div>
+            <div class="course-info"><strong>Topic:</strong> International Marketing Strategy</div>
+        </div>
+
+        <div class="ilo-section">
+            <h2>🎯 Intended Learning Outcomes</h2>
+            <p>By the end of this lesson, you will be able to:</p>
+            <ul>
+                <li>Analyze the pros and cons of different international marketing strategies</li>
+                <li>Evaluate the advantages and disadvantages of various marketing approaches</li>
+                <li>Apply international marketing frameworks to real-world business scenarios</li>
+                <li>Assess which marketing strategy is most suitable for different market conditions</li>
+                <li>Create strategic recommendations for companies entering international markets</li>
+            </ul>
+        </div>
+
+        <div class="tab-container">
+            <div class="tabs">
+                <button class="tab active" onclick="openTab(event, 'overview')">Strategy Overview</button>
+                <button class="tab" onclick="openTab(event, 'standardization')">Standardization</button>
+                <button class="tab" onclick="openTab(event, 'adaptation')">Adaptation</button>
+                <button class="tab" onclick="openTab(event, 'glocalization')">Glocalization</button>
+                <button class="tab" onclick="openTab(event, 'activities')">Group Activities</button>
+                <button class="tab" onclick="openTab(event, 'quiz')">Practice Quiz</button>
+            </div>
+
+            <div id="overview" class="tab-content active">
+                <h2 class="section-title">🌍 International Marketing Strategy Overview</h2>
+                
+                <div class="concept-box">
+                    <h3>What is International Marketing Strategy?</h3>
+                    <p><strong>International Marketing Strategy</strong> is how companies adapt their marketing approach when selling products or services in different countries. The key question is: Should you keep everything the same (standardization) or change everything for each market (adaptation)?</p>
+                    <p><strong>Think of it like this:</strong> If you're opening a restaurant in Japan, do you serve the exact same menu as in the Philippines, or do you adapt to Japanese tastes?</p>
+                </div>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>🎯 Standardization Strategy</h4>
+                        <p><strong>"One Size Fits All"</strong></p>
+                        <ul>
+                            <li>Same product, same marketing globally</li>
+                            <li>Example: Coca-Cola's consistent branding</li>
+                            <li>Lower costs, consistent brand image</li>
+                            <li>Risk: May not fit local preferences</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🔄 Adaptation Strategy</h4>
+                        <p><strong>"When in Rome, Do as Romans Do"</strong></p>
+                        <ul>
+                            <li>Customize everything for each market</li>
+                            <li>Example: McDonald's rice meals in Philippines</li>
+                            <li>Better local fit, higher acceptance</li>
+                            <li>Risk: Higher costs, complex management</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🌐 Glocalization Strategy</h4>
+                        <p><strong>"Think Global, Act Local"</strong></p>
+                        <ul>
+                            <li>Global brand with local adaptations</li>
+                            <li>Example: KFC's global brand, local flavors</li>
+                            <li>Balance of efficiency and relevance</li>
+                            <li>Most popular modern approach</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>🍔 Real-Life Case: McDonald's International Strategy Evolution</h3>
+                    <div class="case-study-content">
+                        <p><strong>The Challenge:</strong> How should McDonald's expand globally while maintaining its brand identity?</p>
+                        
+                        <p><strong>Strategy Evolution:</strong></p>
+                        <ul>
+                            <li><strong>1970s-1980s (Standardization):</strong> Tried to replicate US model exactly in every country</li>
+                            <li><strong>Result:</strong> Failed in many markets (India - beef issues, Japan - portion sizes)</li>
+                            <li><strong>1990s-Present (Glocalization):</strong> Global brand with local menu adaptations</li>
+                        </ul>
+                        
+                        <p><strong>Current Glocalization Examples:</strong></p>
+                        <ul>
+                            <li><strong>Philippines:</strong> Rice meals, spaghetti, palabok</li>
+                            <li><strong>India:</strong> Maharaja Mac (chicken), vegetarian options</li>
+                            <li><strong>Japan:</strong> Ebi (shrimp) burger, smaller portions</li>
+                            <li><strong>Middle East:</strong> Halal menu, McArabia wraps</li>
+                        </ul>
+                        
+                        <p><strong>Lesson:</strong> Pure standardization often fails. Successful international companies adapt locally while maintaining global brand consistency.</p>
+                    </div>
+                </div>
+
+                <div class="concept-box">
+                    <h3>Key Factors Influencing Strategy Choice</h3>
+                    <ul>
+                        <li><strong>Cultural Differences:</strong> Language, religion, values, lifestyle</li>
+                        <li><strong>Economic Conditions:</strong> Income levels, purchasing power, economic development</li>
+                        <li><strong>Legal/Regulatory:</strong> Government regulations, trade policies, advertising restrictions</li>
+                        <li><strong>Competition:</strong> Local competitors, market maturity, competitive intensity</li>
+                        <li><strong>Infrastructure:</strong> Distribution channels, media availability, technology adoption</li>
+                        <li><strong>Company Resources:</strong> Budget, expertise, time constraints</li>
+                    </ul>
+                </div>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Strategy</th>
+                            <th>Best When...</th>
+                            <th>Example Industries</th>
+                            <th>Risk Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Standardization</strong></td>
+                            <td>Similar markets, strong global brand, cost pressure</td>
+                            <td>Luxury goods, technology, beverages</td>
+                            <td>Medium</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Adaptation</strong></td>
+                            <td>Very different markets, local competition, cultural sensitivity</td>
+                            <td>Food, clothing, personal care</td>
+                            <td>High</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Glocalization</strong></td>
+                            <td>Mixed markets, established brand, sufficient resources</td>
+                            <td>Fast food, retail, automotive</td>
+                            <td>Low-Medium</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="case-study">
+                    <h3>🇵🇭 Philippine Example: Jollibee's International Expansion</h3>
+                    <div class="case-study-content">
+                        <p><strong>The Challenge:</strong> How can a Filipino fast-food chain succeed internationally?</p>
+                        
+                        <p><strong>Jollibee's Strategy:</strong></p>
+                        <ul>
+                            <li><strong>Target Market Selection:</strong> Focus on countries with Filipino communities (UAE, USA, Singapore)</li>
+                            <li><strong>Menu Strategy:</strong> 
+                                <ul>
+                                    <li>Core Filipino items (Chickenjoy, spaghetti) - standardized</li>
+                                    <li>Local additions based on market (burgers in US, rice in Middle East)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Marketing Approach:</strong> "Taste of Home" for Filipinos + "Taste of Philippines" for locals</li>
+                        </ul>
+                        
+                        <p><strong>Results:</strong></p>
+                        <ul>
+                            <li>Successfully operating in 17+ countries</li>
+                            <li>Strong performance in Filipino diaspora markets</li>
+                            <li>Growing acceptance among non-Filipino customers</li>
+                        </ul>
+                        
+                        <p><strong>Key Success Factors:</strong></p>
+                        <ul>
+                            <li>Started with familiar markets (Filipino communities)</li>
+                            <li>Maintained core brand identity while adapting locally</li>
+                            <li>Leveraged unique value proposition (Filipino flavors)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="standardization" class="tab-content">
+                <h2 class="section-title">🎯 Standardization Strategy</h2>
+                
+                <div class="concept-box">
+                    <h3>What is Standardization?</h3>
+                    <p><strong>Standardization</strong> means using the same marketing strategy, products, and messaging across all international markets. It's the "one size fits all" approach.</p>
+                    <p><strong>Core Principle:</strong> "If it works in one market, it should work everywhere."</p>
+                </div>
+
+                <div class="pros-cons-grid">
+                    <div class="pros-box">
+                        <h4>✅ Advantages of Standardization</h4>
+                        <ul>
+                            <li><strong>Cost Efficiency:</strong> Lower production, marketing, and R&D costs</li>
+                            <li><strong>Economies of Scale:</strong> Mass production reduces per-unit costs</li>
+                            <li><strong>Consistent Brand Image:</strong> Same brand experience worldwide</li>
+                            <li><strong>Simplified Management:</strong> Easier to coordinate and control</li>
+                            <li><strong>Faster Market Entry:</strong> No need to develop new products/campaigns</li>
+                            <li><strong>Global Recognition:</strong> Builds strong international brand awareness</li>
+                            <li><strong>Quality Control:</strong> Easier to maintain consistent quality standards</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="cons-box">
+                        <h4>❌ Disadvantages of Standardization</h4>
+                        <ul>
+                            <li><strong>Cultural Insensitivity:</strong> May offend or alienate local customers</li>
+                            <li><strong>Poor Market Fit:</strong> Products may not meet local needs/preferences</li>
+                            <li><strong>Competitive Disadvantage:</strong> Local competitors may be more relevant</li>
+                            <li><strong>Regulatory Issues:</strong> May not comply with local laws/regulations</li>
+                            <li><strong>Pricing Problems:</strong> Same price may be too high/low for local market</li>
+                            <li><strong>Communication Barriers:</strong> Language and cultural misunderstandings</li>
+                            <li><strong>Limited Growth:</strong> May miss opportunities in diverse markets</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>✅ Success Story: Apple's Global Standardization</h3>
+                    <div class="case-study-content">
+                        <p><strong>Apple's Approach:</strong> Nearly identical products, marketing, and retail experience worldwide</p>
+                        
+                        <p><strong>What They Standardize:</strong></p>
+                        <ul>
+                            <li><strong>Product Design:</strong> Same iPhone/iPad design globally</li>
+                            <li><strong>Marketing Message:</strong> "Think Different" philosophy worldwide</li>
+                            <li><strong>Retail Experience:</strong> Apple Stores look identical everywhere</li>
+                            <li><strong>Pricing Strategy:</strong> Premium positioning in all markets</li>
+                            <li><strong>Brand Identity:</strong> Minimalist, innovative image globally</li>
+                        </ul>
+                        
+                        <p><strong>Why It Works for Apple:</strong></p>
+                        <ul>
+                            <li><strong>Universal Appeal:</strong> Technology transcends cultural boundaries</li>
+                            <li><strong>Premium Positioning:</strong> Luxury brands often use standardization</li>
+                            <li><strong>Strong Brand Equity:</strong> Apple brand is globally recognized and desired</li>
+                            <li><strong>Target Market:</strong> Appeals to similar demographics worldwide (tech-savvy, affluent)</li>
+                        </ul>
+                        
+                        <p><strong>Minor Adaptations:</strong></p>
+                        <ul>
+                            <li>Language localization for software</li>
+                            <li>Compliance with local regulations (different chargers in EU)</li>
+                            <li>Local payment methods in App Store</li>
+                        </ul>
+                        
+                        <p><strong>Results:</strong> Apple is one of the world's most valuable brands with consistent global success.</p>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>❌ Failure Story: Walmart in Germany</h3>
+                    <div class="case-study-content">
+                        <p><strong>Walmart's Mistake:</strong> Applied American retail model directly to Germany without adaptation</p>
+                        
+                        <p><strong>What Went Wrong:</strong></p>
+                        <ul>
+                            <li><strong>Cultural Misfit:</strong> 
+                                <ul>
+                                    <li>Forced employees to smile and greet customers (seen as fake in German culture)</li>
+                                    <li>Implemented "10-foot rule" (approach customers within 10 feet)</li>
+                                    <li>Morning chants and company songs (considered weird)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Business Model Issues:</strong>
+                                <ul>
+                                    <li>Large store format didn't fit German shopping habits</li>
+                                    <li>Everyday low prices weren't appealing (Germans prefer sales/discounts)</li>
+                                    <li>Bagging groceries was seen as unnecessary service</li>
+                                </ul>
+                            </li>
+                            <li><strong>Competitive Landscape:</strong>
+                                <ul>
+                                    <li>Strong local competitors (Aldi, Lidl) already dominated discount retail</li>
+                                    <li>German retailers were more efficient and better adapted</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <p><strong>Result:</strong> Walmart lost $1 billion and exited Germany in 2006 after 9 years of losses.</p>
+                        
+                        <p><strong>Lesson:</strong> Even successful business models can fail when cultural differences are ignored.</p>
+                    </div>
+                </div>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>🎯 When Standardization Works Best</h4>
+                        <ul>
+                            <li><strong>Similar Target Markets:</strong> Same demographics across countries</li>
+                            <li><strong>Universal Products:</strong> Technology, luxury goods, basic commodities</li>
+                            <li><strong>Strong Brand Equity:</strong> Globally recognized and desired brands</li>
+                            <li><strong>Cost-Sensitive Industries:</strong> Where efficiency is crucial</li>
+                            <li><strong>Homogeneous Markets:</strong> Similar cultures and preferences</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>⚠️ When to Avoid Standardization</h4>
+                        <ul>
+                            <li><strong>Cultural Products:</strong> Food, clothing, entertainment</li>
+                            <li><strong>Diverse Markets:</strong> Very different cultures and preferences</li>
+                            <li><strong>Strong Local Competition:</strong> Well-adapted local players</li>
+                            <li><strong>Regulatory Differences:</strong> Varying laws and standards</li>
+                            <li><strong>Economic Disparities:</strong> Very different income levels</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>📊 Industries Using Standardization</h4>
+                        <ul>
+                            <li><strong>Technology:</strong> Apple, Microsoft, Google</li>
+                            <li><strong>Luxury Goods:</strong> Louis Vuitton, Rolex, Chanel</li>
+                            <li><strong>Beverages:</strong> Coca-Cola, Red Bull</li>
+                            <li><strong>Airlines:</strong> Emirates, Singapore Airlines</li>
+                            <li><strong>Automotive (Luxury):</strong> Ferrari, Lamborghini</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="concept-box">
+                    <h3>Implementation Tips for Standardization</h3>
+                    <ol>
+                        <li><strong>Market Research:</strong> Ensure target markets are truly similar</li>
+                        <li><strong>Core vs. Peripheral:</strong> Standardize core elements, adapt peripheral ones</li>
+                        <li><strong>Legal Compliance:</strong> Always adapt to meet local regulations</li>
+                        <li><strong>Language Localization:</strong> Translate content professionally</li>
+                        <li><strong>Monitor Performance:</strong> Track results and be ready to adapt if needed</li>
+                        <li><strong>Cultural Sensitivity:</strong> Avoid content that could offend local values</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div id="adaptation" class="tab-content">
+                <h2 class="section-title">🔄 Adaptation Strategy</h2>
+                
+                <div class="concept-box">
+                    <h3>What is Adaptation?</h3>
+                    <p><strong>Adaptation</strong> means customizing your marketing strategy, products, and messaging for each specific market. It's the "when in Rome, do as Romans do" approach.</p>
+                    <p><strong>Core Principle:</strong> "Every market is unique and requires a tailored approach."</p>
+                </div>
+
+                <div class="pros-cons-grid">
+                    <div class="pros-box">
+                        <h4>✅ Advantages of Adaptation</h4>
+                        <ul>
+                            <li><strong>Better Market Fit:</strong> Products/services match local needs perfectly</li>
+                            <li><strong>Cultural Sensitivity:</strong> Respects local values, customs, and preferences</li>
+                            <li><strong>Competitive Advantage:</strong> Can outperform standardized competitors</li>
+                            <li><strong>Higher Acceptance:</strong> Customers feel understood and valued</li>
+                            <li><strong>Regulatory Compliance:</strong> Meets all local laws and requirements</li>
+                            <li><strong>Pricing Flexibility:</strong> Can optimize prices for local purchasing power</li>
+                            <li><strong>Local Partnerships:</strong> Easier to build relationships with local stakeholders</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="cons-box">
+                        <h4>❌ Disadvantages of Adaptation</h4>
+                        <ul>
+                            <li><strong>High Costs:</strong> Expensive to customize for each market</li>
+                            <li><strong>Complex Management:</strong> Difficult to coordinate multiple strategies</li>
+                            <li><strong>Longer Time to Market:</strong> Takes time to research and develop local solutions</li>
+                            <li><strong>Inconsistent Brand Image:</strong> May confuse global brand identity</li>
+                            <li><strong>Resource Intensive:</strong> Requires local expertise and knowledge</li>
+                            <li><strong>Quality Control Issues:</strong> Harder to maintain consistent standards</li>
+                            <li><strong>Limited Economies of Scale:</strong> Cannot leverage mass production benefits</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>✅ Success Story: Unilever's Local Adaptation</h3>
+                    <div class="case-study-content">
+                        <p><strong>Unilever's Approach:</strong> "Multi-local" strategy - adapt products and marketing to each market</p>
+                        
+                        <p><strong>Product Adaptations by Market:</strong></p>
+                        <ul>
+                            <li><strong>India:</strong>
+                                <ul>
+                                    <li>Smaller package sizes for lower-income consumers</li>
+                                    <li>Ayurvedic ingredients in personal care products</li>
+                                    <li>Local brands like Lakme cosmetics</li>
+                                </ul>
+                            </li>
+                            <li><strong>Philippines:</strong>
+                                <ul>
+                                    <li>Sachet packaging for shampoo, detergent</li>
+                                    <li>Whitening products (cultural preference)</li>
+                                    <li>Local celebrity endorsements</li>
+                                </ul>
+                            </li>
+                            <li><strong>Brazil:</strong>
+                                <ul>
+                                    <li>Hair care products for different hair textures</li>
+                                    <li>Local flavors in food products</li>
+                                    <li>Portuguese language marketing</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <p><strong>Marketing Adaptations:</strong></p>
+                        <ul>
+                            <li><strong>Cultural Messaging:</strong> Campaigns reflect local values and lifestyles</li>
+                            <li><strong>Local Celebrities:</strong> Use popular local endorsers</li>
+                            <li><strong>Media Channels:</strong> Adapt to local media consumption habits</li>
+                            <li><strong>Seasonal Timing:</strong> Align with local festivals and seasons</li>
+                        </ul>
+                        
+                        <p><strong>Results:</strong> Unilever operates successfully in 190+ countries with strong local market positions.</p>
+                        
+                        <p><strong>Key Success Factors:</strong></p>
+                        <ul>
+                            <li>Deep local market research and understanding</li>
+                            <li>Local management teams with cultural expertise</li>
+                            <li>Flexible global framework allowing local adaptation</li>
+                            <li>Long-term commitment to each market</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>❌ Challenge Story: eBay in China</h3>
+                    <div class="case-study-content">
+                        <p><strong>eBay's Initial Approach:</strong> Tried to replicate successful US model in China</p>
+                        
+                        <p><strong>What They Missed:</strong></p>
+                        <ul>
+                            <li><strong>Cultural Differences:</strong>
+                                <ul>
+                                    <li>Chinese prefer personal relationships in business (guanxi)</li>
+                                    <li>Instant messaging was crucial for building trust</li>
+                                    <li>Bargaining and negotiation were expected</li>
+                                </ul>
+                            </li>
+                            <li><strong>Local Competition:</strong>
+                                <ul>
+                                    <li>Taobao (Alibaba) understood local preferences better</li>
+                                    <li>Offered free listings vs. eBay's fee structure</li>
+                                    <li>Integrated instant messaging and chat features</li>
+                                </ul>
+                            </li>
+                            <li><strong>Payment Systems:</strong>
+                                <ul>
+                                    <li>PayPal wasn't trusted or widely used in China</li>
+                                    <li>Taobao created Alipay for secure local payments</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <p><strong>eBay's Late Adaptations:</strong></p>
+                        <ul>
+                            <li>Added instant messaging features</li>
+                            <li>Reduced fees and offered free listings</li>
+                            <li>Partnered with local payment providers</li>
+                            <li>Hired local management team</li>
+                        </ul>
+                        
+                        <p><strong>Result:</strong> Despite adaptations, eBay lost market share to Taobao and eventually shut down its China marketplace in 2006.</p>
+                        
+                        <p><strong>Lesson:</strong> Adaptation must happen early and comprehensively. Late adaptations may not overcome first-mover advantages of better-adapted local competitors.</p>
+                    </div>
+                </div>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>🎯 When Adaptation Works Best</h4>
+                        <ul>
+                            <li><strong>Cultural Products:</strong> Food, fashion, entertainment, personal care</li>
+                            <li><strong>Diverse Markets:</strong> Very different cultures, languages, values</li>
+                            <li><strong>Strong Local Competition:</strong> Well-established local players</li>
+                            <li><strong>Regulatory Requirements:</strong> Strict local laws and standards</li>
+                            <li><strong>Economic Differences:</strong> Varying income levels and purchasing power</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>📊 Types of Adaptations</h4>
+                        <ul>
+                            <li><strong>Product Adaptation:</strong> Features, size, ingredients, design</li>
+                            <li><strong>Price Adaptation:</strong> Local purchasing power, competition</li>
+                            <li><strong>Promotion Adaptation:</strong> Language, culture, media, celebrities</li>
+                            <li><strong>Place Adaptation:</strong> Distribution channels, retail formats</li>
+                            <li><strong>Process Adaptation:</strong> Service delivery, customer support</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🏢 Industries Using Adaptation</h4>
+                        <ul>
+                            <li><strong>Food & Beverage:</strong> Nestlé, Unilever, P&G</li>
+                            <li><strong>Automotive:</strong> Toyota, Honda (different models per region)</li>
+                            <li><strong>Retail:</strong> Carrefour, Tesco</li>
+                            <li><strong>Media:</strong> MTV, CNN (local content)</li>
+                            <li><strong>Financial Services:</strong> HSBC, Citibank</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>🇵🇭 Philippine Example: Nestlé's Local Adaptation</h3>
+                    <div class="case-study-content">
+                        <p><strong>Nestlé Philippines' Adaptations:</strong></p>
+                        
+                        <p><strong>Product Adaptations:</strong></p>
+                        <ul>
+                            <li><strong>Bear Brand Milk:</strong> Fortified with nutrients important to Filipino families</li>
+                            <li><strong>Maggi Noodles:</strong> Filipino flavors like Kalamansi, Chicken, Pork</li>
+                            <li><strong>Nescafé:</strong> Sweeter blends to match Filipino taste preferences</li>
+                            <li><strong>Milo:</strong> Positioned as energy drink for active Filipino kids</li>
+                        </ul>
+                        
+                        <p><strong>Packaging Adaptations:</strong></p>
+                        <ul>
+                            <li>Sachet packaging for lower-income consumers</li>
+                            <li>Family-size packs for Filipino household sizes</li>
+                            <li>Tropical-resistant packaging for humid climate</li>
+                        </ul>
+                        
+                        <p><strong>Marketing Adaptations:</strong></p>
+                        <ul>
+                            <li>Filipino celebrity endorsers (Sarah Geronimo for Milo)</li>
+                            <li>Local festivals and events sponsorship</li>
+                            <li>Tagalog advertising campaigns</li>
+                            <li>Focus on family values in messaging</li>
+                        </ul>
+                        
+                        <p><strong>Distribution Adaptations:</strong></p>
+                        <ul>
+                            <li>Sari-sari store distribution network</li>
+                            <li>Rural market penetration strategies</li>
+                            <li>Mobile sales teams for remote areas</li>
+                        </ul>
+                        
+                        <p><strong>Results:</strong> Nestlé is one of the leading FMCG companies in the Philippines with strong brand loyalty.</p>
+                    </div>
+                </div>
+
+                <div class="concept-box">
+                    <h3>Implementation Framework for Adaptation</h3>
+                    <ol>
+                        <li><strong>Market Research:</strong> Deep dive into local culture, preferences, and behaviors</li>
+                        <li><strong>Competitive Analysis:</strong> Understand what local competitors are doing right</li>
+                        <li><strong>Regulatory Review:</strong> Identify all legal requirements and restrictions</li>
+                        <li><strong>Local Partnerships:</strong> Work with local experts, distributors, and agencies</li>
+                        <li><strong>Pilot Testing:</strong> Test adaptations in small markets before full rollout</li>
+                        <li><strong>Continuous Learning:</strong> Monitor performance and refine adaptations</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div id="glocalization" class="tab-content">
+                <h2 class="section-title">🌐 Glocalization Strategy</h2>
+                
+                <div class="concept-box">
+                    <h3>What is Glocalization?</h3>
+                    <p><strong>Glocalization</strong> combines "global" and "local" - it means maintaining a consistent global brand while adapting specific elements to local markets. It's the "think global, act local" approach.</p>
+                    <p><strong>Core Principle:</strong> "Keep the brand consistent, but make it locally relevant."</p>
+                </div>
+
+                <div class="pros-cons-grid">
+                    <div class="pros-box">
+                        <h4>✅ Advantages of Glocalization</h4>
+                        <ul>
+                            <li><strong>Best of Both Worlds:</strong> Global efficiency + local relevance</li>
+                            <li><strong>Brand Consistency:</strong> Maintains global brand identity and recognition</li>
+                            <li><strong>Local Relevance:</strong> Adapts to meet local needs and preferences</li>
+                            <li><strong>Cost Efficiency:</strong> More efficient than full adaptation</li>
+                            <li><strong>Competitive Advantage:</strong> Better than pure standardization in diverse markets</li>
+                            <li><strong>Scalability:</strong> Easier to manage than full adaptation</li>
+                            <li><strong>Risk Mitigation:</strong> Reduces risks of cultural insensitivity</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="cons-box">
+                        <h4>❌ Disadvantages of Glocalization</h4>
+                        <ul>
+                            <li><strong>Complexity:</strong> Requires balancing global and local needs</li>
+                            <li><strong>Higher Costs:</strong> More expensive than pure standardization</li>
+                            <li><strong>Coordination Challenges:</strong> Need strong global-local communication</li>
+                            <li><strong>Brand Dilution Risk:</strong> Too much adaptation may weaken global brand</li>
+                            <li><strong>Decision-Making Conflicts:</strong> Global vs. local priorities may clash</li>
+                            <li><strong>Resource Requirements:</strong> Needs both global and local expertise</li>
+                            <li><strong>Implementation Challenges:</strong> Difficult to execute consistently</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>✅ Master Example: KFC's Glocalization Success</h3>
+                    <div class="case-study-content">
+                        <p><strong>KFC's Global-Local Balance:</strong></p>
+                        
+                        <p><strong>What Stays Global (Standardized):</strong></p>
+                        <ul>
+                            <li><strong>Brand Identity:</strong> Colonel Sanders logo, red & white colors</li>
+                            <li><strong>Core Product:</strong> Original Recipe fried chicken (11 herbs & spices)</li>
+                            <li><strong>Brand Promise:</strong> "Finger Lickin' Good" quality and taste</li>
+                            <li><strong>Restaurant Design:</strong> Similar layout and ambiance</li>
+                            <li><strong>Service Standards:</strong> Fast, friendly service approach</li>
+                        </ul>
+                        
+                        <p><strong>What Goes Local (Adapted):</strong></p>
+                        <ul>
+                            <li><strong>Philippines:</strong>
+                                <ul>
+                                    <li>Rice meals and gravy</li>
+                                    <li>Palabok and spaghetti</li>
+                                    <li>Filipino-style fried chicken</li>
+                                    <li>Local celebrity endorsers</li>
+                                </ul>
+                            </li>
+                            <li><strong>Japan:</strong>
+                                <ul>
+                                    <li>Smaller portion sizes</li>
+                                    <li>Fish burgers and rice dishes</li>
+                                    <li>Green tea and local beverages</li>
+                                    <li>Seasonal limited-time offers</li>
+                                </ul>
+                            </li>
+                            <li><strong>India:</strong>
+                                <ul>
+                                    <li>Vegetarian options and paneer dishes</li>
+                                    <li>Spicier flavors and local spices</li>
+                                    <li>No beef products (cultural sensitivity)</li>
+                                    <li>Regional language advertising</li>
+                                </ul>
+                            </li>
+                            <li><strong>Middle East:</strong>
+                                <ul>
+                                    <li>Halal-certified menu</li>
+                                    <li>Arabic rice dishes</li>
+                                    <li>Local prayer time considerations</li>
+                                    <li>Family-oriented seating arrangements</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <p><strong>Results:</strong> KFC operates successfully in 140+ countries, consistently ranking as a top global fast-food brand.</p>
+                        
+                        <p><strong>Success Formula:</strong> 70% global consistency + 30% local adaptation</p>
+                    </div>
+                </div>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>🎯 Glocalization Framework</h4>
+                        <p><strong>Global Elements:</strong></p>
+                        <ul>
+                            <li>Brand identity & logo</li>
+                            <li>Core product/service</li>
+                            <li>Brand values & promise</li>
+                            <li>Quality standards</li>
+                        </ul>
+                        <p><strong>Local Elements:</strong></p>
+                        <ul>
+                            <li>Product variations</li>
+                            <li>Marketing messages</li>
+                            <li>Pricing strategies</li>
+                            <li>Distribution channels</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>📊 Implementation Levels</h4>
+                        <ul>
+                            <li><strong>Light Glocalization:</strong> 90% global, 10% local (Coca-Cola)</li>
+                            <li><strong>Moderate Glocalization:</strong> 70% global, 30% local (KFC)</li>
+                            <li><strong>Heavy Glocalization:</strong> 50% global, 50% local (Unilever)</li>
+                        </ul>
+                        <p><strong>Choice depends on:</strong> Industry, market diversity, competition</p>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🏢 Glocalization Champions</h4>
+                        <ul>
+                            <li><strong>Fast Food:</strong> McDonald's, KFC, Pizza Hut</li>
+                            <li><strong>Beverages:</strong> Coca-Cola, Starbucks</li>
+                            <li><strong>Retail:</strong> IKEA, H&M, Zara</li>
+                            <li><strong>Technology:</strong> Google, Microsoft</li>
+                            <li><strong>Automotive:</strong> Toyota, Honda</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>🏠 Real-Life Case: IKEA's Glocalization Strategy</h3>
+                    <div class="case-study-content">
+                        <p><strong>IKEA's Challenge:</strong> How to maintain Swedish design philosophy while adapting to local living conditions?</p>
+                        
+                        <p><strong>Global Consistency:</strong></p>
+                        <ul>
+                            <li><strong>Brand Identity:</strong> Blue & yellow colors, Swedish names, minimalist design</li>
+                            <li><strong>Store Experience:</strong> Warehouse format, self-service, Swedish restaurant</li>
+                            <li><strong>Core Philosophy:</strong> "Democratic design" - good design for everyone</li>
+                            <li><strong>Product Approach:</strong> Flat-pack, DIY assembly, affordable prices</li>
+                        </ul>
+                        
+                        <p><strong>Local Adaptations:</strong></p>
+                        <ul>
+                            <li><strong>United States:</strong>
+                                <ul>
+                                    <li>Larger furniture sizes (bigger homes, bigger people)</li>
+                                    <li>Deeper drawers (Americans fold clothes differently)</li>
+                                    <li>More cup holders and larger glasses</li>
+                                </ul>
+                            </li>
+                            <li><strong>China:</strong>
+                                <ul>
+                                    <li>Smaller furniture for smaller apartments</li>
+                                    <li>Balcony furniture (common in Chinese homes)</li>
+                                    <li>Plastic stools (popular in Chinese culture)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Japan:</strong>
+                                <ul>
+                                    <li>Compact storage solutions for small spaces</li>
+                                    <li>Futon-friendly furniture</li>
+                                    <li>Earthquake-resistant designs</li>
+                                </ul>
+                            </li>
+                            <li><strong>Middle East:</strong>
+                                <ul>
+                                    <li>Furniture arrangements for large family gatherings</li>
+                                    <li>Prayer-friendly furniture layouts</li>
+                                    <li>Dust-resistant materials for desert climate</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <p><strong>Marketing Adaptations:</strong></p>
+                        <ul>
+                            <li>Local family setups in catalogs and displays</li>
+                            <li>Cultural celebrations and holidays in seasonal collections</li>
+                            <li>Local language catalogs with cultural context</li>
+                        </ul>
+                        
+                        <p><strong>Results:</strong> IKEA operates in 50+ countries with consistent brand recognition and local relevance.</p>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>🇵🇭 Philippine Example: Starbucks Philippines</h3>
+                    <div class="case-study-content">
+                        <p><strong>Starbucks' Glocalization in the Philippines:</strong></p>
+                        
+                        <p><strong>Global Brand Elements:</strong></p>
+                        <ul>
+                            <li>Starbucks logo and green branding</li>
+                            <li>Core coffee beverages (Frappuccino, Latte, etc.)</li>
+                            <li>Third-place experience (between home and work)</li>
+                            <li>Premium positioning and quality standards</li>
+                        </ul>
+                        
+                        <p><strong>Filipino Adaptations:</strong></p>
+                        <ul>
+                            <li><strong>Menu Adaptations:</strong>
+                                <ul>
+                                    <li>Filipino-inspired beverages (Ube Frappuccino)</li>
+                                    <li>Local food items (Chicken Empanada, Tuna Pie)</li>
+                                    <li>Rice meals and Filipino breakfast items</li>
+                                    <li>Sweeter coffee blends to match local taste</li>
+                                </ul>
+                            </li>
+                            <li><strong>Store Design:</strong>
+                                <ul>
+                                    <li>Larger tables for Filipino group culture</li>
+                                    <li>More power outlets (Filipinos love gadgets)</li>
+                                    <li>Air conditioning emphasis (tropical climate)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Marketing:</strong>
+                                <ul>
+                                    <li>Filipino celebrity partnerships</li>
+                                    <li>Local festival and holiday promotions</li>
+                                    <li>Social media campaigns in Tagalog/English mix</li>
+                                </ul>
+                            </li>
+                            <li><strong>Pricing:</strong>
+                                <ul>
+                                    <li>Value-sized options for price-conscious consumers</li>
+                                    <li>Student discounts and loyalty programs</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <p><strong>Results:</strong> Starbucks is the leading premium coffee chain in the Philippines with 400+ stores.</p>
+                        
+                        <p><strong>Key Success Factors:</strong></p>
+                        <ul>
+                            <li>Maintained global brand prestige while feeling locally relevant</li>
+                            <li>Understood Filipino social culture (group gatherings, long stays)</li>
+                            <li>Adapted to local taste preferences without losing brand identity</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="concept-box">
+                    <h3>Glocalization Decision Matrix</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Element</th>
+                                <th>Keep Global When...</th>
+                                <th>Adapt Locally When...</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Brand Identity</strong></td>
+                                <td>Strong global recognition, consistent positioning needed</td>
+                                <td>Cultural conflicts, negative associations</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Product Core</strong></td>
+                                <td>Universal appeal, technical standards</td>
+                                <td>Cultural preferences, usage patterns differ</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Marketing Message</strong></td>
+                                <td>Universal values, global campaigns</td>
+                                <td>Cultural values, local insights needed</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pricing</strong></td>
+                                <td>Premium positioning, similar markets</td>
+                                <td>Different purchasing power, competition</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Distribution</strong></td>
+                                <td>Similar retail landscapes</td>
+                                <td>Different shopping behaviors, infrastructure</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="concept-box">
+                    <h3>Implementation Best Practices</h3>
+                    <ol>
+                        <li><strong>Define Non-Negotiables:</strong> Identify core brand elements that must stay global</li>
+                        <li><strong>Identify Adaptation Opportunities:</strong> Find elements that can be localized without brand damage</li>
+                        <li><strong>Local Market Research:</strong> Understand what adaptations are truly needed</li>
+                        <li><strong>Test and Learn:</strong> Pilot local adaptations before full rollout</li>
+                        <li><strong>Global-Local Coordination:</strong> Ensure local teams understand global brand guidelines</li>
+                        <li><strong>Monitor Brand Consistency:</strong> Regular audits to ensure adaptations don't dilute brand</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div id="activities" class="tab-content">
+                <h2 class="section-title">👥 Group Activities & Exercises</h2>
+                
+                <div class="concept-box">
+                    <h3>🎯 Learning Through International Strategy Practice</h3>
+                    <p>These activities will help you evaluate different international marketing approaches and understand when to use each strategy. Work in teams of 4-5 students.</p>
+                </div>
+
+                <div class="case-study">
+                    <h3>🏆 Activity 1: Strategy Evaluation Matrix (40 minutes)</h3>
+                    <div class="case-study-content">
+                        <p><strong>Objective:</strong> Evaluate which international marketing strategy works best for different scenarios</p>
+                        
+                        <p><strong>Your Task:</strong> Analyze 5 different company scenarios and recommend the best international marketing strategy</p>
+                        
+                        <p><strong>Scenarios to Evaluate:</strong></p>
+                        <ol>
+                            <li><strong>Scenario A:</strong> Philippine coffee shop chain (Bo's Coffee) wants to expand to Vietnam and Thailand</li>
+                            <li><strong>Scenario B:</strong> Luxury watch brand (Rolex-type) entering emerging markets (India, Brazil, Philippines)</li>
+                            <li><strong>Scenario C:</strong> Filipino skincare brand (Human Nature-type) expanding to Indonesia and Malaysia</li>
+                            <li><strong>Scenario D:</strong> Tech startup with productivity app wanting to go global</li>
+                            <li><strong>Scenario E:</strong> Traditional Filipino restaurant chain (Max's-type) entering the US market</li>
+                        </ol>
+                        
+                        <p><strong>Evaluation Framework:</strong></p>
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Factor</th>
+                                    <th>Weight</th>
+                                    <th>Standardization Score</th>
+                                    <th>Adaptation Score</th>
+                                    <th>Glocalization Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Cultural Differences</td><td>25%</td><td>___</td><td>___</td><td>___</td></tr>
+                                <tr><td>Cost Considerations</td><td>20%</td><td>___</td><td>___</td><td>___</td></tr>
+                                <tr><td>Competition Level</td><td>20%</td><td>___</td><td>___</td><td>___</td></tr>
+                                <tr><td>Regulatory Requirements</td><td>15%</td><td>___</td><td>___</td><td>___</td></tr>
+                                <tr><td>Brand Strength</td><td>10%</td><td>___</td><td>___</td><td>___</td></tr>
+                                <tr><td>Market Similarity</td><td>10%</td><td>___</td><td>___</td><td>___</td></tr>
+                            </tbody>
+                        </table>
+                        
+                        <p><strong>Scoring:</strong> Rate each strategy 1-5 for each factor (1=Poor Fit, 5=Excellent Fit)</p>
+                        
+                        <p><strong>Deliverable:</strong> 
+                            <ul>
+                                <li>Completed evaluation matrix for all 5 scenarios</li>
+                                <li>Final strategy recommendation for each scenario with justification</li>
+                                <li>5-minute presentation of your most interesting case</li>
+                            </ul>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>📋 Activity 1 Template</h4>
+                        <p><strong>Scenario:</strong> _______</p>
+                        <p><strong>Market Analysis:</strong></p>
+                        <ul>
+                            <li>Target markets: _______</li>
+                            <li>Cultural differences: _______</li>
+                            <li>Competition: _______</li>
+                            <li>Regulations: _______</li>
+                        </ul>
+                        <p><strong>Recommended Strategy:</strong> _______</p>
+                        <p><strong>Justification:</strong> _______</p>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>💡 Evaluation Tips</h4>
+                        <ul>
+                            <li>Consider the product/service type</li>
+                            <li>Think about target customer similarities</li>
+                            <li>Assess company resources and capabilities</li>
+                            <li>Look at successful competitors' strategies</li>
+                            <li>Consider long-term vs. short-term goals</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🔍 Research Sources</h4>
+                        <ul>
+                            <li>Company websites and annual reports</li>
+                            <li>Market research reports</li>
+                            <li>News articles about expansions</li>
+                            <li>Cultural dimension studies</li>
+                            <li>Competitor analysis</li>
+                            <li>Government trade websites</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>🎮 Activity 2: International Marketing Simulation (50 minutes)</h3>
+                    <div class="case-study-content">
+                        <p><strong>Scenario:</strong> "Global Expansion Challenge" - You are marketing directors for different Filipino brands competing internationally</p>
+                        
+                        <p><strong>Setup:</strong></p>
+                        <ul>
+                            <li>4-5 teams represent different Filipino companies</li>
+                            <li>Each team gets ₱500,000 virtual marketing budget</li>
+                            <li>Goal: Achieve highest market penetration in 3 target countries over 4 rounds</li>
+                        </ul>
+                        
+                        <p><strong>Company Options:</strong></p>
+                        <ul>
+                            <li><strong>Team A:</strong> Jollibee (fast food) - expanding to India, Brazil, Nigeria</li>
+                            <li><strong>Team B:</strong> Bench (fashion) - expanding to Thailand, Mexico, South Africa</li>
+                            <li><strong>Team C:</strong> Penshoppe (casual wear) - expanding to Vietnam, Colombia, Egypt</li>
+                            <li><strong>Team D:</strong> Goldilocks (bakery) - expanding to UAE, Canada, Australia</li>
+                            <li><strong>Team E:</strong> Human Nature (cosmetics) - expanding to Indonesia, Chile, Morocco</li>
+                        </ul>
+                        
+                        <p><strong>Strategy Choices Each Round:</strong></p>
+                        <ul>
+                            <li><strong>Standardization (₱50,000/country):</strong> Same approach everywhere</li>
+                            <li><strong>Adaptation (₱100,000/country):</strong> Customize for each market</li>
+                            <li><strong>Glocalization (₱75,000/country):</strong> Global brand, local touches</li>
+                            <li><strong>Market Research (₱25,000):</strong> Get insights about market conditions</li>
+                            <li><strong>Competitive Intelligence (₱20,000):</strong> Learn what other teams are doing</li>
+                        </ul>
+                        
+                        <p><strong>Market Conditions (Revealed Each Round):</strong></p>
+                        <ul>
+                            <li>Cultural similarity to Philippines (High/Medium/Low)</li>
+                            <li>Competition intensity (High/Medium/Low)</li>
+                            <li>Economic conditions (Strong/Moderate/Weak)</li>
+                            <li>Regulatory environment (Strict/Moderate/Flexible)</li>
+                        </ul>
+                        
+                        <p><strong>Scoring System:</strong></p>
+                        <ul>
+                            <li><strong>Strategy-Market Fit Bonus:</strong> Extra points for choosing right strategy for market conditions</li>
+                            <li><strong>Budget Efficiency:</strong> Points for achieving results within budget</li>
+                            <li><strong>Consistency Bonus:</strong> Points for maintaining coherent strategy across markets</li>
+                            <li><strong>Innovation Points:</strong> Bonus for creative adaptations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="pros-cons-grid">
+                    <div class="pros-box">
+                        <h4>🎯 Simulation Scoring Guide</h4>
+                        <ul>
+                            <li><strong>High Cultural Similarity + Standardization:</strong> +3 points</li>
+                            <li><strong>Low Cultural Similarity + Adaptation:</strong> +3 points</li>
+                            <li><strong>Medium Similarity + Glocalization:</strong> +3 points</li>
+                            <li><strong>Market Research before Strategy:</strong> +1 point</li>
+                            <li><strong>Budget Under ₱400,000:</strong> +2 points</li>
+                            <li><strong>All 3 markets penetrated:</strong> +3 points</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="cons-box">
+                        <h4>⚠️ Penalty Conditions</h4>
+                        <ul>
+                            <li><strong>Wrong Strategy for Market:</strong> -2 points</li>
+                            <li><strong>Over Budget:</strong> -1 point per ₱50,000</li>
+                            <li><strong>Ignoring Market Research:</strong> -1 point</li>
+                            <li><strong>Inconsistent Brand Message:</strong> -2 points</li>
+                            <li><strong>Cultural Insensitivity:</strong> -3 points</li>
+                            <li><strong>Regulatory Violations:</strong> -2 points</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>📊 Activity 3: Case Study Deep Analysis (45 minutes)</h3>
+                    <div class="case-study-content">
+                        <p><strong>The Challenge:</strong> Comprehensive analysis of a real international marketing success/failure</p>
+                        
+                        <p><strong>Case Options (Choose One):</strong></p>
+                        <ul>
+                            <li><strong>Case A:</strong> Netflix's Global Expansion Strategy (2010-2020)</li>
+                            <li><strong>Case B:</strong> Uber vs. Local Competitors in Southeast Asia</li>
+                            <li><strong>Case C:</strong> H&M's Fast Fashion Global Strategy</li>
+                            <li><strong>Case D:</strong> Airbnb's Localization Challenges in Different Countries</li>
+                            <li><strong>Case E:</strong> WhatsApp vs. Local Messaging Apps (WeChat, Line, Viber)</li>
+                        </ul>
+                        
+                        <p><strong>Analysis Framework:</strong></p>
+                        <ol>
+                            <li><strong>Company Background & International Goals</strong>
+                                <ul>
+                                    <li>What was the company trying to achieve internationally?</li>
+                                    <li>What were their initial assumptions about global markets?</li>
+                                </ul>
+                            </li>
+                            <li><strong>Initial Strategy Analysis</strong>
+                                <ul>
+                                    <li>Which strategy did they choose initially? (Standardization/Adaptation/Glocalization)</li>
+                                    <li>What were the pros and cons of this approach?</li>
+                                </ul>
+                            </li>
+                            <li><strong>Market-by-Market Performance</strong>
+                                <ul>
+                                    <li>Which markets succeeded? Which failed? Why?</li>
+                                    <li>How did cultural, economic, and competitive factors impact results?</li>
+                                </ul>
+                            </li>
+                            <li><strong>Strategy Evolution</strong>
+                                <ul>
+                                    <li>How did the company adapt its strategy over time?</li>
+                                    <li>What lessons did they learn from failures?</li>
+                                </ul>
+                            </li>
+                            <li><strong>Current Status & Future Outlook</strong>
+                                <ul>
+                                    <li>What is their current international marketing approach?</li>
+                                    <li>What challenges do they still face?</li>
+                                </ul>
+                            </li>
+                        </ol>
+                        
+                        <p><strong>Deliverable:</strong> 
+                            <ul>
+                                <li>Written analysis report (3 pages)</li>
+                                <li>Strategy recommendation for future expansion</li>
+                                <li>10-minute presentation with visual aids</li>
+                            </ul>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>📝 Report Structure</h4>
+                        <ol>
+                            <li><strong>Executive Summary</strong> (1/2 page)</li>
+                            <li><strong>Company & Strategy Overview</strong> (1/2 page)</li>
+                            <li><strong>Market Analysis & Performance</strong> (1 page)</li>
+                            <li><strong>Strategy Evaluation</strong> (1/2 page)</li>
+                            <li><strong>Recommendations</strong> (1/2 page)</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🏆 Evaluation Criteria</h4>
+                        <ul>
+                            <li><strong>Strategic Analysis (40%):</strong> Understanding of international marketing concepts</li>
+                            <li><strong>Market Insights (30%):</strong> Depth of market and cultural analysis</li>
+                            <li><strong>Recommendations (20%):</strong> Quality and feasibility of suggestions</li>
+                            <li><strong>Presentation (10%):</strong> Clarity and engagement</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>💡 Analysis Tips</h4>
+                        <ul>
+                            <li>Use specific examples and data</li>
+                            <li>Compare performance across different markets</li>
+                            <li>Consider cultural, economic, and competitive factors</li>
+                            <li>Evaluate both successes and failures</li>
+                            <li>Think like a strategic consultant</li>
+                            <li>Support arguments with evidence</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>🚀 Activity 4: Strategy Innovation Workshop (35 minutes)</h3>
+                    <div class="case-study-content">
+                        <p><strong>The Challenge:</strong> Design an innovative international marketing strategy for a Filipino company</p>
+                        
+                        <p><strong>Choose Your Company & Challenge:</strong></p>
+                        <ul>
+                            <li><strong>Challenge A:</strong> Cebu Pacific wants to compete with AirAsia in Southeast Asia</li>
+                            <li><strong>Challenge B:</strong> Monde Nissin (Lucky Me noodles) wants to enter the African market</li>
+                            <li><strong>Challenge C:</strong> Robinsons Retail wants to expand to Latin America</li>
+                            <li><strong>Challenge D:</strong> BDO wants to serve Filipino OFWs globally through digital banking</li>
+                            <li><strong>Challenge E:</strong> Ayala Land wants to develop real estate projects in emerging markets</li>
+                        </ul>
+                        
+                        <p><strong>Innovation Requirements:</strong></p>
+                        <ol>
+                            <li><strong>Hybrid Strategy Design:</strong> Create a unique combination of standardization, adaptation, and glocalization</li>
+                            <li><strong>Digital Integration:</strong> How will digital marketing and technology support your strategy?</li>
+                            <li><strong>Cultural Bridge:</strong> How will you leverage Filipino culture as a competitive advantage?</li>
+                            <li><strong>Sustainability Focus:</strong> How will you address environmental and social responsibility?</li>
+                            <li><strong>Crisis Resilience:</strong> How will your strategy adapt to unexpected challenges (like COVID-19)?</li>
+                        </ol>
+                        
+                        <p><strong>Strategy Canvas Template:</strong></p>
+                        <ul>
+                            <li><strong>Target Markets:</strong> Which 3 countries will you prioritize and why?</li>
+                            <li><strong>Value Proposition:</strong> What unique value do you offer that competitors don't?</li>
+                            <li><strong>Standardization Elements:</strong> What will remain consistent across all markets?</li>
+                            <li><strong>Adaptation Elements:</strong> What will you customize for each market?</li>
+                            <li><strong>Implementation Timeline:</strong> 3-year rollout plan</li>
+                            <li><strong>Success Metrics:</strong> How will you measure success?</li>
+                        </ul>
+                        
+                        <p><strong>Presentation Format:</strong> "Dragon's Den" style pitch (8 minutes + 2 minutes Q&A)</p>
+                    </div>
+                </div>
+
+                <div class="concept-box">
+                    <h3>🏅 Group Activity Assessment</h3>
+                    <p><strong>Individual Grade Components:</strong></p>
+                    <ul>
+                        <li>Active participation in group discussions (25%)</li>
+                        <li>Quality of individual research and analysis (25%)</li>
+                        <li>Presentation skills and communication (25%)</li>
+                        <li>Peer evaluation and collaboration (25%)</li>
+                    </ul>
+                    
+                    <p><strong>Group Grade Components:</strong></p>
+                    <ul>
+                        <li>Strategic framework application and understanding (40%)</li>
+                        <li>Depth of market and cultural analysis (30%)</li>
+                        <li>Innovation and creativity in solutions (20%)</li>
+                        <li>Overall presentation quality and organization (10%)</li>
+                    </ul>
+                </div>
+
+                <div class="pros-cons-grid">
+                    <div class="pros-box">
+                        <h4>📚 Learning Outcomes</h4>
+                        <ul>
+                            <li><strong>Activity 1:</strong> Systematic evaluation of international marketing strategies</li>
+                            <li><strong>Activity 2:</strong> Experience decision-making under market uncertainty</li>
+                            <li><strong>Activity 3:</strong> Deep analysis of real-world international marketing cases</li>
+                            <li><strong>Activity 4:</strong> Creative strategy development and innovation</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="cons-box">
+                        <h4>🎯 Instructor Facilitation</h4>
+                        <ul>
+                            <li><strong>Time Management:</strong> Keep activities on schedule with clear time limits</li>
+                            <li><strong>Active Coaching:</strong> Rotate between groups to provide guidance</li>
+                            <li><strong>Real-World Connections:</strong> Help students connect theory to practice</li>
+                            <li><strong>Encourage Debate:</strong> Foster discussion about strategy trade-offs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quiz" class="tab-content">
+                <h2 class="section-title">📝 Practice Quiz</h2>
+                <p>Test your understanding of international marketing strategies! Click on your answer choice.</p>
+
+                <div class="quiz-section">
+                    <div class="quiz-question">
+                        <h4>Question 1: McDonald's offering rice meals in the Philippines while keeping the same logo globally is an example of:</h4>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 1)">A) Pure standardization strategy</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 1)">B) Glocalization strategy</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 1)">C) Pure adaptation strategy</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 1)">D) Market penetration strategy</div>
+                        </div>
+                        <div class="explanation" id="explanation1">
+                            <strong>Correct!</strong> This is glocalization - McDonald's maintains its global brand identity (logo, core menu items) while adapting specific products (rice meals) to local preferences. It's the "think global, act local" approach that balances brand consistency with local relevance.
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Question 2: What is the main advantage of a standardization strategy?</h4>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 2)">A) Better cultural fit in local markets</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 2)">B) Lower costs and economies of scale</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 2)">C) Higher customer satisfaction</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 2)">D) Easier regulatory compliance</div>
+                        </div>
+                        <div class="explanation" id="explanation2">
+                            <strong>Correct!</strong> The main advantage of standardization is cost efficiency through economies of scale. Using the same products, marketing campaigns, and processes across all markets reduces production costs, R&D expenses, and marketing costs significantly.
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Question 3: Walmart's failure in Germany was primarily due to:</h4>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 3)">A) High competition from local retailers</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 3)">B) Economic recession in Germany</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 3)">C) Cultural insensitivity and poor adaptation</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 3)">D) Lack of financial resources</div>
+                        </div>
+                        <div class="explanation" id="explanation3">
+                            <strong>Correct!</strong> Walmart failed in Germany because they applied their American business model without adapting to German culture. German customers found the forced friendliness, bagging services, and morning chants strange and off-putting. This shows the importance of cultural adaptation.
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Question 4: Which strategy would be most appropriate for a luxury watch brand entering multiple international markets?</h4>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 4)">A) Standardization strategy</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 4)">B) Full adaptation strategy</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 4)">C) Glocalization strategy</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 4)">D) Market penetration strategy</div>
+                        </div>
+                        <div class="explanation" id="explanation4">
+                            <strong>Correct!</strong> Luxury brands typically use standardization because their appeal is based on exclusivity, prestige, and consistent quality worldwide. Customers buy luxury watches for their global brand recognition and status, not for local adaptation. Think Rolex, Omega, or Patek Philippe.
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Question 5: The main disadvantage of an adaptation strategy is:</h4>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 5)">A) Poor cultural fit</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 5)">B) High costs and complexity</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 5)">C) Weak brand recognition</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 5)">D) Regulatory challenges</div>
+                        </div>
+                        <div class="explanation" id="explanation5">
+                            <strong>Correct!</strong> Adaptation strategy's main disadvantage is high costs and complexity. Customizing products, marketing, and operations for each market requires significant resources, local expertise, and complex coordination. It's expensive and difficult to manage multiple different approaches.
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Question 6: KFC's strategy of keeping Colonel Sanders' branding while offering local menu items like rice meals in Asia is called:</h4>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 6)">A) Market penetration</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 6)">B) Product differentiation</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 6)">C) Glocalization</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 6)">D) Standardization</div>
+                        </div>
+                        <div class="explanation" id="explanation6">
+                            <strong>Correct!</strong> This is glocalization - KFC maintains global brand elements (Colonel Sanders, logo, core fried chicken) while adapting menu items to local tastes (rice meals in Asia, halal options in Middle East). It balances global consistency with local relevance.
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Question 7: When entering a market with very different culture and strong local competition, which strategy is usually best?</h4>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 7)">A) Standardization</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 7)">B) Adaptation</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 7)">C) Cost leadership</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 7)">D) Market skimming</div>
+                        </div>
+                        <div class="explanation" id="explanation7">
+                            <strong>Correct!</strong> When facing very different cultures and strong local competition, adaptation is usually best. Local competitors already understand the market well, so you need to customize your offering to compete effectively. Standardization would likely fail against well-adapted local players.
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Question 8: Apple's strategy of selling nearly identical iPhones worldwide with minimal local adaptation is an example of:</h4>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 8)">A) Standardization strategy</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 8)">B) Adaptation strategy</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 8)">C) Glocalization strategy</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 8)">D) Niche strategy</div>
+                        </div>
+                        <div class="explanation" id="explanation8">
+                            <strong>Correct!</strong> Apple uses standardization - the iPhone design, features, and marketing are nearly identical worldwide. This works for Apple because technology has universal appeal, they have strong brand equity, and they target similar demographics (tech-savvy, affluent consumers) globally.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>🎓 Study Tips for Finals</h3>
+            <div class="pros-cons-grid">
+                <div class="pros-box">
+                    <h4>✅ How to Master International Marketing Strategy:</h4>
+                    <ul>
+                        <li><strong>Understand the Trade-offs:</strong> Each strategy has pros and cons - know when to use which</li>
+                        <li><strong>Use Real Examples:</strong> For each strategy, memorize 2-3 real company examples</li>
+                        <li><strong>Think Like a Manager:</strong> Consider costs, risks, and market conditions in your analysis</li>
+                        <li><strong>Practice Decision-Making:</strong> Given a scenario, quickly identify the best strategy and why</li>
+                        <li><strong>Know the Frameworks:</strong> Understand factors that influence strategy choice</li>
+                    </ul>
+                </div>
+                
+                <div class="cons-box">
+                    <h4>🎯 Key Concepts to Remember:</h4>
+                    <ul>
+                        <li><strong>Standardization:</strong> Same everywhere (Apple, Coca-Cola)</li>
+                        <li><strong>Adaptation:</strong> Customize for each market (Unilever, local focus)</li>
+                        <li><strong>Glocalization:</strong> Global brand + local touches (McDonald's, KFC)</li>
+                        <li><strong>Success Factors:</strong> Culture, competition, costs, regulations</li>
+                        <li><strong>Implementation:</strong> Market research, testing, coordination</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="references">
+                <h4>📚 References</h4>
+                <p>Motiwalla, L. & Thompson, J. (2012). Enterprise Systems for Management. Chapter 12: Customer Relationship Management.</p>
+                <p>Keegan, W. J., & Green, M. C. (2020). Global Marketing. Pearson Education.</p>
+                <p>Hollensen, S. (2019). Global Marketing. Pearson Education Limited.</p>
+                <p>Cateora, P. R., Gilly, M. C., & Graham, J. L. (2016). International Marketing. McGraw-Hill Education.</p>
+                <p>Czinkota, M. R., & Ronkainen, I. A. (2013). International Marketing. Cengage Learning.</p>
+            </div>
+
+            <p style="margin-top: 30px; color: #ff6b6b; font-weight: 600;">Good luck on your finals! 🌟</p>
+            <p style="color: #666;">Remember: International marketing is about finding the right balance between global efficiency and local relevance. The best strategy depends on your industry, markets, and company capabilities.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            
+            const tabs = document.getElementsByClassName('tab');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        function checkAnswer(element, isCorrect, questionNum) {
+            const options = element.parentElement.getElementsByClassName('quiz-option');
+            for (let i = 0; i < options.length; i++) {
+                options[i].style.pointerEvents = 'none';
+            }
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+                document.getElementById('explanation' + questionNum).classList.add('show');
+            } else {
+                element.classList.add('incorrect');
+                for (let i = 0; i < options.length; i++) {
+                    if (options[i].onclick.toString().includes('true')) {
+                        options[i].classList.add('correct');
+                    }
+                }
+                document.getElementById('explanation' + questionNum).classList.add('show');
+                document.getElementById('explanation' + questionNum).innerHTML = '<strong>Incorrect.</strong> ' + document.getElementById('explanation' + questionNum).innerHTML.replace('<strong>Correct!</strong> ', '');
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9936a6b296d0b473',t:'MTc2MTI3OTMwNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

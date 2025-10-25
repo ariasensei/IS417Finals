@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IS417 Finals - Supporting Business-Level Strategy</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+        }
+        
+        html {
+            height: 100%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            color: #667eea;
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+        
+        .header .course-info {
+            color: #666;
+            font-size: 1.1em;
+            margin: 5px 0;
+        }
+        
+        .ilo-section {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .ilo-section h2 {
+            color: #856404;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .ilo-section ul {
+            margin: 15px 0 0 0;
+            padding-left: 25px;
+        }
+        
+        .ilo-section li {
+            margin: 10px 0;
+            color: #856404;
+            line-height: 1.6;
+        }
+        
+        .tab-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            background: #f8f9fa;
+            border: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+        
+        .tab:hover {
+            background: #e9ecef;
+        }
+        
+        .tab.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .tab-content {
+            padding: 40px;
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .concept-box {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+        }
+        
+        .concept-box h3 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+        
+        .case-study {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .case-study h3 {
+            margin-top: 0;
+            font-size: 1.6em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .case-study-content {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .key-points {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        
+        .key-points h4 {
+            color: #155724;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .key-points ul {
+            margin: 10px 0 0 0;
+            padding-left: 25px;
+        }
+        
+        .key-points li {
+            margin: 8px 0;
+            color: #155724;
+            line-height: 1.6;
+        }
+        
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .strategy-card {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .strategy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .strategy-card h4 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+        
+        .quiz-section {
+            background: #e7f3ff;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-question h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        
+        .quiz-options {
+            margin: 15px 0;
+        }
+        
+        .quiz-option {
+            background: #f8f9fa;
+            padding: 12px 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .quiz-option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+        }
+        
+        .quiz-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .quiz-option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .explanation {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .explanation.show {
+            display: block;
+        }
+        
+        .footer {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .footer h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        
+        .references {
+            text-align: left;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .references h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        
+        .references p {
+            margin: 10px 0;
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+            
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 IS417 Finals Week 1</h1>
+            <div class="course-info"><strong>Course:</strong> Strategic Management and Acquisition</div>
+            <div class="course-info"><strong>Lecturer:</strong> MK Basa</div>
+            <div class="course-info"><strong>Topic:</strong> Supporting Business-Level Strategy</div>
+        </div>
+
+        <div class="ilo-section">
+            <h2>🎯 Intended Learning Outcomes</h2>
+            <p>By the end of this lesson, you will be able to:</p>
+            <ul>
+                <li>Understand and differentiate between competitive moves, competitor actions, and cooperative moves</li>
+                <li>Analyze real-world business scenarios using strategic management frameworks</li>
+                <li>Apply strategic concepts to support business-level decision making</li>
+                <li>Evaluate when to compete versus when to cooperate in business environments</li>
+            </ul>
+        </div>
+
+        <div class="tab-container">
+            <div class="tabs">
+                <button class="tab active" onclick="openTab(event, 'competitive')">Competitive Moves</button>
+                <button class="tab" onclick="openTab(event, 'actions')">Competitor Actions</button>
+                <button class="tab" onclick="openTab(event, 'cooperative')">Cooperative Moves</button>
+                <button class="tab" onclick="openTab(event, 'activities')">Group Activities</button>
+                <button class="tab" onclick="openTab(event, 'quiz')">Practice Quiz</button>
+            </div>
+
+            <div id="competitive" class="tab-content active">
+                <h2 class="section-title">⚔️ Competitive Moves</h2>
+                
+                <div class="concept-box">
+                    <h3>What are Competitive Moves?</h3>
+                    <p><strong>Competitive moves</strong> are strategic actions a company takes to gain advantage over rivals in the marketplace. Think of it like chess – each move is designed to strengthen your position while weakening your opponent's.</p>
+                </div>
+
+                <div class="key-points">
+                    <h4>✅ Key Types of Competitive Moves:</h4>
+                    <ul>
+                        <li><strong>First-Mover Advantage:</strong> Being the first to enter a market or introduce innovation</li>
+                        <li><strong>Price Competition:</strong> Adjusting prices to attract customers or defend market share</li>
+                        <li><strong>Product Differentiation:</strong> Making your product unique and superior</li>
+                        <li><strong>Market Expansion:</strong> Entering new markets or segments</li>
+                        <li><strong>Defensive Moves:</strong> Protecting your current position from competitors</li>
+                    </ul>
+                </div>
+
+                <div class="case-study">
+                    <h3>📱 Real-Life Case: Netflix vs. Blockbuster</h3>
+                    <div class="case-study-content">
+                        <p><strong>The Situation:</strong> In the early 2000s, Blockbuster dominated video rentals with physical stores. Netflix entered with a mail-order DVD service.</p>
+                        
+                        <p><strong>Netflix's Competitive Moves:</strong></p>
+                        <ul>
+                            <li><strong>First-Mover in Streaming (2007):</strong> Netflix pivoted to online streaming before competitors recognized the opportunity</li>
+                            <li><strong>Product Differentiation:</strong> No late fees, unlimited rentals, personalized recommendations</li>
+                            <li><strong>Market Expansion:</strong> Moved from DVDs to streaming to original content production</li>
+                        </ul>
+                        
+                        <p><strong>Result:</strong> Blockbuster filed for bankruptcy in 2010. Netflix became a $150+ billion company.</p>
+                        
+                        <p><strong>Lesson:</strong> Competitive moves must anticipate future market trends, not just respond to current conditions.</p>
+                    </div>
+                </div>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>🚀 Offensive Strategies</h4>
+                        <p>Aggressive moves to capture market share:</p>
+                        <ul>
+                            <li>Launch new products</li>
+                            <li>Aggressive pricing</li>
+                            <li>Heavy marketing campaigns</li>
+                            <li>Acquire competitors</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🛡️ Defensive Strategies</h4>
+                        <p>Protect existing position:</p>
+                        <ul>
+                            <li>Patent protection</li>
+                            <li>Customer loyalty programs</li>
+                            <li>Raise switching costs</li>
+                            <li>Match competitor prices</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>⚡ Timing Strategies</h4>
+                        <p>When to make your move:</p>
+                        <ul>
+                            <li>First-mover: Be first to market</li>
+                            <li>Fast-follower: Learn from pioneers</li>
+                            <li>Late-mover: Enter mature markets</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>🍔 Philippine Example: Jollibee vs. McDonald's</h3>
+                    <div class="case-study-content">
+                        <p><strong>Competitive Moves by Jollibee:</strong></p>
+                        <ul>
+                            <li><strong>Product Differentiation:</strong> Adapted menu to Filipino taste (Chickenjoy, sweet spaghetti, palabok)</li>
+                            <li><strong>Market Penetration:</strong> Opened stores in smaller cities before McDonald's</li>
+                            <li><strong>Emotional Branding:</strong> Positioned as the "Filipino" choice vs. foreign brand</li>
+                            <li><strong>Price Strategy:</strong> Offered value meals at competitive prices</li>
+                        </ul>
+                        <p><strong>Result:</strong> Jollibee maintains market leadership in the Philippines despite McDonald's global dominance.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="actions" class="tab-content">
+                <h2 class="section-title">👁️ Competitor Actions & Analysis</h2>
+                
+                <div class="concept-box">
+                    <h3>Understanding Competitor Actions</h3>
+                    <p><strong>Competitor actions</strong> refer to the strategic moves your rivals make, and your ability to anticipate, monitor, and respond to them. Success requires understanding not just what competitors do, but WHY they do it.</p>
+                </div>
+
+                <div class="key-points">
+                    <h4>✅ Framework for Analyzing Competitor Actions:</h4>
+                    <ul>
+                        <li><strong>Awareness:</strong> Monitoring what competitors are doing</li>
+                        <li><strong>Motivation:</strong> Understanding why they're doing it</li>
+                        <li><strong>Capability:</strong> Assessing their ability to execute</li>
+                        <li><strong>Response:</strong> Deciding how to react (or not react)</li>
+                    </ul>
+                </div>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>📊 Types of Competitor Actions</h4>
+                        <ul>
+                            <li><strong>Strategic Actions:</strong> Major moves requiring significant resources (new product launch, merger)</li>
+                            <li><strong>Tactical Actions:</strong> Smaller, reversible moves (promotional campaign, price adjustment)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>⏱️ Response Timing</h4>
+                        <ul>
+                            <li><strong>Immediate Response:</strong> Quick counter-moves</li>
+                            <li><strong>Delayed Response:</strong> Wait and observe</li>
+                            <li><strong>No Response:</strong> Ignore if not threatening</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🎯 Response Types</h4>
+                        <ul>
+                            <li><strong>Match:</strong> Copy competitor's move</li>
+                            <li><strong>Leapfrog:</strong> Do something better</li>
+                            <li><strong>Flank:</strong> Attack different market segment</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>📱 Real-Life Case: Samsung vs. Apple</h3>
+                    <div class="case-study-content">
+                        <p><strong>Apple's Action (2007):</strong> Launched iPhone with touchscreen, no physical keyboard</p>
+                        
+                        <p><strong>Samsung's Response Strategy:</strong></p>
+                        <ul>
+                            <li><strong>Awareness:</strong> Recognized iPhone as game-changer</li>
+                            <li><strong>Analysis:</strong> Studied Apple's strengths (design, ecosystem) and weaknesses (high price, closed system)</li>
+                            <li><strong>Response:</strong> 
+                                <ul>
+                                    <li>Developed Galaxy line with Android OS</li>
+                                    <li>Offered larger screens (before iPhone Plus)</li>
+                                    <li>Provided more affordable options</li>
+                                    <li>Emphasized features Apple lacked (removable battery, expandable storage)</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <p><strong>Result:</strong> Samsung became the world's largest smartphone maker by volume, proving you don't need to be first – you need to respond strategically.</p>
+                    </div>
+                </div>
+
+                <div class="concept-box">
+                    <h3>The Competitive Intelligence Cycle</h3>
+                    <p>Successful companies follow this cycle:</p>
+                    <ol>
+                        <li><strong>Collect:</strong> Gather information about competitors (public sources, market research, customer feedback)</li>
+                        <li><strong>Analyze:</strong> Understand patterns and intentions</li>
+                        <li><strong>Decide:</strong> Determine appropriate response</li>
+                        <li><strong>Act:</strong> Execute your counter-strategy</li>
+                        <li><strong>Monitor:</strong> Track results and competitor reactions</li>
+                    </ol>
+                </div>
+
+                <div class="case-study">
+                    <h3>🛒 Philippine Example: Shopee vs. Lazada</h3>
+                    <div class="case-study-content">
+                        <p><strong>The Competition:</strong> Two e-commerce giants battling for Philippine market dominance</p>
+                        
+                        <p><strong>Action-Response Pattern:</strong></p>
+                        <ul>
+                            <li><strong>Lazada's Action:</strong> Launched "Lazada Wallet" for payments</li>
+                            <li><strong>Shopee's Response:</strong> Introduced "ShopeePay" with better cashback incentives</li>
+                            <li><strong>Lazada's Counter:</strong> Partnered with more banks for installment options</li>
+                            <li><strong>Shopee's Counter:</strong> Created "Shopee Live" for livestream shopping</li>
+                            <li><strong>Lazada's Response:</strong> Launched "LazLive" with celebrity partnerships</li>
+                        </ul>
+                        
+                        <p><strong>Lesson:</strong> In competitive markets, companies engage in continuous action-response cycles. The winner is often who executes better, not who moves first.</p>
+                    </div>
+                </div>
+
+                <div class="key-points">
+                    <h4>✅ Key Principles for Responding to Competitor Actions:</h4>
+                    <ul>
+                        <li><strong>Don't React to Everything:</strong> Not every competitor move requires a response</li>
+                        <li><strong>Play to Your Strengths:</strong> Respond in ways that leverage your advantages</li>
+                        <li><strong>Consider the Cost:</strong> Sometimes ignoring is cheaper than responding</li>
+                        <li><strong>Think Long-term:</strong> Short-term reactions can damage long-term strategy</li>
+                        <li><strong>Be Unpredictable:</strong> Don't always respond the same way</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="cooperative" class="tab-content">
+                <h2 class="section-title">🤝 Cooperative Moves</h2>
+                
+                <div class="concept-box">
+                    <h3>What are Cooperative Moves?</h3>
+                    <p><strong>Cooperative moves</strong> (also called "co-opetition") involve working WITH competitors or other firms to create mutual benefits. Sometimes, cooperation creates more value than competition.</p>
+                    <p><strong>Key Insight:</strong> Your competitor today might be your partner tomorrow. Smart companies know when to compete and when to cooperate.</p>
+                </div>
+
+                <div class="key-points">
+                    <h4>✅ Types of Cooperative Strategies:</h4>
+                    <ul>
+                        <li><strong>Strategic Alliances:</strong> Partnerships between firms to achieve common goals</li>
+                        <li><strong>Joint Ventures:</strong> Creating a new entity together</li>
+                        <li><strong>Licensing Agreements:</strong> Sharing technology or intellectual property</li>
+                        <li><strong>Supply Chain Partnerships:</strong> Collaborating with suppliers or distributors</li>
+                        <li><strong>Industry Standards:</strong> Working together to set common standards</li>
+                    </ul>
+                </div>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>💡 Why Cooperate?</h4>
+                        <ul>
+                            <li>Share development costs</li>
+                            <li>Access new markets</li>
+                            <li>Combine complementary strengths</li>
+                            <li>Reduce risk</li>
+                            <li>Speed up innovation</li>
+                            <li>Set industry standards</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>⚠️ Risks of Cooperation</h4>
+                        <ul>
+                            <li>Partner may become competitor</li>
+                            <li>Loss of proprietary knowledge</li>
+                            <li>Coordination challenges</li>
+                            <li>Unequal contribution/benefit</li>
+                            <li>Cultural differences</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>✅ Success Factors</h4>
+                        <ul>
+                            <li>Clear objectives</li>
+                            <li>Complementary capabilities</li>
+                            <li>Trust and transparency</li>
+                            <li>Fair value distribution</li>
+                            <li>Strong governance</li>
+                            <li>Exit strategy</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>🚗 Real-Life Case: Toyota & Tesla Partnership</h3>
+                    <div class="case-study-content">
+                        <p><strong>The Partnership (2010-2017):</strong> Toyota, the world's largest automaker, partnered with Tesla, an electric vehicle startup.</p>
+                        
+                        <p><strong>What Each Brought:</strong></p>
+                        <ul>
+                            <li><strong>Toyota Contributed:</strong> Manufacturing expertise, quality control, supply chain management, $50M investment</li>
+                            <li><strong>Tesla Contributed:</strong> Electric vehicle technology, battery expertise, innovation mindset</li>
+                        </ul>
+                        
+                        <p><strong>Results:</strong></p>
+                        <ul>
+                            <li>Toyota learned EV technology faster than developing alone</li>
+                            <li>Tesla gained manufacturing knowledge and credibility</li>
+                            <li>Created RAV4 EV together</li>
+                        </ul>
+                        
+                        <p><strong>Why It Ended:</strong> As Tesla grew, their strategies diverged. Toyota wanted incremental improvements; Tesla wanted revolutionary change.</p>
+                        
+                        <p><strong>Lesson:</strong> Cooperative moves work best when partners have complementary (not competing) goals and timelines.</p>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>📱 Real-Life Case: Android Ecosystem</h3>
+                    <div class="case-study-content">
+                        <p><strong>The Cooperation:</strong> Google created Android as an open-source platform, allowing competitors (Samsung, LG, Huawei, etc.) to use it freely.</p>
+                        
+                        <p><strong>Why This Works:</strong></p>
+                        <ul>
+                            <li><strong>Google Benefits:</strong> Dominant mobile OS, data collection, ad revenue, app store fees</li>
+                            <li><strong>Manufacturers Benefit:</strong> Free OS, faster time to market, shared development costs</li>
+                            <li><strong>Consumers Benefit:</strong> More choices, lower prices, faster innovation</li>
+                        </ul>
+                        
+                        <p><strong>The Paradox:</strong> Samsung and Google compete in some areas (hardware, services) but cooperate in others (OS, apps). This is "co-opetition" at its finest.</p>
+                        
+                        <p><strong>Result:</strong> Android powers 70%+ of smartphones globally.</p>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>🇵🇭 Philippine Example: GCash & PayMaya Merchant Partnerships</h3>
+                    <div class="case-study-content">
+                        <p><strong>The Situation:</strong> GCash and PayMaya are fierce competitors in digital payments.</p>
+                        
+                        <p><strong>The Cooperation:</strong> Both partner with the SAME merchants (7-Eleven, SM, Jollibee, etc.) to expand digital payment adoption.</p>
+                        
+                        <p><strong>Why Merchants Accept Both:</strong></p>
+                        <ul>
+                            <li>Reach more customers</li>
+                            <li>Reduce cash handling costs</li>
+                            <li>Faster transactions</li>
+                        </ul>
+                        
+                        <p><strong>Why GCash & PayMaya Allow This:</strong></p>
+                        <ul>
+                            <li>Growing the overall digital payment market benefits both</li>
+                            <li>Educating consumers about cashless payments</li>
+                            <li>Building infrastructure together is cheaper</li>
+                        </ul>
+                        
+                        <p><strong>Lesson:</strong> Sometimes, growing the pie together is better than fighting over a small slice. Competitors can cooperate to expand the market, then compete for market share.</p>
+                    </div>
+                </div>
+
+                <div class="concept-box">
+                    <h3>The Co-opetition Framework</h3>
+                    <p>Developed by Brandenburger and Nalebuff, this framework helps decide when to compete vs. cooperate:</p>
+                    <ul>
+                        <li><strong>Compete</strong> when dividing the value (market share, customers, profits)</li>
+                        <li><strong>Cooperate</strong> when creating value (expanding market, developing technology, setting standards)</li>
+                    </ul>
+                    <p><strong>Example:</strong> Airlines compete fiercely for passengers but cooperate on safety standards and air traffic control systems.</p>
+                </div>
+
+                <div class="key-points">
+                    <h4>✅ When to Choose Cooperative Moves:</h4>
+                    <ul>
+                        <li>When development costs are too high for one company</li>
+                        <li>When entering unfamiliar markets (need local partner)</li>
+                        <li>When technology requires industry-wide standards</li>
+                        <li>When regulatory requirements favor partnerships</li>
+                        <li>When the market is growing and there's room for multiple winners</li>
+                        <li>When combining strengths creates something neither could do alone</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="activities" class="tab-content">
+                <h2 class="section-title">👥 Group Activities & Exercises</h2>
+                
+                <div class="concept-box">
+                    <h3>🎯 Learning Through Practice</h3>
+                    <p>These group activities will help you apply strategic concepts to real business scenarios. Work in teams of 4-5 students and present your findings to the class.</p>
+                </div>
+
+                <div class="case-study">
+                    <h3>🏆 Activity 1: Strategic Move Analysis (30 minutes)</h3>
+                    <div class="case-study-content">
+                        <p><strong>Scenario:</strong> You are consultants analyzing recent business moves in the Philippine market.</p>
+                        
+                        <p><strong>Your Task:</strong></p>
+                        <ol>
+                            <li>Choose ONE of these recent business moves:</li>
+                            <ul>
+                                <li>Grab's expansion into food delivery and financial services</li>
+                                <li>SM's launch of online shopping platform during COVID-19</li>
+                                <li>Globe's partnership with Netflix for bundled services</li>
+                                <li>Jollibee's acquisition of international brands (Coffee Bean, Smashburger)</li>
+                                <li>BDO's digital banking initiatives</li>
+                            </ul>
+                            <li>Analyze using the framework:</li>
+                            <ul>
+                                <li>What type of strategic move is this? (Competitive/Cooperative)</li>
+                                <li>What was the motivation behind this move?</li>
+                                <li>How did/should competitors respond?</li>
+                                <li>What are the potential risks and benefits?</li>
+                            </ul>
+                        </ol>
+                        
+                        <p><strong>Deliverable:</strong> 5-minute presentation with visual aids</p>
+                        <p><strong>Assessment Criteria:</strong> Strategic framework application, real-world insights, presentation quality</p>
+                    </div>
+                </div>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>📋 Activity 1 Template</h4>
+                        <p><strong>Company & Move:</strong> _______</p>
+                        <p><strong>Strategic Type:</strong> _______</p>
+                        <p><strong>Motivation:</strong> _______</p>
+                        <p><strong>Competitor Response:</strong> _______</p>
+                        <p><strong>Success Factors:</strong> _______</p>
+                        <p><strong>Lessons Learned:</strong> _______</p>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>💡 Presentation Tips</h4>
+                        <ul>
+                            <li>Start with company background</li>
+                            <li>Explain the strategic move clearly</li>
+                            <li>Use the frameworks from class</li>
+                            <li>Include competitor reactions</li>
+                            <li>End with key insights</li>
+                            <li>Use visuals and examples</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🔍 Research Sources</h4>
+                        <ul>
+                            <li>Company annual reports</li>
+                            <li>Business news (Inquirer, Rappler)</li>
+                            <li>Industry reports</li>
+                            <li>Company press releases</li>
+                            <li>Social media announcements</li>
+                            <li>Expert interviews/articles</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>🎮 Activity 2: Strategy Simulation Game (45 minutes)</h3>
+                    <div class="case-study-content">
+                        <p><strong>Scenario:</strong> "Battle of the Milk Tea Shops" - You are competing milk tea brands entering a new city.</p>
+                        
+                        <p><strong>Setup:</strong></p>
+                        <ul>
+                            <li>4-5 teams represent different milk tea brands</li>
+                            <li>Each team gets ₱100,000 virtual budget</li>
+                            <li>Goal: Gain highest market share after 5 rounds</li>
+                        </ul>
+                        
+                        <p><strong>Available Strategic Moves (each round):</strong></p>
+                        <ul>
+                            <li><strong>Competitive Moves:</strong>
+                                <ul>
+                                    <li>Price War (₱20,000) - Reduce prices by 20%</li>
+                                    <li>Premium Product (₱30,000) - Launch premium line</li>
+                                    <li>Location Expansion (₱25,000) - Open in prime location</li>
+                                    <li>Marketing Blitz (₱15,000) - Heavy advertising campaign</li>
+                                </ul>
+                            </li>
+                            <li><strong>Cooperative Moves:</strong>
+                                <ul>
+                                    <li>Industry Alliance (₱10,000) - Partner with other brands for delivery</li>
+                                    <li>Supplier Partnership (₱15,000) - Joint purchasing for better prices</li>
+                                    <li>Standard Setting (₱5,000) - Agree on quality standards</li>
+                                </ul>
+                            </li>
+                            <li><strong>Response Moves:</strong>
+                                <ul>
+                                    <li>Match Competitor (₱10,000) - Copy another team's move</li>
+                                    <li>Counter Attack (₱20,000) - Direct response to competitor</li>
+                                    <li>Ignore (₱0) - Do nothing this round</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <p><strong>How It Works:</strong></p>
+                        <ol>
+                            <li>Each team secretly chooses their move</li>
+                            <li>All moves are revealed simultaneously</li>
+                            <li>Market share is calculated based on moves and interactions</li>
+                            <li>Teams see results and plan next round</li>
+                            <li>Repeat for 5 rounds</li>
+                        </ol>
+                        
+                        <p><strong>Debrief Questions:</strong></p>
+                        <ul>
+                            <li>Which strategies worked best? Why?</li>
+                            <li>When did you choose to compete vs. cooperate?</li>
+                            <li>How did you respond to competitor moves?</li>
+                            <li>What would you do differently?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="key-points">
+                    <h4>🎯 Game Scoring System:</h4>
+                    <ul>
+                        <li><strong>Price War:</strong> +3 market share, but -2 if multiple teams do it</li>
+                        <li><strong>Premium Product:</strong> +2 market share, +1 bonus if no one else does it</li>
+                        <li><strong>Location Expansion:</strong> +2 market share, first-mover gets +1 bonus</li>
+                        <li><strong>Marketing Blitz:</strong> +1 market share, +2 if you're the only one</li>
+                        <li><strong>Industry Alliance:</strong> All participants get +1 market share</li>
+                        <li><strong>Supplier Partnership:</strong> Participants save ₱5,000 next round</li>
+                        <li><strong>Match Competitor:</strong> Get 50% of their market share gain</li>
+                        <li><strong>Counter Attack:</strong> Reduce target's market share by 2</li>
+                    </ul>
+                </div>
+
+                <div class="case-study">
+                    <h3>📊 Activity 3: Case Study Deep Dive (40 minutes)</h3>
+                    <div class="case-study-content">
+                        <p><strong>The Challenge:</strong> Analyze a complex business scenario using all three strategic frameworks.</p>
+                        
+                        <p><strong>Case: "The Rise and Fall of Kodak vs. Digital Photography"</strong></p>
+                        
+                        <p><strong>Background Information Provided:</strong></p>
+                        <ul>
+                            <li>Kodak invented digital camera in 1975 but didn't commercialize it</li>
+                            <li>Canon, Nikon, Sony entered digital market aggressively in 1990s</li>
+                            <li>Kodak focused on film business until too late</li>
+                            <li>Filed for bankruptcy in 2012</li>
+                            <li>Now focuses on commercial printing</li>
+                        </ul>
+                        
+                        <p><strong>Your Analysis Framework:</strong></p>
+                        <ol>
+                            <li><strong>Competitive Moves Analysis:</strong>
+                                <ul>
+                                    <li>What competitive moves did Canon/Nikon/Sony make?</li>
+                                    <li>How should Kodak have responded?</li>
+                                    <li>What was Kodak's actual strategy?</li>
+                                </ul>
+                            </li>
+                            <li><strong>Competitor Actions Analysis:</strong>
+                                <ul>
+                                    <li>Did Kodak properly analyze competitor actions?</li>
+                                    <li>What signals did they miss?</li>
+                                    <li>How could better competitive intelligence have helped?</li>
+                                </ul>
+                            </li>
+                            <li><strong>Cooperative Moves Analysis:</strong>
+                                <ul>
+                                    <li>Could Kodak have partnered with digital companies?</li>
+                                    <li>What cooperative strategies were available?</li>
+                                    <li>Would alliances have saved them?</li>
+                                </ul>
+                            </li>
+                        </ol>
+                        
+                        <p><strong>Deliverable:</strong> Written report (2 pages) + 10-minute presentation</p>
+                        <p><strong>Bonus Challenge:</strong> Propose an alternative strategy that could have saved Kodak</p>
+                    </div>
+                </div>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>📝 Report Structure</h4>
+                        <ol>
+                            <li><strong>Executive Summary</strong> (1 paragraph)</li>
+                            <li><strong>Situation Analysis</strong> (1/2 page)</li>
+                            <li><strong>Strategic Framework Application</strong> (1 page)</li>
+                            <li><strong>Alternative Strategy Proposal</strong> (1/2 page)</li>
+                            <li><strong>Lessons for Modern Businesses</strong> (1 paragraph)</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🏆 Evaluation Rubric</h4>
+                        <ul>
+                            <li><strong>Framework Application (40%):</strong> Correct use of strategic concepts</li>
+                            <li><strong>Analysis Depth (30%):</strong> Insightful examination of the case</li>
+                            <li><strong>Alternative Strategy (20%):</strong> Creativity and feasibility</li>
+                            <li><strong>Presentation (10%):</strong> Clarity and engagement</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>💡 Success Tips</h4>
+                        <ul>
+                            <li>Use specific examples from the case</li>
+                            <li>Apply multiple frameworks</li>
+                            <li>Consider timing and context</li>
+                            <li>Think like a strategist</li>
+                            <li>Support arguments with evidence</li>
+                            <li>Be creative but realistic</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>🚀 Activity 4: Strategy Innovation Challenge (35 minutes)</h3>
+                    <div class="case-study-content">
+                        <p><strong>The Challenge:</strong> Design a strategic move for a Philippine company facing a specific challenge.</p>
+                        
+                        <p><strong>Choose Your Scenario:</strong></p>
+                        <ul>
+                            <li><strong>Scenario A:</strong> Local bookstore chain competing with Amazon/online retailers</li>
+                            <li><strong>Scenario B:</strong> Traditional bank facing fintech disruption (GCash, Maya)</li>
+                            <li><strong>Scenario C:</strong> Filipino restaurant chain wanting to expand internationally</li>
+                            <li><strong>Scenario D:</strong> Local clothing brand competing with fast fashion (H&M, Zara)</li>
+                            <li><strong>Scenario E:</strong> Traditional taxi company competing with Grab/ride-sharing</li>
+                        </ul>
+                        
+                        <p><strong>Your Strategic Plan Must Include:</strong></p>
+                        <ol>
+                            <li><strong>Situation Analysis:</strong> Current challenges and opportunities</li>
+                            <li><strong>Strategic Move Design:</strong> Your proposed strategy (competitive/cooperative/hybrid)</li>
+                            <li><strong>Implementation Plan:</strong> How to execute (timeline, resources, milestones)</li>
+                            <li><strong>Competitor Response Prediction:</strong> How will rivals react?</li>
+                            <li><strong>Success Metrics:</strong> How will you measure success?</li>
+                            <li><strong>Risk Mitigation:</strong> What could go wrong and how to prevent it?</li>
+                        </ol>
+                        
+                        <p><strong>Innovation Requirements:</strong></p>
+                        <ul>
+                            <li>Must be realistic and feasible</li>
+                            <li>Should leverage Philippine market advantages</li>
+                            <li>Must consider local culture and preferences</li>
+                            <li>Should be different from obvious solutions</li>
+                        </ul>
+                        
+                        <p><strong>Presentation Format:</strong> "Shark Tank" style pitch (8 minutes + 2 minutes Q&A)</p>
+                    </div>
+                </div>
+
+                <div class="key-points">
+                    <h4>🎭 Presentation Roles:</h4>
+                    <ul>
+                        <li><strong>CEO:</strong> Present the vision and strategy overview</li>
+                        <li><strong>Strategy Director:</strong> Explain the competitive analysis</li>
+                        <li><strong>Operations Manager:</strong> Detail the implementation plan</li>
+                        <li><strong>Marketing Head:</strong> Discuss customer and market aspects</li>
+                        <li><strong>CFO:</strong> Present financial projections and risks</li>
+                    </ul>
+                </div>
+
+                <div class="concept-box">
+                    <h3>🏅 Group Activity Assessment</h3>
+                    <p><strong>Individual Grade Components:</strong></p>
+                    <ul>
+                        <li>Participation in group discussions (25%)</li>
+                        <li>Quality of individual contributions (25%)</li>
+                        <li>Presentation performance (25%)</li>
+                        <li>Peer evaluation scores (25%)</li>
+                    </ul>
+                    
+                    <p><strong>Group Grade Components:</strong></p>
+                    <ul>
+                        <li>Strategic framework application (40%)</li>
+                        <li>Creativity and innovation (30%)</li>
+                        <li>Feasibility and realism (20%)</li>
+                        <li>Overall presentation quality (10%)</li>
+                    </ul>
+                </div>
+
+                <div class="key-points">
+                    <h4>📚 Learning Outcomes from Activities:</h4>
+                    <ul>
+                        <li><strong>Activity 1:</strong> Apply strategic frameworks to real business cases</li>
+                        <li><strong>Activity 2:</strong> Experience competitive dynamics through simulation</li>
+                        <li><strong>Activity 3:</strong> Develop deep analytical skills through case study</li>
+                        <li><strong>Activity 4:</strong> Create innovative strategic solutions for local challenges</li>
+                    </ul>
+                </div>
+
+                <div class="case-study">
+                    <h3>🎯 Instructor Notes & Facilitation Tips</h3>
+                    <div class="case-study-content">
+                        <p><strong>Time Management:</strong></p>
+                        <ul>
+                            <li>Activity 1: 20 min preparation + 10 min presentations</li>
+                            <li>Activity 2: 5 min setup + 25 min game + 15 min debrief</li>
+                            <li>Activity 3: 30 min analysis + 10 min presentations</li>
+                            <li>Activity 4: 25 min preparation + 10 min pitches</li>
+                        </ul>
+                        
+                        <p><strong>Facilitation Tips:</strong></p>
+                        <ul>
+                            <li>Rotate between groups during preparation</li>
+                            <li>Ask probing questions to deepen analysis</li>
+                            <li>Connect student insights back to theory</li>
+                            <li>Encourage peer feedback and discussion</li>
+                            <li>Highlight excellent examples for the class</li>
+                        </ul>
+                        
+                        <p><strong>Materials Needed:</strong></p>
+                        <ul>
+                            <li>Flipchart paper and markers</li>
+                            <li>Laptops/tablets for research</li>
+                            <li>Timer for activities</li>
+                            <li>Evaluation forms</li>
+                            <li>Prize/recognition for best presentations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quiz" class="tab-content">
+                <h2 class="section-title">📝 Practice Quiz</h2>
+                <p>Test your understanding! Click on your answer choice.</p>
+
+                <div class="quiz-section">
+                    <div class="quiz-question">
+                        <h4>Question 1: Netflix's move to streaming before competitors is an example of:</h4>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 1)">A) Defensive strategy</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 1)">B) First-mover advantage</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 1)">C) Cooperative move</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 1)">D) Tactical action</div>
+                        </div>
+                        <div class="explanation" id="explanation1">
+                            <strong>Correct!</strong> Netflix demonstrated first-mover advantage by entering the streaming market before competitors recognized its potential. This gave them time to build infrastructure, content library, and customer base before others could respond.
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Question 2: When Samsung studied Apple's iPhone and created Galaxy phones with different features, this is an example of:</h4>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 2)">A) Ignoring competitor actions</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 2)">B) Strategic response to competitor action</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 2)">C) Cooperative strategy</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 2)">D) Defensive move only</div>
+                        </div>
+                        <div class="explanation" id="explanation2">
+                            <strong>Correct!</strong> Samsung's response demonstrates the complete competitor action cycle: awareness (recognizing iPhone's threat), analysis (understanding strengths/weaknesses), and strategic response (creating differentiated alternative). This is a textbook example of competitive intelligence in action.
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Question 3: Google allowing competitors to use Android for free is primarily a:</h4>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 3)">A) Competitive move to destroy rivals</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 3)">B) Mistake that helped competitors</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 3)">C) Cooperative strategy (co-opetition)</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 3)">D) Defensive strategy</div>
+                        </div>
+                        <div class="explanation" id="explanation3">
+                            <strong>Correct!</strong> This is co-opetition at its finest. Google cooperates with phone manufacturers to grow the Android ecosystem (creating value together), while competing with them in other areas like services and hardware. Everyone benefits: Google gets data and ad revenue, manufacturers get a free OS, consumers get choices.
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Question 4: Jollibee adapting its menu to Filipino taste instead of copying McDonald's exactly is an example of:</h4>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 4)">A) Product differentiation strategy</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 4)">B) Cooperative move</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 4)">C) Ignoring competitors</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 4)">D) Price competition</div>
+                        </div>
+                        <div class="explanation" id="explanation4">
+                            <strong>Correct!</strong> Jollibee used product differentiation to compete against McDonald's global brand. Instead of trying to beat McDonald's at their own game, Jollibee created unique value by catering to local preferences. This shows that competitive moves should leverage your unique strengths, not just copy competitors.
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Question 5: When should a company choose NOT to respond to a competitor's action?</h4>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 5)">A) Never - always respond immediately</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 5)">B) When the action doesn't threaten core business or responding is too costly</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 5)">C) When you're the market leader</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 5)">D) When you don't have enough information</div>
+                        </div>
+                        <div class="explanation" id="explanation5">
+                            <strong>Correct!</strong> Strategic wisdom means knowing when NOT to respond. If a competitor's move doesn't threaten your core business, targets a different segment, or would be too expensive to counter, ignoring it might be the best strategy. Not every competitor action requires a response - pick your battles wisely.
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Question 6: GCash and PayMaya competing for users but both partnering with the same merchants is an example of:</h4>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 6)">A) Pure competition</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true, 6)">B) Co-opetition (competing and cooperating simultaneously)</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 6)">C) Strategic alliance</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false, 6)">D) Market collusion</div>
+                        </div>
+                        <div class="explanation" id="explanation6">
+                            <strong>Correct!</strong> This is co-opetition - they compete for users and market share, but cooperate to expand the overall digital payment market. By both working with merchants, they educate consumers and build infrastructure together, growing the pie before fighting over slices. This shows that competition and cooperation aren't mutually exclusive.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>🎓 Study Tips for Finals</h3>
+            <div class="key-points">
+                <h4>✅ How to Master This Topic:</h4>
+                <ul>
+                    <li><strong>Think in Frameworks:</strong> Use the competitive moves, competitor actions, and cooperative moves framework to analyze any business scenario</li>
+                    <li><strong>Use Real Examples:</strong> For each concept, think of 2-3 real companies that demonstrate it</li>
+                    <li><strong>Practice Case Analysis:</strong> Take any business news and ask: "What type of move is this? How should competitors respond?"</li>
+                    <li><strong>Understand the 'Why':</strong> Don't just memorize definitions - understand WHY companies choose each strategy</li>
+                    <li><strong>Compare and Contrast:</strong> Be ready to explain when to compete vs. cooperate, when to respond vs. ignore</li>
+                </ul>
+            </div>
+
+            <div class="references">
+                <h4>📚 References</h4>
+                <p>Brown, W. A. (2016). Strategic management. In The Jossey-Bass Handbook of Nonprofit Leadership and Management. https://doi.org/10.1002/9781119176558.ch8</p>
+                <p>Thakur, A. (n.d.). Strategic Management and Acquisition. [Lecture materials]</p>
+                <p>Brandenburger, A. M., & Nalebuff, B. J. (1996). Co-opetition. Currency Doubleday.</p>
+                <p>Porter, M. E. (1980). Competitive Strategy: Techniques for Analyzing Industries and Competitors. Free Press.</p>
+                <p>Hitt, M. A., Ireland, R. D., & Hoskisson, R. E. (2020). Strategic Management: Concepts and Cases: Competitiveness and Globalization. Cengage Learning.</p>
+            </div>
+
+            <p style="margin-top: 30px; color: #667eea; font-weight: 600;">Good luck on your finals! 🌟</p>
+            <p style="color: #666;">Remember: Strategy is about making choices. Understanding when to compete, when to respond, and when to cooperate is what separates good managers from great ones.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            
+            const tabs = document.getElementsByClassName('tab');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        function checkAnswer(element, isCorrect, questionNum) {
+            const options = element.parentElement.getElementsByClassName('quiz-option');
+            for (let i = 0; i < options.length; i++) {
+                options[i].style.pointerEvents = 'none';
+            }
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+                document.getElementById('explanation' + questionNum).classList.add('show');
+            } else {
+                element.classList.add('incorrect');
+                for (let i = 0; i < options.length; i++) {
+                    if (options[i].onclick.toString().includes('true')) {
+                        options[i].classList.add('correct');
+                    }
+                }
+                document.getElementById('explanation' + questionNum).classList.add('show');
+                document.getElementById('explanation' + questionNum).innerHTML = '<strong>Incorrect.</strong> ' + document.getElementById('explanation' + questionNum).innerHTML.replace('<strong>Correct!</strong> ', '');
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9936999a63a9854a',t:'MTc2MTI3ODc3MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

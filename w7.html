@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic HR Management - IS417 Finals</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100%;
+        }
+        
+        html {
+            height: 100%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            color: #667eea;
+            font-size: 2.5em;
+        }
+        
+        .header p {
+            margin: 5px 0;
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px 25px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tab-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        .tab-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .content-section {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .content-section h2 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .content-section h3 {
+            color: #764ba2;
+            margin-top: 30px;
+            font-size: 1.5em;
+        }
+        
+        .strategy-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+        }
+        
+        .strategy-card h4 {
+            margin-top: 0;
+            color: #667eea;
+            font-size: 1.3em;
+        }
+        
+        .case-study {
+            background: #fff9e6;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+        }
+        
+        .case-study h4 {
+            margin-top: 0;
+            color: #f57c00;
+            font-size: 1.3em;
+        }
+        
+        .key-points {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .key-points ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        
+        .key-points li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        
+        .evolution-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .timeline-card {
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .era-1950s {
+            background: linear-gradient(135deg, #8e9eab 0%, #eef2f3 100%);
+            color: #333;
+        }
+        
+        .era-1970s {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #333;
+        }
+        
+        .era-1990s {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+        
+        .era-2000s {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .activity-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .activity-section h3 {
+            color: white;
+            margin-top: 0;
+        }
+        
+        .group-card {
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .group-card h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        
+        .timer-display {
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .performance-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .metric-card {
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+        }
+        
+        .metric-financial {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+        }
+        
+        .metric-operational {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+        }
+        
+        .metric-employee {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+        }
+        
+        .metric-customer {
+            background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .tab-button {
+                min-width: 100%;
+            }
+            
+            .content-section {
+                padding: 20px;
+            }
+            
+            .evolution-timeline {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👥 Strategic HR Management</h1>
+            <p><strong>IS417 Finals: Strategic Management and Acquisition</strong></p>
+            <p>Lecturer: MK Basa | Week 7</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="tab-button active" onclick="showTab('growth')">📈 Growth & Nature of HR</button>
+            <button class="tab-button" onclick="showTab('alignment')">🎯 Strategic Alignment</button>
+            <button class="tab-button" onclick="showTab('performance')">📊 HRM Impact on Performance</button>
+            <button class="tab-button" onclick="showTab('activity')">👥 Group Activity</button>
+        </div>
+        
+        <div id="growth" class="content-section active">
+            <h2>📈 Growth and Nature of HR Management</h2>
+            
+            <p><strong>What is Strategic HR Management?</strong><br>
+            Strategic HR Management is the process of linking HR practices with business strategy to achieve organizational goals. It's about making sure your people strategy supports your business strategy—like having the right players in the right positions to win the game.</p>
+            
+            <h3>Evolution of HR Management</h3>
+            
+            <div class="evolution-timeline">
+                <div class="timeline-card era-1950s">
+                    <h4>1950s-1960s</h4>
+                    <h5>Personnel Administration</h5>
+                    <p>• Record keeping<br>• Payroll processing<br>• Basic compliance<br>• Administrative focus</p>
+                </div>
+                
+                <div class="timeline-card era-1970s">
+                    <h4>1970s-1980s</h4>
+                    <h5>Human Resources</h5>
+                    <p>• Employee relations<br>• Training programs<br>• Performance management<br>• People-focused</p>
+                </div>
+                
+                <div class="timeline-card era-1990s">
+                    <h4>1990s-2000s</h4>
+                    <h5>Strategic HR</h5>
+                    <p>• Business partnership<br>• Talent management<br>• Culture development<br>• Strategy-aligned</p>
+                </div>
+                
+                <div class="timeline-card era-2000s">
+                    <h4>2000s-Present</h4>
+                    <h5>Digital HR</h5>
+                    <p>• Data analytics<br>• AI and automation<br>• Employee experience<br>• Technology-enabled</p>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Evolution: IBM's HR Transformation</h4>
+                <p><strong>1980s:</strong> Traditional HR focused on administration and compliance</p>
+                <p><strong>1990s:</strong> Shifted to "Workforce Solutions" - strategic business partner</p>
+                <p><strong>2000s:</strong> Introduced "On Demand Workplace" - flexible, global talent management</p>
+                <p><strong>2010s:</strong> "Watson Talent" - AI-powered HR analytics and decision-making</p>
+                <p><strong>Result:</strong> HR became a key driver of IBM's transformation from hardware to services and cloud computing.</p>
+            </div>
+            
+            <h3>Modern HR Functions</h3>
+            
+            <div class="strategy-card">
+                <h4>1. Talent Acquisition & Management</h4>
+                <p><strong>Beyond just hiring:</strong> Finding, developing, and retaining the right people</p>
+                <div class="key-points">
+                    <strong>Key Activities:</strong>
+                    <ul>
+                        <li>Strategic workforce planning</li>
+                        <li>Employer branding</li>
+                        <li>Recruitment and selection</li>
+                        <li>Onboarding and integration</li>
+                        <li>Career development and succession planning</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Google's Talent Strategy</h4>
+                <p><strong>Challenge:</strong> Attract top tech talent in competitive market</p>
+                <p><strong>Strategic Approach:</strong></p>
+                <ul>
+                    <li><strong>Data-driven hiring:</strong> Use analytics to predict candidate success</li>
+                    <li><strong>Employer branding:</strong> "Best place to work" reputation</li>
+                    <li><strong>Unique perks:</strong> 20% time for personal projects, free meals, on-site services</li>
+                    <li><strong>Growth opportunities:</strong> Internal mobility and learning programs</li>
+                </ul>
+                <p><strong>Result:</strong> Google receives 3+ million applications annually and maintains 95%+ employee satisfaction.</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>2. Performance Management</h4>
+                <p><strong>From annual reviews to continuous feedback:</strong> Aligning individual performance with business goals</p>
+                <div class="key-points">
+                    <strong>Modern Approach:</strong>
+                    <ul>
+                        <li>Goal setting and tracking (OKRs - Objectives and Key Results)</li>
+                        <li>Regular feedback and coaching</li>
+                        <li>360-degree feedback</li>
+                        <li>Performance analytics</li>
+                        <li>Recognition and rewards</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Microsoft's Performance Revolution</h4>
+                <p><strong>Old System:</strong> Annual stack ranking ("rank and yank") - forced distribution of ratings</p>
+                <p><strong>Problems:</strong> Competition between employees, demotivation, focus on politics over performance</p>
+                <p><strong>New System (2013):</strong></p>
+                <ul>
+                    <li>Eliminated ratings and rankings</li>
+                    <li>Focus on growth mindset and learning</li>
+                    <li>Continuous coaching conversations</li>
+                    <li>Team collaboration over individual competition</li>
+                </ul>
+                <p><strong>Result:</strong> Employee engagement increased 10+ points, innovation accelerated, stock price tripled.</p>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>3. Learning & Development</h4>
+                <p><strong>Building capabilities for the future:</strong> Continuous learning and skill development</p>
+                <div class="key-points">
+                    <strong>Strategic Focus:</strong>
+                    <ul>
+                        <li>Skills gap analysis</li>
+                        <li>Leadership development programs</li>
+                        <li>Digital learning platforms</li>
+                        <li>Mentoring and coaching</li>
+                        <li>Cross-functional experiences</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>4. Employee Experience & Engagement</h4>
+                <p><strong>Creating positive work environment:</strong> From hire to retire experience design</p>
+                <div class="key-points">
+                    <strong>Key Elements:</strong>
+                    <ul>
+                        <li>Culture and values alignment</li>
+                        <li>Work-life balance and flexibility</li>
+                        <li>Communication and transparency</li>
+                        <li>Diversity, equity, and inclusion</li>
+                        <li>Employee wellness programs</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Salesforce's Ohana Culture</h4>
+                <p><strong>Philosophy:</strong> "Ohana" (Hawaiian for family) - no one gets left behind</p>
+                <p><strong>Strategic HR Initiatives:</strong></p>
+                <ul>
+                    <li><strong>V2MOM:</strong> Vision, Values, Methods, Obstacles, Measures for alignment</li>
+                    <li><strong>Equality as core value:</strong> Pay equity audits, diverse hiring</li>
+                    <li><strong>Mindfulness programs:</strong> Meditation rooms, mindfulness training</li>
+                    <li><strong>Volunteer time off:</strong> 56 hours annually for community service</li>
+                </ul>
+                <p><strong>Result:</strong> Consistently ranked as "Best Company to Work For," low turnover, high innovation.</p>
+            </div>
+            
+            <h3>HR Technology Revolution</h3>
+            
+            <div class="strategy-card">
+                <h4>Digital HR Transformation</h4>
+                <div class="key-points">
+                    <strong>Technology Applications:</strong>
+                    <ul>
+                        <li><strong>AI in Recruitment:</strong> Resume screening, candidate matching</li>
+                        <li><strong>People Analytics:</strong> Predictive models for turnover, performance</li>
+                        <li><strong>Chatbots:</strong> Employee self-service, instant HR support</li>
+                        <li><strong>Learning Platforms:</strong> Personalized learning paths, microlearning</li>
+                        <li><strong>Employee Apps:</strong> Mobile-first HR experiences</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Unilever's Digital Recruitment</h4>
+                <p><strong>Challenge:</strong> Screen 1.8 million applications annually efficiently</p>
+                <p><strong>Digital Solution:</strong></p>
+                <ul>
+                    <li><strong>AI screening:</strong> Automated resume analysis</li>
+                    <li><strong>Game-based assessments:</strong> Measure cognitive ability and personality</li>
+                    <li><strong>Video interviews:</strong> AI analyzes language, tone, and facial expressions</li>
+                    <li><strong>Virtual reality:</strong> Job simulations for realistic previews</li>
+                </ul>
+                <p><strong>Results:</strong> 75% reduction in hiring time, 16% increase in diversity, better candidate experience.</p>
+            </div>
+        </div>
+        
+        <div id="alignment" class="content-section">
+            <h2>🎯 Alignment of Organizational and HRM Strategy</h2>
+            
+            <p><strong>Why Strategic Alignment Matters?</strong><br>
+            When HR strategy aligns with business strategy, companies are 5x more likely to be high-performing. It's like having all parts of an orchestra playing the same symphony—everything works together harmoniously.</p>
+            
+            <h3>Strategic Alignment Framework</h3>
+            
+            <div class="strategy-card">
+                <h4>1. Vertical Alignment</h4>
+                <p><strong>Definition:</strong> HR practices support the overall business strategy</p>
+                <div class="key-points">
+                    <strong>How to Achieve:</strong>
+                    <ul>
+                        <li>Understand business strategy and goals</li>
+                        <li>Identify required capabilities and behaviors</li>
+                        <li>Design HR practices to develop these capabilities</li>
+                        <li>Measure HR impact on business outcomes</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>2. Horizontal Alignment</h4>
+                <p><strong>Definition:</strong> All HR practices work together consistently</p>
+                <div class="key-points">
+                    <strong>Integration Areas:</strong>
+                    <ul>
+                        <li>Recruitment criteria match performance standards</li>
+                        <li>Training develops skills measured in performance reviews</li>
+                        <li>Compensation rewards desired behaviors</li>
+                        <li>Career paths support succession planning</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Strategy-HR Alignment Models</h3>
+            
+            <table class="comparison-table">
+                <tr>
+                    <th>Business Strategy</th>
+                    <th>HR Focus</th>
+                    <th>Key HR Practices</th>
+                    <th>Example Company</th>
+                </tr>
+                <tr>
+                    <td><strong>Cost Leadership</strong></td>
+                    <td>Efficiency & Control</td>
+                    <td>• Standardized processes<br>• Cost-effective benefits<br>• Performance-based pay</td>
+                    <td>Walmart</td>
+                </tr>
+                <tr>
+                    <td><strong>Differentiation</strong></td>
+                    <td>Innovation & Quality</td>
+                    <td>• Selective hiring<br>• Extensive training<br>• Creative rewards</td>
+                    <td>Apple</td>
+                </tr>
+                <tr>
+                    <td><strong>Focus Strategy</strong></td>
+                    <td>Specialization</td>
+                    <td>• Niche expertise<br>• Customer focus<br>• Flexible structures</td>
+                    <td>Tesla</td>
+                </tr>
+                <tr>
+                    <td><strong>Growth Strategy</strong></td>
+                    <td>Scalability & Agility</td>
+                    <td>• Rapid hiring<br>• Leadership development<br>• Change management</td>
+                    <td>Amazon</td>
+                </tr>
+            </table>
+            
+            <div class="case-study">
+                <h4>🔍 Deep Dive: Southwest Airlines' Strategic HR Alignment</h4>
+                <p><strong>Business Strategy:</strong> Low-cost, high-frequency, point-to-point air travel with exceptional customer service</p>
+                
+                <p><strong>HR Strategy Alignment:</strong></p>
+                <ul>
+                    <li><strong>Recruitment:</strong> Hire for attitude, train for skill - "Warriors" with fun-loving spirit</li>
+                    <li><strong>Culture:</strong> "Work hard, play hard" - employees enjoy their jobs</li>
+                    <li><strong>Training:</strong> Cross-training for flexibility (pilots help with baggage)</li>
+                    <li><strong>Compensation:</strong> Profit-sharing, stock options - everyone wins when company wins</li>
+                    <li><strong>Leadership:</strong> Servant leadership, accessible management</li>
+                </ul>
+                
+                <p><strong>Results:</strong></p>
+                <ul>
+                    <li>40+ years of profitability (only major airline)</li>
+                    <li>Highest employee satisfaction in industry</li>
+                    <li>Lowest employee turnover</li>
+                    <li>Best customer service ratings</li>
+                </ul>
+                
+                <p><strong>Key Insight:</strong> Happy employees create happy customers, which creates happy shareholders!</p>
+            </div>
+            
+            <h3>Strategic HR Planning Process</h3>
+            
+            <div class="strategy-card">
+                <h4>Step 1: Environmental Analysis</h4>
+                <p><strong>External Environment:</strong></p>
+                <ul>
+                    <li>Labor market trends</li>
+                    <li>Regulatory changes</li>
+                    <li>Technology disruptions</li>
+                    <li>Competitive landscape</li>
+                </ul>
+                <p><strong>Internal Environment:</strong></p>
+                <ul>
+                    <li>Current workforce capabilities</li>
+                    <li>Organizational culture</li>
+                    <li>Leadership strengths/gaps</li>
+                    <li>HR system effectiveness</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>Step 2: Strategic Choice</h4>
+                <p><strong>Determine HR Strategy Based on:</strong></p>
+                <ul>
+                    <li>Business strategy requirements</li>
+                    <li>Organizational lifecycle stage</li>
+                    <li>Competitive priorities</li>
+                    <li>Resource constraints</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>Step 3: Implementation</h4>
+                <p><strong>Execute Through:</strong></p>
+                <ul>
+                    <li>HR policy development</li>
+                    <li>System and process design</li>
+                    <li>Manager training and support</li>
+                    <li>Change management</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>Step 4: Evaluation</h4>
+                <p><strong>Measure Success Through:</strong></p>
+                <ul>
+                    <li>HR metrics and analytics</li>
+                    <li>Business impact assessment</li>
+                    <li>Employee feedback</li>
+                    <li>Continuous improvement</li>
+                </ul>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Netflix's Culture-Strategy Alignment</h4>
+                <p><strong>Business Strategy:</strong> Rapid innovation in entertainment technology and content</p>
+                
+                <p><strong>HR Philosophy:</strong> "High Performance Culture"</p>
+                
+                <p><strong>Strategic HR Practices:</strong></p>
+                <ul>
+                    <li><strong>"Keeper Test":</strong> Managers ask "Would I fight to keep this person?"</li>
+                    <li><strong>Freedom & Responsibility:</strong> No vacation policy, expense policy is "Act in Netflix's best interest"</li>
+                    <li><strong>Top of market pay:</strong> Attract and retain the best talent</li>
+                    <li><strong>Candid feedback:</strong> Direct, honest communication at all levels</li>
+                    <li><strong>Context, not control:</strong> Set context and let people make decisions</li>
+                </ul>
+                
+                <p><strong>Alignment Results:</strong></p>
+                <ul>
+                    <li>Rapid adaptation to streaming market</li>
+                    <li>Successful global expansion</li>
+                    <li>Industry-leading innovation</li>
+                    <li>High employee engagement despite high performance standards</li>
+                </ul>
+            </div>
+            
+            <h3>Common Alignment Challenges</h3>
+            
+            <div class="key-points">
+                <strong>Barriers to Strategic Alignment:</strong>
+                <ul>
+                    <li><strong>Lack of business understanding:</strong> HR doesn't understand strategy</li>
+                    <li><strong>Short-term focus:</strong> Quarterly pressures vs. long-term capability building</li>
+                    <li><strong>Siloed thinking:</strong> HR practices developed in isolation</li>
+                    <li><strong>Resistance to change:</strong> Existing practices and mindsets</li>
+                    <li><strong>Measurement gaps:</strong> Difficulty proving HR impact on business results</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>Best Practices for Achieving Alignment</h4>
+                <div class="key-points">
+                    <ul>
+                        <li><strong>HR at the strategy table:</strong> Include HR in strategic planning</li>
+                        <li><strong>Business partnership:</strong> HR business partners embedded in business units</li>
+                        <li><strong>Data-driven decisions:</strong> Use analytics to demonstrate impact</li>
+                        <li><strong>Continuous dialogue:</strong> Regular communication between HR and business leaders</li>
+                        <li><strong>Agile HR:</strong> Flexible practices that adapt to changing strategy</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div id="performance" class="content-section">
+            <h2>📊 Impact of HRM on Performance</h2>
+            
+            <p><strong>The HR-Performance Connection</strong><br>
+            Research shows that companies with strong HR practices outperform competitors by 22% in profitability, 12% in productivity, and have 40% lower turnover. Strategic HR isn't just a cost center—it's a profit driver!</p>
+            
+            <h3>How HR Impacts Performance</h3>
+            
+            <div class="performance-metrics">
+                <div class="metric-card metric-financial">
+                    <h4>💰 Financial Impact</h4>
+                    <p><strong>Revenue Growth</strong><br>
+                    Better talent = better results</p>
+                    <p><strong>Cost Reduction</strong><br>
+                    Lower turnover, higher efficiency</p>
+                    <p><strong>ROI</strong><br>
+                    Every $1 in HR = $4-5 return</p>
+                </div>
+                
+                <div class="metric-card metric-operational">
+                    <h4>⚙️ Operational Impact</h4>
+                    <p><strong>Productivity</strong><br>
+                    Engaged employees are 31% more productive</p>
+                    <p><strong>Quality</strong><br>
+                    Better training = fewer defects</p>
+                    <p><strong>Innovation</strong><br>
+                    Diverse teams generate more ideas</p>
+                </div>
+                
+                <div class="metric-card metric-employee">
+                    <h4>👥 Employee Impact</h4>
+                    <p><strong>Engagement</strong><br>
+                    87% of engaged employees stay</p>
+                    <p><strong>Satisfaction</strong><br>
+                    Happy employees = better performance</p>
+                    <p><strong>Development</strong><br>
+                    Skills growth drives career success</p>
+                </div>
+                
+                <div class="metric-card metric-customer">
+                    <h4>🎯 Customer Impact</h4>
+                    <p><strong>Service Quality</strong><br>
+                    Engaged employees provide better service</p>
+                    <p><strong>Loyalty</strong><br>
+                    Happy employees create happy customers</p>
+                    <p><strong>Brand Reputation</strong><br>
+                    Great workplace = strong brand</p>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Research Evidence: Gallup's Employee Engagement Study</h4>
+                <p><strong>Study Scope:</strong> 1.4 million employees across 192 organizations</p>
+                
+                <p><strong>Key Findings - Engaged vs. Disengaged Employees:</strong></p>
+                <ul>
+                    <li><strong>Productivity:</strong> 31% higher</li>
+                    <li><strong>Sales:</strong> 37% higher</li>
+                    <li><strong>Profitability:</strong> 22% higher</li>
+                    <li><strong>Customer metrics:</strong> 12% improvement</li>
+                    <li><strong>Safety incidents:</strong> 70% fewer</li>
+                    <li><strong>Turnover:</strong> 65% lower (high-turnover orgs), 25% lower (low-turnover orgs)</li>
+                    <li><strong>Absenteeism:</strong> 81% lower</li>
+                </ul>
+                
+                <p><strong>Business Impact:</strong> Companies in top quartile of engagement show 23% higher profitability!</p>
+            </div>
+            
+            <h3>The HR Value Chain</h3>
+            
+            <div class="strategy-card">
+                <h4>Stage 1: HR Practices → Employee Outcomes</h4>
+                <p><strong>HR Practices:</strong></p>
+                <ul>
+                    <li>Selective hiring</li>
+                    <li>Comprehensive training</li>
+                    <li>Performance management</li>
+                    <li>Competitive compensation</li>
+                </ul>
+                <p><strong>Lead to Employee Outcomes:</strong></p>
+                <ul>
+                    <li>Higher skills and abilities</li>
+                    <li>Increased motivation</li>
+                    <li>Greater engagement</li>
+                    <li>Better retention</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>Stage 2: Employee Outcomes → Operational Results</h4>
+                <p><strong>Employee Outcomes:</strong></p>
+                <ul>
+                    <li>Skilled workforce</li>
+                    <li>Motivated employees</li>
+                    <li>Engaged teams</li>
+                    <li>Stable workforce</li>
+                </ul>
+                <p><strong>Lead to Operational Results:</strong></p>
+                <ul>
+                    <li>Higher productivity</li>
+                    <li>Better quality</li>
+                    <li>Improved customer service</li>
+                    <li>More innovation</li>
+                </ul>
+            </div>
+            
+            <div class="strategy-card">
+                <h4>Stage 3: Operational Results → Financial Performance</h4>
+                <p><strong>Operational Results:</strong></p>
+                <ul>
+                    <li>Increased productivity</li>
+                    <li>Higher quality</li>
+                    <li>Better service</li>
+                    <li>Innovation</li>
+                </ul>
+                <p><strong>Lead to Financial Performance:</strong></p>
+                <ul>
+                    <li>Revenue growth</li>
+                    <li>Cost reduction</li>
+                    <li>Market share gains</li>
+                    <li>Profitability improvement</li>
+                </ul>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Starbucks' HR-Performance Link</h4>
+                <p><strong>HR Investment:</strong> Comprehensive benefits for part-time employees (healthcare, stock options, tuition assistance)</p>
+                
+                <p><strong>Employee Outcomes:</strong></p>
+                <ul>
+                    <li>Employee turnover: 65% (vs. 150% industry average)</li>
+                    <li>Employee satisfaction: Top 10% of companies</li>
+                    <li>Employee engagement: 87% (vs. 30% average)</li>
+                </ul>
+                
+                <p><strong>Operational Results:</strong></p>
+                <ul>
+                    <li>Customer satisfaction: 80%+ (vs. 60% industry average)</li>
+                    <li>Store productivity: 15% higher than competitors</li>
+                    <li>New product innovation: 2-3x faster than competitors</li>
+                </ul>
+                
+                <p><strong>Financial Performance:</strong></p>
+                <ul>
+                    <li>Revenue growth: 15%+ annually</li>
+                    <li>Stock price: 2,000%+ increase over 20 years</li>
+                    <li>Market capitalization: $100+ billion</li>
+                </ul>
+                
+                <p><strong>ROI Calculation:</strong> Every $1 invested in employee benefits generates $3-4 in additional revenue!</p>
+            </div>
+            
+            <h3>Measuring HR Impact</h3>
+            
+            <div class="strategy-card">
+                <h4>HR Metrics Categories</h4>
+                
+                <p><strong>1. Efficiency Metrics (Cost & Time)</strong></p>
+                <ul>
+                    <li>Cost per hire</li>
+                    <li>Time to fill positions</li>
+                    <li>Training cost per employee</li>
+                    <li>HR cost as % of revenue</li>
+                </ul>
+                
+                <p><strong>2. Effectiveness Metrics (Quality & Impact)</strong></p>
+                <ul>
+                    <li>Employee satisfaction scores</li>
+                    <li>Performance ratings distribution</li>
+                    <li>Internal promotion rate</li>
+                    <li>Diversity and inclusion metrics</li>
+                </ul>
+                
+                <p><strong>3. Business Impact Metrics (Strategic Value)</strong></p>
+                <ul>
+                    <li>Revenue per employee</li>
+                    <li>Employee engagement correlation with performance</li>
+                    <li>Talent pipeline strength</li>
+                    <li>Culture and values alignment</li>
+                </ul>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Google's People Analytics</h4>
+                <p><strong>Challenge:</strong> Prove HR's impact on business performance using data</p>
+                
+                <p><strong>Analytics Approach:</strong></p>
+                <ul>
+                    <li><strong>Project Oxygen:</strong> Analyzed what makes a good manager</li>
+                    <li><strong>gDNA:</strong> Identified characteristics of high-performing teams</li>
+                    <li><strong>PiLab:</strong> Experiments to test HR interventions</li>
+                    <li><strong>Predictive models:</strong> Identify flight risk and performance potential</li>
+                </ul>
+                
+                <p><strong>Key Discoveries:</strong></p>
+                <ul>
+                    <li>Manager quality is the #1 predictor of team performance</li>
+                    <li>Psychological safety is the #1 factor in team effectiveness</li>
+                    <li>Structured interviews are 4x more predictive than unstructured</li>
+                    <li>Small nudges (like email reminders) can improve manager behavior</li>
+                </ul>
+                
+                <p><strong>Business Impact:</strong> 25% improvement in manager effectiveness, 15% increase in employee satisfaction</p>
+            </div>
+            
+            <h3>High-Performance Work Systems (HPWS)</h3>
+            
+            <div class="strategy-card">
+                <h4>HPWS Components</h4>
+                <div class="key-points">
+                    <strong>The "Bundle" Approach - Practices work together:</strong>
+                    <ul>
+                        <li><strong>Selective Staffing:</strong> Rigorous hiring process</li>
+                        <li><strong>Extensive Training:</strong> Continuous skill development</li>
+                        <li><strong>Performance Management:</strong> Clear goals and feedback</li>
+                        <li><strong>Incentive Compensation:</strong> Pay for performance</li>
+                        <li><strong>Employee Involvement:</strong> Participation in decisions</li>
+                        <li><strong>Job Security:</strong> Employment stability</li>
+                        <li><strong>Reduced Status Distinctions:</strong> Egalitarian culture</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>🔍 Real-World Example: Toyota Production System (TPS)</h4>
+                <p><strong>HPWS in Manufacturing:</strong></p>
+                
+                <p><strong>HR Practices:</strong></p>
+                <ul>
+                    <li><strong>Selective hiring:</strong> Extensive screening process (up to 6 months)</li>
+                    <li><strong>Cross-training:</strong> Employees learn multiple jobs</li>
+                    <li><strong>Continuous improvement:</strong> Every employee suggests improvements</li>
+                    <li><strong>Team-based work:</strong> Self-managing teams</li>
+                    <li><strong>Employment security:</strong> No layoffs policy</li>
+                    <li><strong>Egalitarian culture:</strong> Same cafeteria, parking for all levels</li>
+                </ul>
+                
+                <p><strong>Performance Results:</strong></p>
+                <ul>
+                    <li>Productivity: 2x higher than industry average</li>
+                    <li>Quality: 10x fewer defects</li>
+                    <li>Innovation: 1 million+ improvement suggestions annually</li>
+                    <li>Employee satisfaction: 95%+ retention rate</li>
+                </ul>
+                
+                <p><strong>Competitive Advantage:</strong> Sustained market leadership for 30+ years</p>
+            </div>
+            
+            <h3>Future of HR Performance Impact</h3>
+            
+            <div class="strategy-card">
+                <h4>Emerging Trends</h4>
+                <div class="key-points">
+                    <ul>
+                        <li><strong>AI and Machine Learning:</strong> Predictive analytics for talent decisions</li>
+                        <li><strong>Employee Experience Design:</strong> Journey mapping and touchpoint optimization</li>
+                        <li><strong>Agile HR:</strong> Rapid experimentation and iteration</li>
+                        <li><strong>Skills-based Organizations:</strong> Focus on capabilities over roles</li>
+                        <li><strong>Well-being and Mental Health:</strong> Holistic employee support</li>
+                        <li><strong>Remote and Hybrid Work:</strong> New models of work and collaboration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div id="activity" class="content-section">
+            <h2>👥 Group Activity: HR Strategy Consulting Challenge</h2>
+            
+            <div class="activity-section">
+                <h3>🎯 Activity Overview</h3>
+                <p><strong>Duration:</strong> 30-35 minutes</p>
+                <p><strong>Group Size:</strong> 4-5 students per group</p>
+                <p><strong>Role:</strong> HR Strategy Consultants</p>
+                <p><strong>Objective:</strong> Evaluate HRM as a strategic function and design HR solutions</p>
+                
+                <div class="timer-display" id="timerDisplay">30:00</div>
+                
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="startTimer(30)">Start 30-Min Timer</button>
+                    <button class="btn btn-secondary" onclick="resetTimer()">Reset Timer</button>
+                </div>
+            </div>
+            
+            <div class="group-card">
+                <h4>📋 Case Scenario: TechStart Solutions</h4>
+                <p><strong>Company Background:</strong></p>
+                <p>TechStart Solutions is a 3-year-old software development company that has grown from 20 to 200 employees. They develop mobile apps for small businesses and have been very successful, but are now facing significant HR challenges.</p>
+                
+                <p><strong>Current Situation:</strong></p>
+                <ul>
+                    <li><strong>Business:</strong> $50M revenue, 40% annual growth, expanding to new markets</li>
+                    <li><strong>Workforce:</strong> 200 employees (150 developers, 30 sales, 20 support)</li>
+                    <li><strong>Culture:</strong> Started as "family-like" startup, now feeling impersonal</li>
+                    <li><strong>Leadership:</strong> Founders still make all major decisions</li>
+                </ul>
+                
+                <p><strong>HR Challenges:</strong></p>
+                <ul>
+                    <li><strong>High Turnover:</strong> 35% annually (industry average: 15%)</li>
+                    <li><strong>Recruitment Issues:</strong> Takes 4+ months to fill positions</li>
+                    <li><strong>Performance Problems:</strong> No formal performance management</li>
+                    <li><strong>Skill Gaps:</strong> Rapid technology changes, outdated skills</li>
+                    <li><strong>Communication:</strong> Information doesn't flow well across teams</li>
+                    <li><strong>Compensation:</strong> Pay is below market, no clear structure</li>
+                </ul>
+                
+                <p><strong>Business Goals (Next 2 Years):</strong></p>
+                <ul>
+                    <li>Grow to 500 employees</li>
+                    <li>Expand internationally</li>
+                    <li>Launch AI-powered products</li>
+                    <li>Maintain innovation edge</li>
+                    <li>Prepare for potential IPO</li>
+                </ul>
+            </div>
+            
+            <div class="group-card">
+                <h4>📝 Group Tasks (20 minutes)</h4>
+                <ol>
+                    <li><strong>Strategic Analysis (5 min):</strong>
+                        <ul>
+                            <li>How do the HR challenges impact business performance?</li>
+                            <li>What's the connection between current HR issues and business goals?</li>
+                            <li>Calculate the cost of turnover (assume average salary $80,000, replacement cost = 150% of salary)</li>
+                        </ul>
+                    </li>
+                    
+                    <li><strong>HR Strategy Design (10 min):</strong>
+                        <ul>
+                            <li>Choose 3 priority HR areas to focus on (from: talent acquisition, performance management, learning & development, compensation, culture/engagement)</li>
+                            <li>For each priority area, design 2-3 specific HR practices</li>
+                            <li>Explain how these practices align with business strategy</li>
+                        </ul>
+                    </li>
+                    
+                    <li><strong>Performance Impact (5 min):</strong>
+                        <ul>
+                            <li>Identify 3 key metrics to measure HR success</li>
+                            <li>Predict the business impact if your HR strategy succeeds</li>
+                            <li>Estimate ROI of your HR investments</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+            
+            <div class="group-card">
+                <h4>🎤 Presentation (8 minutes total)</h4>
+                <p>Each group presents their HR strategy (90 seconds per group):</p>
+                <ul>
+                    <li><strong>Problem Analysis:</strong> Key HR challenges and business impact</li>
+                    <li><strong>Strategic Solution:</strong> Your 3 priority areas and specific practices</li>
+                    <li><strong>Business Case:</strong> Expected performance impact and ROI</li>
+                    <li><strong>Implementation:</strong> Biggest challenge and how to overcome it</li>
+                </ul>
+            </div>
+            
+            <div class="group-card">
+                <h4>💡 Discussion Questions (After Presentations)</h4>
+                <ul>
+                    <li>Which group's strategy best addresses TechStart's challenges?</li>
+                    <li>How did different groups prioritize HR areas differently? Why?</li>
+                    <li>What role should the founders play in HR transformation?</li>
+                    <li>How would you convince skeptical managers that HR is strategic?</li>
+                    <li>What would success look like in 1 year? 3 years?</li>
+                </ul>
+            </div>
+            
+            <div class="activity-section">
+                <h3>🏆 Evaluation Criteria</h3>
+                <div class="group-card">
+                    <ul>
+                        <li><strong>Strategic Thinking (30%):</strong> Clear connection between HR practices and business strategy</li>
+                        <li><strong>Problem Analysis (25%):</strong> Accurate identification of root causes and impacts</li>
+                        <li><strong>Solution Quality (25%):</strong> Practical, innovative HR practices that address challenges</li>
+                        <li><strong>Business Impact (15%):</strong> Realistic assessment of performance improvements and ROI</li>
+                        <li><strong>Presentation (5%):</strong> Clear, persuasive communication</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="activity-section">
+                <h3>📚 Learning Reflection</h3>
+                <div class="group-card">
+                    <h4>Individual Reflection (5 minutes)</h4>
+                    <p>After the activity, consider these questions:</p>
+                    <ul>
+                        <li>How has your view of HR's strategic role changed?</li>
+                        <li>What surprised you most about the HR-performance connection?</li>
+                        <li>Which HR practice do you think has the biggest impact on business results?</li>
+                        <li>How would you evaluate if HR is truly strategic in an organization?</li>
+                        <li>What skills do HR professionals need to be strategic partners?</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="group-card">
+                <h4>🎯 Key Takeaways</h4>
+                <div class="key-points">
+                    <strong>Remember These Strategic HR Principles:</strong>
+                    <ul>
+                        <li><strong>Alignment is Everything:</strong> HR practices must support business strategy</li>
+                        <li><strong>People Drive Performance:</strong> Engaged employees create better business results</li>
+                        <li><strong>Measure What Matters:</strong> Use data to prove HR's strategic value</li>
+                        <li><strong>Think Systems:</strong> HR practices work best when integrated together</li>
+                        <li><strong>Future Focus:</strong> Build capabilities for tomorrow, not just today</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let timerInterval;
+        let timeRemaining = 1800; // 30 minutes default
+        
+        function showTab(tabName) {
+            const sections = document.querySelectorAll('.content-section');
+            const buttons = document.querySelectorAll('.tab-button');
+            
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        function startTimer(minutes) {
+            clearInterval(timerInterval);
+            timeRemaining = minutes * 60;
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('timerDisplay').innerHTML = "⏰ Time's Up!";
+                }
+            }, 1000);
+        }
+        
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('timerDisplay').textContent = display;
+        }
+        
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timeRemaining = 1800; // 30 minutes default
+            updateTimerDisplay();
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99377f9724f00663',t:'MTc2MTI4ODE5MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍭 IS417 - Strategic Management & Acquisition Finals</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 25%, #fecfef 75%, #ffecd2 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Floating Candy Animations */
+        .floating-candy {
+            position: absolute;
+            font-size: 2em;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .candy1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .candy2 { top: 20%; right: 10%; animation-delay: 1s; }
+        .candy3 { bottom: 30%; left: 8%; animation-delay: 2s; }
+        .candy4 { top: 60%; right: 5%; animation-delay: 3s; }
+        .candy5 { bottom: 10%; right: 15%; animation-delay: 4s; }
+        .candy6 { top: 40%; left: 3%; animation-delay: 5s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            grid-template-rows: auto 1fr auto;
+            height: 100vh;
+            padding: 20px;
+            gap: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            padding: 20px 40px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '🍭';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 2em;
+            animation: pulse 2s infinite;
+        }
+        
+        .header::after {
+            content: '🍬';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2em;
+            animation: pulse 2s infinite 1s;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header .subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2em;
+            font-weight: 500;
+        }
+        
+        .header .course-info {
+            color: rgba(255,255,255,0.8);
+            margin-top: 10px;
+            font-weight: 500;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .course-overview {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(168, 237, 234, 0.3);
+            border: 3px solid rgba(255,255,255,0.5);
+        }
+        
+        .course-overview h2 {
+            color: #6c5ce7;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+        
+        .course-overview p {
+            color: #2d3436;
+            line-height: 1.4;
+            font-size: 0.95em;
+        }
+        
+        .weeks-container {
+            flex: 1;
+        }
+        
+        .progress-candy {
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            padding: 15px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(255, 234, 167, 0.4);
+        }
+        
+        .progress-candy h3 {
+            color: #e17055;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .candy-bar {
+            background: rgba(255,255,255,0.3);
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .candy-fill {
+            background: linear-gradient(90deg, #ff7675, #fd79a8, #fdcb6e);
+            height: 100%;
+            width: 12.5%;
+            border-radius: 10px;
+            animation: candyGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes candyGlow {
+            0% { box-shadow: 0 0 5px rgba(255, 118, 117, 0.5); }
+            100% { box-shadow: 0 0 20px rgba(255, 118, 117, 0.8); }
+        }
+        
+        .weeks-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 15px;
+            height: 300px;
+        }
+        
+        .week-card {
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 3px solid rgba(255,255,255,0.6);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .week-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            background: linear-gradient(135deg, #fdcb6e, #e84393);
+        }
+        
+        .week-card::before {
+            content: attr(data-candy);
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 2em;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .week-number {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin: 0 auto 10px;
+            box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
+        }
+        
+        .week-card h3 {
+            color: #2d3436;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .week-link {
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9em;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(255, 107, 157, 0.3);
+        }
+        
+        .week-link:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.5);
+            text-decoration: none;
+            color: white;
+        }
+        
+        .instructor-card {
+            background: linear-gradient(135deg, #fd79a8, #fdcb6e);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(253, 121, 168, 0.3);
+            border: 3px solid rgba(255,255,255,0.5);
+            position: relative;
+        }
+        
+        .instructor-card::before {
+            content: '💖';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2em;
+            background: white;
+            border-radius: 50%;
+            padding: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .instructor-card h2 {
+            color: #2d3436;
+            text-align: center;
+            margin: 20px 0 15px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+        
+        .contact-grid {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .contact-item {
+            background: rgba(255,255,255,0.4);
+            padding: 10px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .contact-item h4 {
+            color: #2d3436;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .contact-item p {
+            color: #636e72;
+            font-size: 0.8em;
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        .footer {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto 1fr auto;
+            }
+            
+            .instructor-card {
+                grid-row: 2;
+            }
+            
+            .main-content {
+                grid-row: 3;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .weeks-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(4, 1fr);
+                height: 400px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Candy Elements -->
+    <div class="floating-candy candy1">🍭</div>
+    <div class="floating-candy candy2">🍬</div>
+    <div class="floating-candy candy3">🧁</div>
+    <div class="floating-candy candy4">🍩</div>
+    <div class="floating-candy candy5">🍪</div>
+    <div class="floating-candy candy6">🍰</div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="subtitle">Strategic Management and Acquisition</div>
+            <div class="course-info">
+                <p><strong>Lecturer:</strong> MK Basa</p>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="course-overview">
+                <h2 style="font-weight: bold;">🎯 IS417 Strategic Management and Acquisition Finals</h2>
+                <p>Welcome to IS417 Strategic Management and Acquisition Finals! This comprehensive course covers essential M&A concepts, processes, and strategies. From basic definitions to complex integration strategies, you'll gain practical knowledge for real-world business success!</p>
+            </div>
+            
+            <div class="weeks-container">
+                <div class="progress-candy">
+                    <h3>🍬 Learning Progress</h3>
+                    <div class="candy-bar">
+                        <div class="candy-fill"></div>
+                    </div>
+                    <p style="color: #e17055; font-weight: 600;">Week 1 of 8 - Let's start this journey!</p>
+                </div>
+                
+                <div class="weeks-grid">
+                    <div class="week-card" data-candy="🍭">
+                        <div class="week-number">1</div>
+                        <h3>Week 1</h3>
+                        <a href="w1.html" class="week-link">Enter 🍭</a>
+                    </div>
+                    
+                    <div class="week-card" data-candy="🍬">
+                        <div class="week-number">2</div>
+                        <h3>Week 2</h3>
+                        <a href="w2.html" class="week-link">Enter 🍬</a>
+                    </div>
+                    
+                    <div class="week-card" data-candy="🧁">
+                        <div class="week-number">3</div>
+                        <h3>Week 3</h3>
+                        <a href="w3.html" class="week-link">Enter 🧁</a>
+                    </div>
+                    
+                    <div class="week-card" data-candy="🍩">
+                        <div class="week-number">4</div>
+                        <h3>Week 4</h3>
+                        <a href="w4.html" class="week-link">Enter 🍩</a>
+                    </div>
+                    
+                    <div class="week-card" data-candy="🍪">
+                        <div class="week-number">5</div>
+                        <h3>Week 5</h3>
+                        <a href="w5.html" class="week-link">Enter 🍪</a>
+                    </div>
+                    
+                    <div class="week-card" data-candy="🍰">
+                        <div class="week-number">6</div>
+                        <h3>Week 6</h3>
+                        <a href="w6.html" class="week-link">Enter 🍰</a>
+                    </div>
+                    
+                    <div class="week-card" data-candy="🎂">
+                        <div class="week-number">7</div>
+                        <h3>Week 7</h3>
+                        <a href="w7.html" class="week-link">Enter 🎂</a>
+                    </div>
+                    
+                    <div class="week-card" data-candy="🍯">
+                        <div class="week-number">8</div>
+                        <h3>Week 8</h3>
+                        <a href="w8.html" class="week-link">Enter 🍯</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructor-card">
+            <h2>Instructor Information</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h4>📧 Facebook</h4>
+                    <p>@mkdbsensei</p>
+                </div>
+                <div class="contact-item">
+                    <h4>🏢 Institution</h4>
+                    <p>Pamantasan ng Lungsod ng San Pablo</p>
+                </div>
+                <div class="contact-item">
+                    <h4>⏰ Consultation Hours</h4>
+                    <p>Thursdays<br>11:00-12:30PM</p>
+                </div>
+                <div class="contact-item">
+                    <h4>📞 Phone Viber and Whatsapp</h4>
+                    <p>0993 562 8340</p>
+                </div>
+            </div>
+        </div>
+        
+
+    </div>
+    
+    <script>
+        // Add extra candy animations on hover
+        document.querySelectorAll('.week-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.animation = 'bounce 0.6s ease';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.animation = '';
+            });
+        });
+        
+        // Animate progress bar on load
+        window.addEventListener('load', function() {
+            const candyFill = document.querySelector('.candy-fill');
+            setTimeout(() => {
+                candyFill.style.width = '12.5%';
+            }, 500);
+        });
+        
+        // Add sparkle effect on click
+        document.querySelectorAll('.week-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Create sparkle effect
+                for(let i = 0; i < 6; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.innerHTML = '✨';
+                    sparkle.style.position = 'absolute';
+                    sparkle.style.left = e.pageX + 'px';
+                    sparkle.style.top = e.pageY + 'px';
+                    sparkle.style.pointerEvents = 'none';
+                    sparkle.style.animation = `sparkle 1s ease-out forwards`;
+                    sparkle.style.animationDelay = i * 0.1 + 's';
+                    document.body.appendChild(sparkle);
+                    
+                    setTimeout(() => sparkle.remove(), 1000);
+                }
+            });
+        });
+        
+        // Add sparkle animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes sparkle {
+                0% { 
+                    transform: scale(0) rotate(0deg);
+                    opacity: 1;
+                }
+                100% { 
+                    transform: scale(1) rotate(180deg) translateY(-50px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'993ef7f0030b84a6',t:'MTc2MTM2NjUyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

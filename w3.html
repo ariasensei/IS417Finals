@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IS417 Finals Week 3 - International Marketing Strategy 2</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+        }
+        
+        html {
+            height: 100%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            color: #667eea;
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+        
+        .header .course-info {
+            color: #666;
+            font-size: 1.1em;
+            margin: 5px 0;
+        }
+        
+        .ilo-section {
+            background: #e8f4fd;
+            border-left: 5px solid #2196f3;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .ilo-section h2 {
+            color: #1976d2;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .ilo-section ul {
+            margin: 15px 0 0 0;
+            padding-left: 25px;
+        }
+        
+        .ilo-section li {
+            margin: 10px 0;
+            color: #1976d2;
+            line-height: 1.6;
+        }
+        
+        .tab-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            background: #f8f9fa;
+            border: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+        
+        .tab:hover {
+            background: #e9ecef;
+        }
+        
+        .tab.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .tab-content {
+            padding: 40px;
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .concept-box {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+        }
+        
+        .concept-box h3 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+        
+        .concept-box p {
+            color: #000;
+        }
+        
+        .case-study {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .case-study h3 {
+            margin-top: 0;
+            font-size: 1.6em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .case-study-content {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .success-failure-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .success-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .failure-box {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .success-box h4 {
+            color: #155724;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .failure-box h4 {
+            color: #721c24;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .success-box ul, .failure-box ul {
+            margin: 10px 0 0 0;
+            padding-left: 25px;
+        }
+        
+        .success-box li {
+            margin: 8px 0;
+            color: #155724;
+            line-height: 1.6;
+        }
+        
+        .failure-box li {
+            margin: 8px 0;
+            color: #721c24;
+            line-height: 1.6;
+        }
+        
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .strategy-card {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .strategy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .strategy-card h4 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+        
+        .strategy-card p, .strategy-card li {
+            color: #000;
+        }
+        
+        .competition-matrix {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .competition-matrix h4 {
+            color: #667eea;
+            margin-top: 0;
+            text-align: center;
+        }
+        
+        .competition-matrix p {
+            color: #000;
+        }
+        
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 15px;
+            height: 300px;
+        }
+        
+        .matrix-quadrant {
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .matrix-quadrant h5 {
+            margin: 0 0 10px 0;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        
+        .matrix-quadrant p {
+            margin: 5px 0;
+            font-size: 0.9em;
+            color: #000;
+        }
+        
+        .matrix-labels {
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        .x-axis, .y-axis {
+            position: absolute;
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .x-axis {
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .y-axis {
+            left: -120px;
+            top: 50%;
+            transform: translateY(-50%) rotate(-90deg);
+        }
+        
+        .quiz-section {
+            background: #e3f2fd;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-question h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        
+        .quiz-options {
+            margin: 15px 0;
+        }
+        
+        .quiz-option {
+            background: #f8f9fa;
+            padding: 12px 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .quiz-option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+        }
+        
+        .quiz-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .quiz-option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .explanation {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .explanation.show {
+            display: block;
+        }
+        
+        .footer {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .footer h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        
+        .references {
+            text-align: left;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .references h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        
+        .references p {
+            margin: 10px 0;
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            color: #000;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .activity-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .activity-card h4 {
+            margin-top: 0;
+            font-size: 1.4em;
+        }
+        
+        .activity-content {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .warning-box h4 {
+            color: #856404;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .warning-box p {
+            color: #856404;
+            margin: 10px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+            
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .success-failure-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .matrix-grid {
+                height: auto;
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌍 IS417 Finals Week 3</h1>
+            <div class="course-info"><strong>Course:</strong> Strategic Management and Acquisition</div>
+            <div class="course-info"><strong>Lecturer:</strong> MK Basa</div>
+            <div class="course-info"><strong>Topic:</strong> International Marketing Strategy 2</div>
+        </div>
+
+        <div class="ilo-section">
+            <h2>🎯 Intended Learning Outcomes</h2>
+            <p>By the end of this lesson, you will be able to:</p>
+            <ul>
+                <li>Identify and analyze the key drivers of success and failure in international marketing</li>
+                <li>Compare and contrast different types of international strategies</li>
+                <li>Evaluate competitive dynamics in international markets</li>
+                <li>Apply strategic frameworks to assess international market opportunities</li>
+                <li>Develop strategic recommendations for companies competing internationally</li>
+                <li>Create comprehensive international strategy evaluations through group activities</li>
+            </ul>
+        </div>
+
+        <div class="tab-container">
+            <div class="tabs">
+                <button class="tab active" onclick="openTab(event, 'drivers')">Success & Failure Drivers</button>
+                <button class="tab" onclick="openTab(event, 'strategies')">Strategy Types</button>
+                <button class="tab" onclick="openTab(event, 'competition')">International Competition</button>
+                <button class="tab" onclick="openTab(event, 'activities')">Group Activities</button>
+            </div>
+
+            <div id="drivers" class="tab-content active">
+                <h2 class="section-title">🚀 Drivers of Success and Failure</h2>
+                
+                <div class="concept-box">
+                    <h3>Understanding International Success vs. Failure</h3>
+                    <p><strong>Why do some companies thrive internationally while others fail spectacularly?</strong></p>
+                    <p>International marketing success isn't about luck - it's about understanding and managing key drivers that determine whether a company will succeed or fail in foreign markets. These drivers can make or break your international expansion.</p>
+                </div>
+
+                <div class="success-failure-grid">
+                    <div class="success-box">
+                        <h4>🏆 Key Success Drivers</h4>
+                        <ul>
+                            <li><strong>Market Research & Cultural Understanding:</strong> Deep knowledge of local preferences, behaviors, and values</li>
+                            <li><strong>Local Partnerships:</strong> Strong relationships with local distributors, suppliers, and stakeholders</li>
+                            <li><strong>Adaptive Leadership:</strong> Management willing to learn and adjust strategies based on market feedback</li>
+                            <li><strong>Financial Resources:</strong> Sufficient capital to sustain operations during market entry phase</li>
+                            <li><strong>Product-Market Fit:</strong> Offering that truly meets local needs and preferences</li>
+                            <li><strong>Timing:</strong> Entering markets at the right economic and competitive moment</li>
+                            <li><strong>Regulatory Compliance:</strong> Understanding and following all local laws and regulations</li>
+                            <li><strong>Brand Positioning:</strong> Clear, relevant value proposition for local customers</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="failure-box">
+                        <h4>💥 Common Failure Drivers</h4>
+                        <ul>
+                            <li><strong>Cultural Arrogance:</strong> Assuming home market approach will work everywhere</li>
+                            <li><strong>Insufficient Research:</strong> Poor understanding of local market conditions and customer needs</li>
+                            <li><strong>Weak Local Presence:</strong> Lack of local partnerships, talent, or market knowledge</li>
+                            <li><strong>Underestimating Costs:</strong> Inadequate financial planning for international expansion</li>
+                            <li><strong>Regulatory Ignorance:</strong> Failing to comply with local laws and business practices</li>
+                            <li><strong>Poor Timing:</strong> Entering markets during economic downturns or high competition</li>
+                            <li><strong>Inflexible Strategy:</strong> Refusing to adapt products, pricing, or marketing to local conditions</li>
+                            <li><strong>Competitive Underestimation:</strong> Failing to understand local competitive landscape</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>🏆 Success Story: Samsung's Global Smartphone Dominance</h3>
+                    <div class="case-study-content">
+                        <p><strong>The Challenge:</strong> How did Samsung become the world's #1 smartphone brand, overtaking Apple in many markets?</p>
+                        
+                        <p><strong>Success Drivers Samsung Leveraged:</strong></p>
+                        <ul>
+                            <li><strong>Market Segmentation Strategy:</strong>
+                                <ul>
+                                    <li>Premium Galaxy S series to compete with iPhone</li>
+                                    <li>Mid-range Galaxy A series for price-conscious consumers</li>
+                                    <li>Budget Galaxy M series for emerging markets</li>
+                                </ul>
+                            </li>
+                            <li><strong>Local Manufacturing & Partnerships:</strong>
+                                <ul>
+                                    <li>Built factories in India, Vietnam, Brazil to reduce costs</li>
+                                    <li>Partnered with local carriers and retailers globally</li>
+                                    <li>Hired local talent for marketing and operations</li>
+                                </ul>
+                            </li>
+                            <li><strong>Rapid Innovation & Adaptation:</strong>
+                                <ul>
+                                    <li>First to market with large screens (Galaxy Note)</li>
+                                    <li>Adapted to local preferences (dual SIM in Asia, removable batteries)</li>
+                                    <li>Quick response to market feedback and trends</li>
+                                </ul>
+                            </li>
+                            <li><strong>Aggressive Marketing Investment:</strong>
+                                <ul>
+                                    <li>Massive advertising budgets in key markets</li>
+                                    <li>Sponsorship of major events (Olympics, World Cup)</li>
+                                    <li>Local celebrity endorsements in each market</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <p><strong>Results:</strong></p>
+                        <ul>
+                            <li>World's largest smartphone manufacturer by volume (20%+ market share)</li>
+                            <li>Strong presence in 190+ countries</li>
+                            <li>Successfully competes against Apple in premium segment</li>
+                            <li>Dominates emerging markets with affordable options</li>
+                        </ul>
+                        
+                        <p><strong>Key Lesson:</strong> Samsung succeeded by offering the right product at the right price for each market segment, while investing heavily in local presence and partnerships.</p>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>💥 Failure Story: Google+ vs. Facebook Globally</h3>
+                    <div class="case-study-content">
+                        <p><strong>The Challenge:</strong> Why did Google+ fail to compete with Facebook internationally, despite Google's massive resources?</p>
+                        
+                        <p><strong>Failure Drivers That Hurt Google+:</strong></p>
+                        <ul>
+                            <li><strong>Late Market Entry:</strong>
+                                <ul>
+                                    <li>Launched in 2011 when Facebook already had 750+ million users</li>
+                                    <li>Network effects already strongly favored Facebook</li>
+                                    <li>Users had no compelling reason to switch platforms</li>
+                                </ul>
+                            </li>
+                            <li><strong>Poor Product-Market Fit:</strong>
+                                <ul>
+                                    <li>Forced integration with other Google services annoyed users</li>
+                                    <li>Complex "Circles" concept confused average users</li>
+                                    <li>Lacked unique features that differentiated from Facebook</li>
+                                </ul>
+                            </li>
+                            <li><strong>Cultural Misunderstanding:</strong>
+                                <ul>
+                                    <li>Real name policy conflicted with privacy preferences in many cultures</li>
+                                    <li>Didn't understand how social networking varied by country</li>
+                                    <li>Failed to adapt to local social media behaviors</li>
+                                </ul>
+                            </li>
+                            <li><strong>Insufficient Local Engagement:</strong>
+                                <ul>
+                                    <li>Limited local marketing and community building</li>
+                                    <li>No local partnerships with content creators or influencers</li>
+                                    <li>Generic global approach didn't resonate locally</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <p><strong>Results:</strong></p>
+                        <ul>
+                            <li>Never achieved significant user engagement despite 540+ million sign-ups</li>
+                            <li>Shut down consumer version in 2019</li>
+                            <li>Lost estimated $585 million investment</li>
+                            <li>Failed to challenge Facebook's global dominance</li>
+                        </ul>
+                        
+                        <p><strong>Key Lesson:</strong> Even tech giants can fail internationally when they ignore market timing, user needs, and local cultural preferences. Success requires more than just resources - it requires the right strategy.</p>
+                    </div>
+                </div>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>🔍 Market Research Drivers</h4>
+                        <ul>
+                            <li><strong>Customer Insights:</strong> Understanding local needs, preferences, and behaviors</li>
+                            <li><strong>Competitive Analysis:</strong> Knowing who you're competing against and their strategies</li>
+                            <li><strong>Market Size & Growth:</strong> Assessing opportunity size and potential</li>
+                            <li><strong>Cultural Factors:</strong> Language, religion, values, social norms</li>
+                            <li><strong>Economic Conditions:</strong> GDP, income levels, purchasing power</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🤝 Partnership & Relationship Drivers</h4>
+                        <ul>
+                            <li><strong>Local Distributors:</strong> Partners who understand local market and have established networks</li>
+                            <li><strong>Government Relations:</strong> Building positive relationships with regulators and officials</li>
+                            <li><strong>Supplier Networks:</strong> Reliable local suppliers for cost efficiency and quality</li>
+                            <li><strong>Strategic Alliances:</strong> Joint ventures or partnerships with local companies</li>
+                            <li><strong>Community Engagement:</strong> Building trust and reputation in local communities</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>💰 Financial & Resource Drivers</h4>
+                        <ul>
+                            <li><strong>Adequate Capital:</strong> Sufficient funding for market entry and sustained operations</li>
+                            <li><strong>Risk Management:</strong> Hedging against currency, political, and economic risks</li>
+                            <li><strong>Cost Structure:</strong> Competitive cost base through local sourcing or efficiency</li>
+                            <li><strong>Investment Timeline:</strong> Realistic expectations for return on investment</li>
+                            <li><strong>Resource Allocation:</strong> Proper allocation of human and financial resources</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>🇵🇭 Philippine Example: Jollibee's International Success Drivers</h3>
+                    <div class="case-study-content">
+                        <p><strong>How Jollibee Became a Global Filipino Brand:</strong></p>
+                        
+                        <p><strong>Success Drivers Jollibee Used:</strong></p>
+                        <ul>
+                            <li><strong>Strategic Market Selection:</strong>
+                                <ul>
+                                    <li>Started with markets having Filipino communities (UAE, Hong Kong, USA)</li>
+                                    <li>Built brand recognition among familiar customers first</li>
+                                    <li>Gradually expanded to non-Filipino markets</li>
+                                </ul>
+                            </li>
+                            <li><strong>Cultural Bridge Strategy:</strong>
+                                <ul>
+                                    <li>Positioned as "taste of home" for Filipino diaspora</li>
+                                    <li>Introduced Filipino flavors to international customers</li>
+                                    <li>Maintained Filipino hospitality and service culture</li>
+                                </ul>
+                            </li>
+                            <li><strong>Local Adaptation:</strong>
+                                <ul>
+                                    <li>Added local menu items (burgers in US, rice in Middle East)</li>
+                                    <li>Adjusted spice levels and flavors for local tastes</li>
+                                    <li>Partnered with local suppliers and staff</li>
+                                </ul>
+                            </li>
+                            <li><strong>Quality & Consistency:</strong>
+                                <ul>
+                                    <li>Maintained signature Chickenjoy quality globally</li>
+                                    <li>Consistent service standards across all locations</li>
+                                    <li>Strong supply chain management</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <p><strong>Current Status:</strong></p>
+                        <ul>
+                            <li>Operating in 17+ countries with 1,500+ stores globally</li>
+                            <li>Strong brand recognition in Filipino diaspora markets</li>
+                            <li>Growing acceptance among non-Filipino customers</li>
+                            <li>Successful IPO of international operations</li>
+                        </ul>
+                        
+                        <p><strong>Key Success Factors:</strong></p>
+                        <ul>
+                            <li>Started with familiar markets before expanding to unfamiliar ones</li>
+                            <li>Leveraged unique cultural positioning as competitive advantage</li>
+                            <li>Balanced global consistency with local adaptation</li>
+                            <li>Invested in quality and customer experience</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Critical Success Factors to Remember</h4>
+                    <p><strong>The 3 Most Important Drivers:</strong></p>
+                    <ul>
+                        <li><strong>Market Understanding:</strong> You cannot succeed in a market you don't understand</li>
+                        <li><strong>Local Relevance:</strong> Your offering must solve real local problems or meet real local needs</li>
+                        <li><strong>Execution Excellence:</strong> Great strategy means nothing without excellent execution</li>
+                    </ul>
+                    <p><strong>Remember:</strong> International success is not about having the best product globally - it's about having the right product for each specific market, delivered in the right way.</p>
+                </div>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Success Driver Category</th>
+                            <th>High Impact Examples</th>
+                            <th>Common Mistakes</th>
+                            <th>Best Practices</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Market Knowledge</strong></td>
+                            <td>Samsung's market segmentation, Netflix's content localization</td>
+                            <td>Assuming all markets are the same</td>
+                            <td>Invest in deep local market research</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cultural Adaptation</strong></td>
+                            <td>McDonald's local menus, IKEA's size adaptations</td>
+                            <td>Ignoring cultural differences</td>
+                            <td>Hire local talent and cultural experts</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Local Partnerships</strong></td>
+                            <td>Starbucks' joint ventures, Uber's local partnerships</td>
+                            <td>Going it alone without local help</td>
+                            <td>Find strong local partners early</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Financial Planning</strong></td>
+                            <td>Amazon's long-term investment approach</td>
+                            <td>Underestimating costs and timeline</td>
+                            <td>Plan for 3-5 year investment horizon</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="strategies" class="tab-content">
+                <h2 class="section-title">🎯 Types of International Strategies</h2>
+                
+                <div class="concept-box">
+                    <h3>Strategic Framework for International Expansion</h3>
+                    <p><strong>How do companies choose their international strategy?</strong></p>
+                    <p>International strategies are not one-size-fits-all. Companies must choose the right approach based on their industry, resources, market conditions, and competitive environment. Understanding these strategy types helps you analyze why some companies succeed while others fail internationally.</p>
+                </div>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>🌍 Global Strategy</h4>
+                        <p><strong>Approach:</strong> Standardized products and marketing worldwide</p>
+                        <p><strong>Focus:</strong> Efficiency and cost reduction through economies of scale</p>
+                        <p><strong>Best For:</strong> Industries with universal products (technology, luxury goods)</p>
+                        <p><strong>Examples:</strong> Apple, Coca-Cola, Microsoft</p>
+                        <ul>
+                            <li><strong>Advantages:</strong> Lower costs, consistent brand, easier management</li>
+                            <li><strong>Disadvantages:</strong> May not fit local preferences, cultural insensitivity risk</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🏠 Multi-Domestic Strategy</h4>
+                        <p><strong>Approach:</strong> Customize products and marketing for each local market</p>
+                        <p><strong>Focus:</strong> Local responsiveness and market adaptation</p>
+                        <p><strong>Best For:</strong> Industries with diverse local preferences (food, retail)</p>
+                        <p><strong>Examples:</strong> Unilever, Nestlé, P&G</p>
+                        <ul>
+                            <li><strong>Advantages:</strong> Better local fit, higher customer satisfaction</li>
+                            <li><strong>Disadvantages:</strong> Higher costs, complex management, brand inconsistency</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🌐 Transnational Strategy</h4>
+                        <p><strong>Approach:</strong> Balance global efficiency with local responsiveness</p>
+                        <p><strong>Focus:</strong> "Think global, act local" - best of both worlds</p>
+                        <p><strong>Best For:</strong> Companies with diverse markets and strong resources</p>
+                        <p><strong>Examples:</strong> Toyota, Samsung, McDonald's</p>
+                        <ul>
+                            <li><strong>Advantages:</strong> Efficiency + relevance, competitive advantage</li>
+                            <li><strong>Disadvantages:</strong> Complex to manage, requires significant resources</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🎯 International Strategy</h4>
+                        <p><strong>Approach:</strong> Export home market products with minimal adaptation</p>
+                        <p><strong>Focus:</strong> Leveraging home market advantages internationally</p>
+                        <p><strong>Best For:</strong> Companies with unique products or strong home market position</p>
+                        <p><strong>Examples:</strong> Harley-Davidson, Ferrari, Rolex</p>
+                        <ul>
+                            <li><strong>Advantages:</strong> Low cost, leverages existing strengths</li>
+                            <li><strong>Disadvantages:</strong> Limited market appeal, vulnerable to local competition</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>🚗 Strategy Comparison: Toyota vs. Ferrari International Approaches</h3>
+                    <div class="case-study-content">
+                        <p><strong>Two Automotive Giants, Two Different Strategies:</strong></p>
+                        
+                        <div class="success-failure-grid">
+                            <div class="success-box">
+                                <h4>🌐 Toyota: Transnational Strategy</h4>
+                                <ul>
+                                    <li><strong>Global Elements:</strong>
+                                        <ul>
+                                            <li>Toyota Production System (TPS) used worldwide</li>
+                                            <li>Core brand values: reliability, quality, efficiency</li>
+                                            <li>Global platform sharing for cost efficiency</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Local Adaptations:</strong>
+                                        <ul>
+                                            <li>Camry: Different sizes for US vs. Japan markets</li>
+                                            <li>Hilux pickup: Rugged version for developing markets</li>
+                                            <li>Prius: Different hybrid systems for different regions</li>
+                                            <li>Local manufacturing in major markets</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Results:</strong> World's largest automaker, strong presence in 170+ countries</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="failure-box">
+                                <h4>🏎️ Ferrari: International Strategy</h4>
+                                <ul>
+                                    <li><strong>Global Standardization:</strong>
+                                        <ul>
+                                            <li>Same cars sold worldwide with minimal changes</li>
+                                            <li>Consistent luxury positioning and pricing</li>
+                                            <li>Italian heritage and craftsmanship emphasized globally</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Limited Adaptations:</strong>
+                                        <ul>
+                                            <li>Only regulatory compliance changes (emissions, safety)</li>
+                                            <li>Right-hand drive for some markets</li>
+                                            <li>Local dealer networks but same brand experience</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Results:</strong> Successful luxury brand, but limited to high-end market segment</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <p><strong>Key Insight:</strong> Both strategies work, but for different reasons:</p>
+                        <ul>
+                            <li><strong>Toyota's Transnational Strategy</strong> works because cars need to adapt to different road conditions, regulations, and customer preferences while maintaining quality and efficiency</li>
+                            <li><strong>Ferrari's International Strategy</strong> works because luxury customers buy Ferrari for its exclusivity and Italian heritage - adaptation would dilute the brand</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="competition-matrix">
+                    <h4>📊 Strategy Selection Matrix</h4>
+                    <div class="matrix-labels">
+                        <div class="y-axis">Need for Local Responsiveness</div>
+                        <div class="x-axis">Need for Global Integration</div>
+                    </div>
+                    <div class="matrix-grid">
+                        <div class="matrix-quadrant">
+                            <h5>Multi-Domestic Strategy</h5>
+                            <p><strong>High Local / Low Global</strong></p>
+                            <p>Examples: Local restaurants, regional retailers, cultural products</p>
+                            <p>Focus: Adapt everything to local markets</p>
+                        </div>
+                        <div class="matrix-quadrant">
+                            <h5>Transnational Strategy</h5>
+                            <p><strong>High Local / High Global</strong></p>
+                            <p>Examples: McDonald's, Toyota, Samsung</p>
+                            <p>Focus: Balance global efficiency with local relevance</p>
+                        </div>
+                        <div class="matrix-quadrant">
+                            <h5>International Strategy</h5>
+                            <p><strong>Low Local / Low Global</strong></p>
+                            <p>Examples: Harley-Davidson, luxury brands</p>
+                            <p>Focus: Export home market advantages</p>
+                        </div>
+                        <div class="matrix-quadrant">
+                            <h5>Global Strategy</h5>
+                            <p><strong>Low Local / High Global</strong></p>
+                            <p>Examples: Apple, Coca-Cola, Microsoft</p>
+                            <p>Focus: Standardize for maximum efficiency</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>🍔 Deep Dive: McDonald's Transnational Strategy Evolution</h3>
+                    <div class="case-study-content">
+                        <p><strong>How McDonald's Became the Master of Transnational Strategy:</strong></p>
+                        
+                        <p><strong>Phase 1: International Strategy (1960s-1980s)</strong></p>
+                        <ul>
+                            <li>Exported exact US model to international markets</li>
+                            <li>Same menu, same restaurant design, same operations</li>
+                            <li>Result: Mixed success, failures in markets like India and Middle East</li>
+                        </ul>
+                        
+                        <p><strong>Phase 2: Multi-Domestic Approach (1990s)</strong></p>
+                        <ul>
+                            <li>Started adapting menus heavily for each market</li>
+                            <li>Different restaurant designs and service models</li>
+                            <li>Result: Better local acceptance but higher costs and brand confusion</li>
+                        </ul>
+                        
+                        <p><strong>Phase 3: Transnational Strategy (2000s-Present)</strong></p>
+                        <ul>
+                            <li><strong>Global Standards:</strong>
+                                <ul>
+                                    <li>Golden Arches logo and red/yellow branding</li>
+                                    <li>Core menu items (Big Mac, fries, Coca-Cola)</li>
+                                    <li>Quality and service standards</li>
+                                    <li>Restaurant layout and customer experience</li>
+                                </ul>
+                            </li>
+                            <li><strong>Local Adaptations:</strong>
+                                <ul>
+                                    <li><strong>India:</strong> No beef/pork, vegetarian options, spicy McAloo burger</li>
+                                    <li><strong>Japan:</strong> Smaller portions, rice dishes, green tea</li>
+                                    <li><strong>Philippines:</strong> Rice meals, spaghetti, local breakfast items</li>
+                                    <li><strong>Middle East:</strong> Halal menu, McArabia wraps, prayer time considerations</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <p><strong>Results of Transnational Strategy:</strong></p>
+                        <ul>
+                            <li>Operating successfully in 100+ countries</li>
+                            <li>Strong global brand recognition with local relevance</li>
+                            <li>Efficient operations with cultural sensitivity</li>
+                            <li>Market leadership in most international markets</li>
+                        </ul>
+                        
+                        <p><strong>Key Success Factors:</strong></p>
+                        <ul>
+                            <li><strong>70/30 Rule:</strong> 70% global consistency, 30% local adaptation</li>
+                            <li><strong>Non-Negotiables:</strong> Brand identity, quality standards, core experience</li>
+                            <li><strong>Local Flexibility:</strong> Menu, pricing, service style, marketing</li>
+                            <li><strong>Continuous Learning:</strong> Successful local innovations spread to other markets</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Strategy Type</th>
+                            <th>Global Integration</th>
+                            <th>Local Responsiveness</th>
+                            <th>Best Industries</th>
+                            <th>Key Challenge</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Global Strategy</strong></td>
+                            <td>High</td>
+                            <td>Low</td>
+                            <td>Technology, Luxury, Commodities</td>
+                            <td>Cultural insensitivity risk</td>
+                        </tr>
+                        <tr>
+                            <td><strong>International Strategy</strong></td>
+                            <td>Low</td>
+                            <td>Low</td>
+                            <td>Unique products, Strong brands</td>
+                            <td>Limited market appeal</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Multi-Domestic Strategy</strong></td>
+                            <td>Low</td>
+                            <td>High</td>
+                            <td>Food, Retail, Personal care</td>
+                            <td>High costs, complexity</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Transnational Strategy</strong></td>
+                            <td>High</td>
+                            <td>High</td>
+                            <td>Automotive, Fast food, Electronics</td>
+                            <td>Management complexity</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>🎯 Choosing the Right Strategy</h4>
+                        <p><strong>Key Questions to Ask:</strong></p>
+                        <ul>
+                            <li>How different are your target markets?</li>
+                            <li>How important are economies of scale?</li>
+                            <li>What are your competitive advantages?</li>
+                            <li>How much can you invest in adaptation?</li>
+                            <li>What do local customers really want?</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>⚡ Strategy Evolution</h4>
+                        <p><strong>Companies Often Change Strategies:</strong></p>
+                        <ul>
+                            <li>Start with International (export model)</li>
+                            <li>Move to Multi-Domestic (local adaptation)</li>
+                            <li>Evolve to Transnational (balanced approach)</li>
+                            <li>Sometimes return to Global (standardization)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🏆 Success Factors</h4>
+                        <p><strong>Regardless of Strategy:</strong></p>
+                        <ul>
+                            <li>Clear value proposition</li>
+                            <li>Strong execution capabilities</li>
+                            <li>Adequate financial resources</li>
+                            <li>Cultural sensitivity</li>
+                            <li>Continuous learning and adaptation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="competition" class="tab-content">
+                <h2 class="section-title">⚔️ Competition in International Markets</h2>
+                
+                <div class="concept-box">
+                    <h3>Understanding International Competitive Dynamics</h3>
+                    <p><strong>International competition is more complex than domestic competition.</strong></p>
+                    <p>When companies compete internationally, they face not just different customers and markets, but also different types of competitors with varying advantages, strategies, and resources. Understanding these competitive dynamics is crucial for international success.</p>
+                </div>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>🌍 Global Competitors</h4>
+                        <p><strong>Characteristics:</strong></p>
+                        <ul>
+                            <li>Operate in multiple markets worldwide</li>
+                            <li>Leverage economies of scale and scope</li>
+                            <li>Standardized products and processes</li>
+                            <li>Strong brand recognition globally</li>
+                        </ul>
+                        <p><strong>Examples:</strong> Apple, Samsung, Coca-Cola, McDonald's</p>
+                        <p><strong>Competitive Advantages:</strong> Cost efficiency, brand power, resource scale</p>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🏠 Local Competitors</h4>
+                        <p><strong>Characteristics:</strong></p>
+                        <ul>
+                            <li>Deep understanding of local market</li>
+                            <li>Strong relationships with local stakeholders</li>
+                            <li>Products tailored to local preferences</li>
+                            <li>Agile and responsive to market changes</li>
+                        </ul>
+                        <p><strong>Examples:</strong> Jollibee (Philippines), Baidu (China), Flipkart (India)</p>
+                        <p><strong>Competitive Advantages:</strong> Local knowledge, cultural fit, government support</p>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🌏 Regional Competitors</h4>
+                        <p><strong>Characteristics:</strong></p>
+                        <ul>
+                            <li>Operate across similar markets in a region</li>
+                            <li>Balance scale with local adaptation</li>
+                            <li>Understand regional cultural similarities</li>
+                            <li>Efficient regional operations</li>
+                        </ul>
+                        <p><strong>Examples:</strong> AirAsia (Southeast Asia), Mercado Libre (Latin America)</p>
+                        <p><strong>Competitive Advantages:</strong> Regional expertise, cultural understanding, operational efficiency</p>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🎯 Niche Competitors</h4>
+                        <p><strong>Characteristics:</strong></p>
+                        <ul>
+                            <li>Focus on specific market segments</li>
+                            <li>Specialized products or services</li>
+                            <li>Strong expertise in narrow areas</li>
+                            <li>High customer loyalty in their niche</li>
+                        </ul>
+                        <p><strong>Examples:</strong> Tesla (electric vehicles), Netflix (streaming), Spotify (music)</p>
+                        <p><strong>Competitive Advantages:</strong> Specialization, innovation, customer focus</p>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>⚔️ Epic Battle: Uber vs. Local Competitors Worldwide</h3>
+                    <div class="case-study-content">
+                        <p><strong>The Global Ride-Sharing Wars: Why Uber Won Some Markets and Lost Others</strong></p>
+                        
+                        <p><strong>Uber's Global Strategy:</strong></p>
+                        <ul>
+                            <li>Standardized app and user experience worldwide</li>
+                            <li>Aggressive expansion and pricing strategies</li>
+                            <li>Heavy investment in marketing and driver acquisition</li>
+                            <li>Technology-first approach with minimal local adaptation</li>
+                        </ul>
+                        
+                        <div class="success-failure-grid">
+                            <div class="success-box">
+                                <h4>🏆 Markets Where Uber Won</h4>
+                                <ul>
+                                    <li><strong>United States:</strong>
+                                        <ul>
+                                            <li>First-mover advantage in most cities</li>
+                                            <li>Strong network effects and brand recognition</li>
+                                            <li>Regulatory environment eventually became favorable</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Europe (Most Markets):</strong>
+                                        <ul>
+                                            <li>Adapted to local regulations (UberX, UberPool)</li>
+                                            <li>Competed effectively against fragmented local players</li>
+                                            <li>Strong urban markets with tech-savvy users</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Success Factors:</strong>
+                                        <ul>
+                                            <li>Early market entry before strong local competitors emerged</li>
+                                            <li>Superior technology and user experience</li>
+                                            <li>Massive financial resources for market penetration</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="failure-box">
+                                <h4>💥 Markets Where Uber Lost</h4>
+                                <ul>
+                                    <li><strong>China (Lost to Didi):</strong>
+                                        <ul>
+                                            <li>Didi had better local partnerships and government relations</li>
+                                            <li>Superior understanding of Chinese consumer behavior</li>
+                                            <li>Integrated with local payment systems (Alipay, WeChat Pay)</li>
+                                            <li>Uber sold China operations to Didi in 2016</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Southeast Asia (Lost to Grab):</strong>
+                                        <ul>
+                                            <li>Grab adapted better to local conditions (cash payments, motorbikes)</li>
+                                            <li>Stronger local partnerships and government relations</li>
+                                            <li>Better understanding of regional transportation needs</li>
+                                            <li>Uber sold SEA operations to Grab in 2018</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Russia (Lost to Yandex):</strong>
+                                        <ul>
+                                            <li>Yandex had superior local market knowledge</li>
+                                            <li>Better integration with local services and payment methods</li>
+                                            <li>Stronger relationships with local drivers and regulators</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <p><strong>Key Lessons from Uber's International Competition:</strong></p>
+                        <ul>
+                            <li><strong>Technology Alone Isn't Enough:</strong> Superior technology doesn't guarantee success if local competitors understand the market better</li>
+                            <li><strong>Local Adaptation Matters:</strong> Payment methods, transportation preferences, and regulatory relationships are crucial</li>
+                            <li><strong>Government Relations Are Critical:</strong> Local competitors often have better relationships with regulators</li>
+                            <li><strong>Cultural Understanding Wins:</strong> Local competitors understand customer behavior and preferences better</li>
+                            <li><strong>Network Effects Have Limits:</strong> Strong local networks can overcome global network advantages</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="competition-matrix">
+                    <h4>🎯 Competitive Positioning Matrix</h4>
+                    <div class="matrix-labels">
+                        <div class="y-axis">Local Market Knowledge</div>
+                        <div class="x-axis">Resource Scale & Global Reach</div>
+                    </div>
+                    <div class="matrix-grid">
+                        <div class="matrix-quadrant">
+                            <h5>Local Champions</h5>
+                            <p><strong>High Local / Low Global</strong></p>
+                            <p>Examples: Jollibee, Baidu, Flipkart</p>
+                            <p>Strategy: Defend home market, expand regionally</p>
+                        </div>
+                        <div class="matrix-quadrant">
+                            <h5>Regional Leaders</h5>
+                            <p><strong>High Local / High Global</strong></p>
+                            <p>Examples: Samsung, Toyota, Unilever</p>
+                            <p>Strategy: Balance global scale with local adaptation</p>
+                        </div>
+                        <div class="matrix-quadrant">
+                            <h5>Niche Players</h5>
+                            <p><strong>Low Local / Low Global</strong></p>
+                            <p>Examples: Luxury brands, specialized tech</p>
+                            <p>Strategy: Focus on specific segments globally</p>
+                        </div>
+                        <div class="matrix-quadrant">
+                            <h5>Global Giants</h5>
+                            <p><strong>Low Local / High Global</strong></p>
+                            <p>Examples: Apple, Coca-Cola, Microsoft</p>
+                            <p>Strategy: Leverage scale and standardization</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <h3>🇵🇭 Philippine Case: Jollibee vs. McDonald's Competition</h3>
+                    <div class="case-study-content">
+                        <p><strong>How a Local Filipino Brand Beat the Global Giant in Its Home Market</strong></p>
+                        
+                        <p><strong>The Competitive Dynamics:</strong></p>
+                        <ul>
+                            <li><strong>McDonald's Advantages:</strong>
+                                <ul>
+                                    <li>Global brand recognition and marketing power</li>
+                                    <li>Proven business model and operational efficiency</li>
+                                    <li>Superior financial resources and scale</li>
+                                    <li>International experience and expertise</li>
+                                </ul>
+                            </li>
+                            <li><strong>Jollibee's Advantages:</strong>
+                                <ul>
+                                    <li>Deep understanding of Filipino taste preferences</li>
+                                    <li>Local supply chain and ingredient sourcing</li>
+                                    <li>Cultural connection and emotional branding</li>
+                                    <li>Agility to adapt quickly to local trends</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <p><strong>How Jollibee Won:</strong></p>
+                        <ul>
+                            <li><strong>Product Adaptation:</strong>
+                                <ul>
+                                    <li>Sweeter spaghetti sauce (Filipino preference)</li>
+                                    <li>Spicier fried chicken with unique marinade</li>
+                                    <li>Rice meals and local breakfast items</li>
+                                    <li>Palabok and other Filipino favorites</li>
+                                </ul>
+                            </li>
+                            <li><strong>Cultural Marketing:</strong>
+                                <ul>
+                                    <li>"Bida ang Saya" (Joy is the Star) campaign</li>
+                                    <li>Filipino family values in advertising</li>
+                                    <li>Local celebrities and cultural references</li>
+                                    <li>Emotional connection with Filipino identity</li>
+                                </ul>
+                            </li>
+                            <li><strong>Operational Excellence:</strong>
+                                <ul>
+                                    <li>Faster service and fresher food</li>
+                                    <li>Better location selection in Filipino communities</li>
+                                    <li>Superior customer service training</li>
+                                    <li>Efficient local supply chain</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <p><strong>Results:</strong></p>
+                        <ul>
+                            <li>Jollibee: 60%+ market share in Philippines fast food</li>
+                            <li>McDonald's: ~20% market share despite global brand power</li>
+                            <li>Jollibee became a source of Filipino pride and cultural identity</li>
+                            <li>Success enabled Jollibee's own international expansion</li>
+                        </ul>
+                        
+                        <p><strong>Key Competitive Lessons:</strong></p>
+                        <ul>
+                            <li><strong>Local Relevance Beats Global Scale:</strong> Understanding local preferences can overcome resource disadvantages</li>
+                            <li><strong>Cultural Connection Matters:</strong> Emotional branding and cultural identity create strong competitive moats</li>
+                            <li><strong>Agility vs. Scale:</strong> Local companies can adapt faster than global giants</li>
+                            <li><strong>Home Market Advantage:</strong> Strong local position can fund international expansion</li>
+                        </ul>
+                    </div>
+                </table>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Competitor Type</th>
+                            <th>Key Strengths</th>
+                            <th>Key Weaknesses</th>
+                            <th>Best Competitive Response</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Global Giants</strong></td>
+                            <td>Scale, resources, brand recognition</td>
+                            <td>Slow adaptation, cultural distance</td>
+                            <td>Focus on local relevance and agility</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Local Champions</strong></td>
+                            <td>Market knowledge, cultural fit, agility</td>
+                            <td>Limited resources, narrow expertise</td>
+                            <td>Leverage scale and global best practices</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Regional Players</strong></td>
+                            <td>Regional expertise, balanced approach</td>
+                            <td>Neither fully global nor fully local</td>
+                            <td>Choose clear positioning - global or local</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Niche Specialists</strong></td>
+                            <td>Deep expertise, customer loyalty</td>
+                            <td>Limited market size, vulnerability</td>
+                            <td>Broaden offering or defend niche strongly</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>🎯 Competitive Analysis Framework</h4>
+                        <p><strong>Key Questions:</strong></p>
+                        <ul>
+                            <li>Who are your main competitors in each market?</li>
+                            <li>What are their competitive advantages?</li>
+                            <li>How do they position themselves?</li>
+                            <li>What are their weaknesses you can exploit?</li>
+                            <li>How might they respond to your entry?</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>⚔️ Competitive Strategies</h4>
+                        <p><strong>Options for International Competition:</strong></p>
+                        <ul>
+                            <li><strong>Head-to-Head:</strong> Direct competition on same terms</li>
+                            <li><strong>Differentiation:</strong> Compete on unique value proposition</li>
+                            <li><strong>Niche Focus:</strong> Target underserved segments</li>
+                            <li><strong>Cost Leadership:</strong> Compete on price and efficiency</li>
+                            <li><strong>Collaboration:</strong> Partner with local competitors</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🏆 Winning Factors</h4>
+                        <p><strong>Keys to International Competitive Success:</strong></p>
+                        <ul>
+                            <li>Clear competitive advantage</li>
+                            <li>Deep market understanding</li>
+                            <li>Strong local partnerships</li>
+                            <li>Adequate resources for competition</li>
+                            <li>Ability to adapt and learn quickly</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Common Competitive Mistakes</h4>
+                    <p><strong>Avoid These International Competition Errors:</strong></p>
+                    <ul>
+                        <li><strong>Underestimating Local Competitors:</strong> Assuming global brands always win</li>
+                        <li><strong>Ignoring Competitive Response:</strong> Not planning for how competitors will react</li>
+                        <li><strong>Fighting on Wrong Battlefield:</strong> Competing on competitors' strengths instead of your own</li>
+                        <li><strong>Resource Overextension:</strong> Trying to compete in too many markets simultaneously</li>
+                        <li><strong>Cultural Blindness:</strong> Not understanding why local competitors are successful</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="activities" class="tab-content">
+                <h2 class="section-title">👥 Group Activities & Strategic Exercises</h2>
+                
+                <div class="concept-box">
+                    <h3>🎯 Hands-On International Strategy Practice</h3>
+                    <p>These activities will help you evaluate international strategies and analyze competitive dynamics through real-world scenarios. Work in teams of 4-5 students to develop strategic thinking skills.</p>
+                </div>
+
+                <div class="activity-card">
+                    <h4>🏆 Activity 1: Success & Failure Analysis Workshop (50 minutes)</h4>
+                    <div class="activity-content">
+                        <p><strong>Objective:</strong> Analyze real international expansion cases to identify success and failure drivers</p>
+                        
+                        <p><strong>Setup:</strong> Each team gets assigned one success story and one failure story to analyze</p>
+                        
+                        <p><strong>Case Options:</strong></p>
+                        <ul>
+                            <li><strong>Success Cases:</strong>
+                                <ul>
+                                    <li>Netflix's global streaming expansion (2010-2020)</li>
+                                    <li>Spotify vs. local music streaming services</li>
+                                    <li>Zara's fast fashion global rollout</li>
+                                    <li>Airbnb's international marketplace growth</li>
+                                    <li>WhatsApp's global messaging dominance</li>
+                                </ul>
+                            </li>
+                            <li><strong>Failure Cases:</strong>
+                                <ul>
+                                    <li>Walmart's exit from Germany and South Korea</li>
+                                    <li>eBay's failure in China (vs. Taobao)</li>
+                                    <li>Target's failed expansion to Canada</li>
+                                    <li>Groupon's international struggles</li>
+                                    <li>Yahoo's decline in international markets</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <p><strong>Analysis Framework:</strong></p>
+                        <ol>
+                            <li><strong>Company Background (5 minutes)</strong>
+                                <ul>
+                                    <li>What was the company's domestic success formula?</li>
+                                    <li>What were their international expansion goals?</li>
+                                </ul>
+                            </li>
+                            <li><strong>Market Entry Strategy (10 minutes)</strong>
+                                <ul>
+                                    <li>Which markets did they target and why?</li>
+                                    <li>What international strategy did they use?</li>
+                                    <li>How did they adapt (or not adapt) their offering?</li>
+                                </ul>
+                            </li>
+                            <li><strong>Success/Failure Driver Analysis (15 minutes)</strong>
+                                <ul>
+                                    <li>What were the top 3 factors that drove success/failure?</li>
+                                    <li>How did market research, cultural understanding, and competition play a role?</li>
+                                    <li>What role did timing, resources, and execution play?</li>
+                                </ul>
+                            </li>
+                            <li><strong>Lessons & Recommendations (10 minutes)</strong>
+                                <ul>
+                                    <li>What could the company have done differently?</li>
+                                    <li>What lessons apply to other companies?</li>
+                                    <li>How would you advise similar companies today?</li>
+                                </ul>
+                            </li>
+                            <li><strong>Team Presentations (10 minutes)</strong>
+                                <ul>
+                                    <li>5-minute presentation per team</li>
+                                    <li>Focus on key insights and lessons learned</li>
+                                    <li>Q&A and class discussion</li>
+                                </ul>
+                            </li>
+                        </ol>
+                        
+                        <p><strong>Deliverables:</strong></p>
+                        <ul>
+                            <li>Completed analysis worksheet for both cases</li>
+                            <li>Comparison chart of success vs. failure drivers</li>
+                            <li>Strategic recommendations for future companies</li>
+                            <li>5-minute presentation with visual aids</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <h4>📊 Analysis Template</h4>
+                        <p><strong>Success/Failure Driver Checklist:</strong></p>
+                        <ul>
+                            <li>✓ Market Research Quality</li>
+                            <li>✓ Cultural Adaptation</li>
+                            <li>✓ Local Partnerships</li>
+                            <li>✓ Competitive Response</li>
+                            <li>✓ Financial Resources</li>
+                            <li>✓ Timing & Market Conditions</li>
+                            <li>✓ Regulatory Compliance</li>
+                            <li>✓ Execution Excellence</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>🎯 Evaluation Criteria</h4>
+                        <ul>
+                            <li><strong>Analysis Depth (40%):</strong> Quality of driver identification and explanation</li>
+                            <li><strong>Strategic Insights (30%):</strong> Understanding of international strategy concepts</li>
+                            <li><strong>Recommendations (20%):</strong> Practical and actionable advice</li>
+                            <li><strong>Presentation (10%):</strong> Clear communication and engagement</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <h4>💡 Research Tips</h4>
+                        <ul>
+                            <li>Use company annual reports and investor presentations</li>
+                            <li>Look for news articles about market entry and exit</li>
+                            <li>Find interviews with executives about international strategy</li>
+                            <li>Research local market conditions and competitors</li>
+                            <li>Look for academic case studies and business school materials</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <h4>🎮 Activity 2: International Strategy Simulation Game (60 minutes)</h4>
+                    <div class="activity-content">
+                        <p><strong>Scenario:</strong> "Global Expansion Challenge" - Teams compete as different companies expanding internationally</p>
+                        
+                        <p><strong>Game Setup:</strong></p>
+                        <ul>
+                            <li>5 teams represent different types of companies</li>
+                            <li>Each team has ₱1,000,000 virtual budget over 5 rounds</li>
+                            <li>Goal: Achieve highest market share across 4 international markets</li>
+                            <li>Each round represents 1 year of operations</li>
+                        </ul>
+                        
+                        <p><strong>Company Profiles:</strong></p>
+                        <ul>
+                            <li><strong>Team A - Global Tech Giant:</strong> High resources, standardized products (like Apple)</li>
+                            <li><strong>Team B - Local Food Chain:</strong> Cultural expertise, limited resources (like Jollibee)</li>
+                            <li><strong>Team C - Regional Retailer:</strong> Moderate resources, regional focus (like SM Malls)</li>
+                            <li><strong>Team D - Luxury Brand:</strong> Premium positioning, niche market (like Louis Vuitton)</li>
+                            <li><strong>Team E - Startup Disruptor:</strong> Innovation focus, limited resources (like Grab)</li>
+                        </ul>
+                        
+                        <p><strong>Target Markets:</strong></p>
+                        <ul>
+                            <li><strong>Market 1 - Developed Western:</strong> High income, mature market, strong competition</li>
+                            <li><strong>Market 2 - Emerging Asian:</strong> Growing middle class, cultural diversity, price sensitivity</li>
+                            <li><strong>Market 3 - Latin American:</strong> Economic volatility, strong local preferences, regulatory complexity</li>
+                            <li><strong>Market 4 - Middle Eastern:</strong> High income, cultural considerations, government influence</li>
+                        </ul>
+                        
+                        <p><strong>Strategy Choices Each Round:</strong></p>
+                        <ul>
+                            <li><strong>Global Strategy (₱100,000/market):</strong> Standardized approach, economies of scale</li>
+                            <li><strong>Multi-Domestic (₱150,000/market):</strong> Full local adaptation, higher costs</li>
+                            <li><strong>Transnational (₱125,000/market):</strong> Balanced approach, moderate costs</li>
+                            <li><strong>International (₱75,000/market):</strong> Export model, limited adaptation</li>
+                            <li><strong>Market Research (₱50,000):</strong> Get detailed market intelligence</li>
+                            <li><strong>Competitive Intelligence (₱30,000):</strong> Learn about competitor strategies</li>
+                        </ul>
+                        
+                        <p><strong>Random Events (Each Round):</strong></p>
+                        <ul>
+                            <li>Economic recession in one market (-20% performance)</li>
+                            <li>New local competitor enters (+30% competition)</li>
+                            <li>Regulatory changes favor/hurt certain strategies</li>
+                            <li>Cultural trend shifts market preferences</li>
+                            <li>Currency fluctuations affect costs and revenues</li>
+                        </ul>
+                        
+                        <p><strong>Scoring System:</strong></p>
+                        <ul>
+                            <li><strong>Market Share Points:</strong> Based on strategy-market fit and investment</li>
+                            <li><strong>Efficiency Bonus:</strong> Points for staying within budget</li>
+                            <li><strong>Adaptation Bonus:</strong> Extra points for appropriate strategy choices</li>
+                            <li><strong>Innovation Points:</strong> Bonus for creative strategic decisions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="success-failure-grid">
+                    <div class="success-box">
+                        <h4>🎯 Simulation Scoring Matrix</h4>
+                        <ul>
+                            <li><strong>Perfect Strategy-Market Fit:</strong> +5 points</li>
+                            <li><strong>Good Strategy-Market Fit:</strong> +3 points</li>
+                            <li><strong>Poor Strategy-Market Fit:</strong> +1 point</li>
+                            <li><strong>Market Research Before Decision:</strong> +2 bonus points</li>
+                            <li><strong>Under Budget:</strong> +1 point per ₱100,000 saved</li>
+                            <li><strong>Consistent Strategy Across Markets:</strong> +3 points</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="failure-box">
+                        <h4>⚠️ Penalty Conditions</h4>
+                        <ul>
+                            <li><strong>Over Budget:</strong> -2 points per ₱100,000 over</li>
+                            <li><strong>Ignoring Market Conditions:</strong> -3 points</li>
+                            <li><strong>Cultural Insensitivity:</strong> -5 points</li>
+                            <li><strong>Regulatory Violations:</strong> -4 points</li>
+                            <li><strong>Inconsistent Brand Message:</strong> -2 points</li>
+                            <li><strong>No Market Research:</strong> -1 point per market</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <h4>🔍 Activity 3: Competitive Analysis Deep Dive (45 minutes)</h4>
+                    <div class="activity-content">
+                        <p><strong>Objective:</strong> Analyze competitive dynamics in a specific international market</p>
+                        
+                        <p><strong>Market Scenarios (Choose One):</strong></p>
+                        <ul>
+                            <li><strong>Scenario A:</strong> E-commerce in Southeast Asia (Shopee vs. Lazada vs. local players)</li>
+                            <li><strong>Scenario B:</strong> Ride-sharing in Latin America (Uber vs. local competitors)</li>
+                            <li><strong>Scenario C:</strong> Streaming services in India (Netflix vs. local platforms)</li>
+                            <li><strong>Scenario D:</strong> Fast food in Middle East (global chains vs. local brands)</li>
+                            <li><strong>Scenario E:</strong> Social media in Africa (Facebook vs. local platforms)</li>
+                        </ul>
+                        
+                        <p><strong>Analysis Framework:</strong></p>
+                        <ol>
+                            <li><strong>Market Landscape Mapping (10 minutes)</strong>
+                                <ul>
+                                    <li>Identify all major competitors (global, regional, local, niche)</li>
+                                    <li>Map their market positions and strategies</li>
+                                    <li>Assess market size and growth potential</li>
+                                </ul>
+                            </li>
+                            <li><strong>Competitive Advantage Analysis (15 minutes)</strong>
+                                <ul>
+                                    <li>What are each competitor's key strengths and weaknesses?</li>
+                                    <li>How do they differentiate themselves?</li>
+                                    <li>What are their competitive advantages?</li>
+                                </ul>
+                            </li>
+                            <li><strong>Strategic Positioning Assessment (10 minutes)</strong>
+                                <ul>
+                                    <li>Plot competitors on the competitive positioning matrix</li>
+                                    <li>Identify gaps and opportunities in the market</li>
+                                    <li>Assess which strategies are working best</li>
+                                </ul>
+                            </li>
+                            <li><strong>Future Scenario Planning (10 minutes)</strong>
+                                <ul>
+                                    <li>How might the competitive landscape evolve?</li>
+                                    <li>What new competitors might enter?</li>
+                                    <li>What strategic moves should each player consider?</li>
+                                </ul>
+                            </li>
+                        </ol>
+                        
+                        <p><strong>Deliverables:</strong></p>
+                        <ul>
+                            <li>Competitive landscape map with all major players</li>
+                            <li>Competitive positioning matrix</li>
+                            <li>SWOT analysis for top 3 competitors</li>
+                            <li>Strategic recommendations for market entry or competition</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <h4>🚀 Activity 4: Strategy Recommendation Challenge (40 minutes)</h4>
+                    <div class="activity-content">
+                        <p><strong>The Challenge:</strong> Develop international expansion strategy for a Filipino company</p>
+                        
+                        <p><strong>Company Options:</strong></p>
+                        <ul>
+                            <li><strong>Option A:</strong> Cebu Pacific - Expand to compete with AirAsia in Southeast Asia</li>
+                            <li><strong>Option B:</strong> SM Malls - Enter the Indonesian retail market</li>
+                            <li><strong>Option C:</strong> Bench - Compete with Uniqlo in the Asian fashion market</li>
+                            <li><strong>Option D:</strong> Goldilocks - Enter the North American bakery market</li>
+                            <li><strong>Option E:</strong> GCash - Expand digital payments to other ASEAN countries</li>
+                        </ul>
+                        
+                        <p><strong>Strategy Development Process:</strong></p>
+                        <ol>
+                            <li><strong>Situation Analysis (10 minutes)</strong>
+                                <ul>
+                                    <li>Company strengths and competitive advantages</li>
+                                    <li>Target market characteristics and opportunities</li>
+                                    <li>Competitive landscape and threats</li>
+                                </ul>
+                            </li>
+                            <li><strong>Strategy Selection (15 minutes)</strong>
+                                <ul>
+                                    <li>Choose appropriate international strategy type</li>
+                                    <li>Identify key success and failure drivers to manage</li>
+                                    <li>Develop competitive positioning strategy</li>
+                                </ul>
+                            </li>
+                            <li><strong>Implementation Planning (10 minutes)</strong>
+                                <ul>
+                                    <li>Market entry approach and timeline</li>
+                                    <li>Resource requirements and budget allocation</li>
+                                    <li>Risk mitigation strategies</li>
+                                </ul>
+                            </li>
+                            <li><strong>Success Metrics (5 minutes)</strong>
+                                <ul>
+                                    <li>Key performance indicators</li>
+                                    <li>Timeline for achieving profitability</li>
+                                    <li>Exit criteria if strategy fails</li>
+                                </ul>
+                            </li>
+                        </ol>
+                        
+                        <p><strong>Presentation Format:</strong></p>
+                        <ul>
+                            <li>8-minute "investor pitch" style presentation</li>
+                            <li>Include visual aids (charts, matrices, timelines)</li>
+                            <li>Address potential investor questions and concerns</li>
+                            <li>Provide clear recommendation with supporting rationale</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="concept-box">
+                    <h3>🏅 Assessment Rubric for All Activities</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Criteria</th>
+                                <th>Excellent (4)</th>
+                                <th>Good (3)</th>
+                                <th>Satisfactory (2)</th>
+                                <th>Needs Improvement (1)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Strategic Analysis</strong></td>
+                                <td>Deep understanding of concepts, insightful analysis</td>
+                                <td>Good grasp of concepts, solid analysis</td>
+                                <td>Basic understanding, adequate analysis</td>
+                                <td>Limited understanding, weak analysis</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Application of Frameworks</strong></td>
+                                <td>Excellent use of course frameworks and tools</td>
+                                <td>Good application of frameworks</td>
+                                <td>Basic use of some frameworks</td>
+                                <td>Limited or incorrect use of frameworks</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Research & Evidence</strong></td>
+                                <td>Extensive research, strong supporting evidence</td>
+                                <td>Good research, adequate evidence</td>
+                                <td>Some research, basic evidence</td>
+                                <td>Limited research, weak evidence</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Recommendations</strong></td>
+                                <td>Practical, innovative, well-justified recommendations</td>
+                                <td>Good recommendations with solid rationale</td>
+                                <td>Basic recommendations, adequate justification</td>
+                                <td>Weak or impractical recommendations</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Teamwork & Participation</strong></td>
+                                <td>Excellent collaboration, equal contribution</td>
+                                <td>Good teamwork, most members contribute</td>
+                                <td>Adequate teamwork, some participation issues</td>
+                                <td>Poor teamwork, unequal participation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="warning-box">
+                    <h4>💡 Tips for Success in Group Activities</h4>
+                    <ul>
+                        <li><strong>Divide Work Effectively:</strong> Assign roles based on team members' strengths</li>
+                        <li><strong>Use Course Concepts:</strong> Apply frameworks and theories learned in class</li>
+                        <li><strong>Support with Evidence:</strong> Use real data and examples to support arguments</li>
+                        <li><strong>Think Like Consultants:</strong> Provide actionable, practical recommendations</li>
+                        <li><strong>Practice Presentations:</strong> Rehearse to ensure smooth delivery and timing</li>
+                        <li><strong>Engage with Other Teams:</strong> Ask thoughtful questions during other presentations</li>
+                    </ul>
+                </div>
+            </div>
+
+
+        </div>
+
+        <div class="footer">
+            <h3>🎓 Key Takeaways for Finals</h3>
+            <div class="success-failure-grid">
+                <div class="success-box">
+                    <h4>✅ Master These Success Drivers:</h4>
+                    <ul>
+                        <li><strong>Market Understanding:</strong> Deep research and cultural knowledge</li>
+                        <li><strong>Local Partnerships:</strong> Strong relationships with local stakeholders</li>
+                        <li><strong>Adaptive Strategy:</strong> Flexibility to adjust based on market feedback</li>
+                        <li><strong>Competitive Intelligence:</strong> Understanding local competitive dynamics</li>
+                        <li><strong>Resource Planning:</strong> Adequate financial and human resources</li>
+                    </ul>
+                </div>
+                
+                <div class="failure-box">
+                    <h4>🎯 Remember These Strategy Types:</h4>
+                    <ul>
+                        <li><strong>Global:</strong> Standardized worldwide (Apple, Coca-Cola)</li>
+                        <li><strong>International:</strong> Export home model (Ferrari, Harley)</li>
+                        <li><strong>Multi-Domestic:</strong> Full local adaptation (Unilever)</li>
+                        <li><strong>Transnational:</strong> Balance global + local (McDonald's, Toyota)</li>
+                        <li><strong>Competition:</strong> Global vs. Local vs. Regional vs. Niche players</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="references">
+                <h4>📚 References</h4>
+                <p>Motiwalla, L. & Thompson, J. (2012). Enterprise Systems for Management. Chapter 12: Customer Relationship Management.</p>
+                <p>Bartlett, C. A., & Ghoshal, S. (2002). Managing Across Borders: The Transnational Solution. Harvard Business Review Press.</p>
+                <p>Hill, C. W., Hult, G. T. M., & Hult, G. T. M. (2019). International Business: Competing in the Global Marketplace. McGraw-Hill Education.</p>
+                <p>Cavusgil, S. T., Knight, G., & Riesenberger, J. R. (2020). International Business: The New Realities. Pearson.</p>
+                <p>Daniels, J. D., Radebaugh, L. H., & Sullivan, D. P. (2019). International Business: Environments and Operations. Pearson.</p>
+            </div>
+
+            <p style="margin-top: 30px; color: #667eea; font-weight: 600;">Success in international markets requires the right strategy for the right market! 🌟</p>
+            <p style="color: #000;">Remember: There's no one-size-fits-all international strategy. Success comes from understanding your markets, choosing the right approach, and executing excellently while staying adaptable to local conditions and competitive dynamics.</p>
+        </div>
+
+        <div class="activity-card">
+            <h4>🎯 Quick Group Activity: Strategy Matching Game (15 minutes)</h4>
+            <div class="activity-content">
+                <p><strong>Instructions:</strong> Work in groups of 3-4 students. Match each company with their international strategy type and explain why.</p>
+                
+                <div class="success-failure-grid">
+                    <div class="success-box">
+                        <h4>🏢 Companies to Analyze:</h4>
+                        <ul>
+                            <li><strong>Company A:</strong> Starbucks - Coffee shops worldwide with local menu additions</li>
+                            <li><strong>Company B:</strong> Coca-Cola - Same formula and branding globally</li>
+                            <li><strong>Company C:</strong> IKEA - Furniture adapted to local home sizes and preferences</li>
+                            <li><strong>Company D:</strong> Rolex - Luxury watches sold identically worldwide</li>
+                            <li><strong>Company E:</strong> KFC - Fried chicken with local flavors and menu items</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="failure-box">
+                        <h4>📋 Strategy Options:</h4>
+                        <ul>
+                            <li><strong>Global Strategy:</strong> Standardized worldwide</li>
+                            <li><strong>International Strategy:</strong> Export home model</li>
+                            <li><strong>Multi-Domestic Strategy:</strong> Full local adaptation</li>
+                            <li><strong>Transnational Strategy:</strong> Balance global + local</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <p><strong>Task:</strong></p>
+                <ol>
+                    <li><strong>Match (5 minutes):</strong> Assign each company to a strategy type</li>
+                    <li><strong>Discuss (5 minutes):</strong> Explain your reasoning within your group</li>
+                    <li><strong>Share (5 minutes):</strong> One group presents their answers to the class</li>
+                </ol>
+                
+                <div class="concept-box">
+                    <h3>💡 Answer Key (Instructor Use)</h3>
+                    <ul>
+                        <li><strong>Starbucks:</strong> Transnational (global brand + local menu items)</li>
+                        <li><strong>Coca-Cola:</strong> Global (same product worldwide)</li>
+                        <li><strong>IKEA:</strong> Multi-Domestic (adapts furniture sizes to local homes)</li>
+                        <li><strong>Rolex:</strong> International (luxury export model)</li>
+                        <li><strong>KFC:</strong> Transnational (core recipe + local flavors)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            
+            const tabs = document.getElementsByClassName('tab');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9936b9d2737a854a',t:'MTc2MTI4MDA5MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
